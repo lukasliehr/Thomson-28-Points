@@ -63,6 +63,10 @@ def execute(work, jobs):
         }
         rows = sum([tasks[k].result() for k in cases], [])
     assert len(rows) == 1861
+    if len(sys.argv) == 4 and sys.argv[2] == "--emit":
+        Path(sys.argv[3]).write_text("".join(row + "\n" for row in rows))
+        print("PASS  Disk stage issued 1861 records for direct interval testing.")
+        return
     left = solve(work / "fit", 900, jobs, rows)
     assert left == (HERE / "end.txt").read_text().splitlines()
     terminal(left)

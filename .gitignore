@@ -11,3 +11,4 @@ output/*.zip
 !run27/*.log
 !bands27/witness/*.log
 !caps/replay.log
+!long/replay.log

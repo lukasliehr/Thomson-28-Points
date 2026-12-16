@@ -4,7 +4,7 @@ from terminal import *
 from multiprocessing import Pool
 import subprocess
 
-sys.path.insert(0, str(ROOT / "mixed"))
+sys.path.insert(0, str(ROOT / "mixed/search"))
 import fit
 
 
@@ -37,7 +37,7 @@ if __name__ == "__main__":
             "-march=native",
             "-fPIC",
             "-shared",
-            ROOT / "mixed/fit.cpp",
+            ROOT / "mixed/search/fit.cpp",
             "-o",
             dest / "fit.so",
         ],

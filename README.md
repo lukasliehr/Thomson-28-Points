@@ -6,16 +6,15 @@ The [proof strategy and next calculations](ROUTE.md) compare the 15- and 16-poin
 
 ## Main result
 
-Let \(X\) be the [certified tetrahedral equilibrium](local/README.md), and \(r_{(78)}(Y)\) the 78th shortest of the 378 chords of \(Y\), counted with multiplicity. The checks and geometric arguments give the implication
+The [78-contact theorem](frontier/README.md) now reaches **0.90** without a degree or symmetry assumption. Write \(X\) for the [certified tetrahedral equilibrium](local/README.md) and \(r_{(78)}(Y)\) for the 78th shortest of the 378 chords, with multiplicity.
 \[
- \boxed{\quad \nabla_{S^2} E(Y)=0,\quad E(Y)\le E(X),\quad
- r_{(78)}(Y)\le0.857\quad\Longrightarrow\quad Y\cong X.\quad}
+\boxed{\quad \nabla_{(S^2)^{28}}E(Y)=0,\quad E(Y)\le E(X),\quad r_{(78)}(Y)\le.90
+\quad\Longrightarrow\quad Y\cong X.\quad}
 \]
-Here stationarity is required at every charge and congruence permits an orthogonal transformation and relabelling. No graph, degree or symmetry of the competitor is prescribed. Every chord through 0.903 is an exposed edge at this energy and stationarity. Therefore 78 chords through 0.857 necessarily fill a triangulation. This is equivalent to having some triangulation of the hull with **all** its edges at most 0.857, including any diagonals added to polygonal facets.
 
-The [small proof](core/README.md) reaches **0.85** with a single table of 165 triangle prices and five final angular witnesses. The [extended proof](extend/README.md) reaches **0.857** by a wider enumeration, six edge-orbit cuts and two additional marked-vertex bounds. Both thresholds strictly exceed the actual longest hull chord of \(X\), which is below .813762.
+Congruence allows an orthogonal transformation and relabelling. Every chord through .903 is an exposed edge at this energy and stationarity, and a triangulation of the hull has exactly 78 edges. Thus **every different global minimizer would have to leave a nontriangular face** in the graph of chords through .90. Proving that none does would settle global optimality and uniqueness. The remaining cases have between 69 and 77 contacts.
 
-In particular it remains to exclude a different minimizer with **at most 77 chords through 0.857**. Proving that every minimizer has 78 such chords would settle the problem. A bound on only the exposed edges of a nonsimplicial hull would need a separate check on the missing diagonals.
+The [compact proof](core/README.md) through .85 and the [previous extension](extend/README.md) through .857 remain available. The [new proof](frontier/README.md) combines a link inequality, a two-ring enumeration and a larger local comparison. Run `python -B triangle.py 3` for the .90 theorem.
 
 ## Certified results
 
@@ -34,15 +33,14 @@ For a triangulated hull \(T_Y\) write \(M\) for its largest edge chord and \(n_d
 | Arbitrary global minimizer | [69 to 78 edges](incidence/README.md) in the .90 graph. Its faces are triangles and quadrilaterals apart from at most one pentagon. |
 | Any labelling of a different global minimizer | [Aligned displacement](local/README.md) exceeds .38 and squared Gram error exceeds 1.33. |
 | At most one four | [22,759 possible maps](pending/distinct.xz) up to relabelling on the full width interval. This is a covering list. |
-| At most one four and \(M\le .90\) | [Five maps](ROUTE.md#3-established-restrictions-on-the-hard-cases), each within three diagonal flips of the candidate. |
-| At most one four and \(M\le .87\) | Only the candidate graph. A noncongruent competitor has \(1.33<G<1.801\). Only the twelve longest reference edges can exceed .815. At least five do so. |
+| All degrees and \(M\le .90\) | [Every noncandidate graph excluded](frontier/README.md). The final bound \(G_X<2.468\) lies inside the [local comparison](collar/README.md) through 2.480. |
 | Degrees five and six, \(M\le .92\) | [Five of 437 maps](maps/README.md) remain. They share the same 66 shorter reference edges. |
 
-The two five-map lists have different hypotheses and different members. The [combined profile file](pending/profiles.txt) has 751 necessary degree and face-count tuples. The [profile checker](sieve/rows.py) combines the restrictions. No sufficiency claim is implicit.
+The [improved support and common-neighbor proofs](long/README.md) give a maximum cofacial chord below 1.078 and a shortest side below .85 in every supporting triangle. The [previous combined profile file](pending/profiles.txt) has 751 necessary degree and face-count tuples. The [profile checker](sieve/rows.py) combines the restrictions. No sufficiency claim is implicit.
 
 ## Verification
 
-The standalone compressed core is below 1 MB. It is the fastest entry point. The research archive also includes the broader proof, replay logs, the remaining lists, and optional search code. Both versions use Python and native C/C++ checkers. No Lean build or earlier proof download is required.
+The standalone compressed core is below 1 MB. It is the fastest entry point. The original research archive through .857 is retained for comparison. The .90 calculation uses the current sources and data in the repository. Both versions use Python and native C/C++ checkers. No Lean build or earlier proof download is required.
 
 The [isolated check](logs/isolated.txt) took 171.89 seconds with three workers on a busy Worldstream server. The [earlier run](logs/core.txt) took 88.38 seconds. The research checks were run by stage on the same host. These timings apply only to the proved reductions. The scripts use Linux, Bash, GCC and G++ with C++20, OpenMP and signed 128-bit integers, Python 3.12.16, NumPy 2.5.5 and python-flint 0.8.0. Keep assertions enabled. On an extracted copy check the manifest, then run one of these commands with an interpreter that has the [dependencies](requirements.txt).
 
@@ -52,7 +50,7 @@ python -B verify.py core --jobs 3
 python -B verify.py all --jobs 4
 ~~~
 
-The last command requires the research package. On the existing server the corresponding command from the local machine is
+The last command requires the research package and replays the earlier stages. Use the separate triangular command above for the new theorem. On the existing server the corresponding command from the local machine is
 
 ~~~sh
 ssh -o BatchMode=yes worldstream 'cd ~/N28 && export PATH=$HOME/N16/env/py/bin:$PATH && python -B verify.py all --jobs 4'

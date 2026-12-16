@@ -1,5 +1,11 @@
 # A strategy for the Thomson problem at 28
 
+## New result after the first reduction
+
+The [78-contact theorem](frontier/README.md) closes the whole triangular .90 branch. The link argument covers high-degree cases without map generation. A [two-ring disk proof](disk/README.md) and [two final covers](mixed/README.md) close the graph search, and the [new local test](collar/README.md) proves strict comparison through a squared Gram error of 2.480 under the corresponding chord conditions. Thus a noncongruent minimizer must have **at least one nontriangular contact face**. Additional bounds in [the marked-point update](long/README.md) give cofacial chords below 1.078, a shortest side below .85 in every supporting triangle, and a common-contact interval through 1.16.
+
+The remainder of this note records the earlier .85 and .857 strategy. Section 4A has now been superseded by the verified .90 calculation. The outstanding work is to control the incomplete contact graphs, as in Sections 4B and 4C.
+
 ## What would finish the proof
 
 Let \(r_{ij}=\|y_i-y_j\|\), \(t_{ij}=1-r_{ij}^2/2\), \(E(Y)=\sum_{i<j}r_{ij}^{-1}\), and let \(r_{(78)}\) denote the 78th shortest of the 378 chords, with multiplicity. Write \(X\) for the [exact tetrahedral equilibrium](local/README.md). My recommended target is
