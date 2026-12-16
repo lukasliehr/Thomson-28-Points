@@ -1,0 +1,5 @@
+Built grids and checked the first assignment. 35.4
+Row 0 assignments 127 minimum billionths 8566
+Row 1 assignments 25 minimum billionths 7413
+Row 2 assignments 13 minimum billionths 29529
+PASS  All 165 assignments strictly above U. Least surplus in billionths 7413 seconds 41.6

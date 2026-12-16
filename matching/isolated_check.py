@@ -38,9 +38,11 @@ def price(graph, marks, x, tol, pieces, windows=None):
     return rounded_price(graph, marks, F, h, B, turns, tol, pieces, windows)
 
 
-def rounded_price(graph, marks, F, h, B, turns, tol, pieces, windows=None):
+def rounded_price(
+    graph, marks, F, h, B, turns, tol, pieces, windows=None, transfers=None
+):
     base, z, face, axis, ids, sg, out, n = kernel.parts(
-        graph, marks, F, h, B, turns, tol, windows
+        graph, marks, F, h, B, turns, tol, windows, transfers
     )
     assert 1 <= len(marks) <= 4
     assert len(set(map(int, face))) == 2 * len(marks) and len(out) == 52 + 2 * len(

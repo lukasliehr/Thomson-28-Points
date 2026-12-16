@@ -31,6 +31,8 @@ def build(work):
         ctypes.c_void_p,
     ]
     kernel.sweep.restype = ctypes.c_uint64
+    kernel.sweep_linear.argtypes = kernel.sweep.argtypes + [ctypes.c_void_p]
+    kernel.sweep_linear.restype = ctypes.c_uint64
 
 
 @lru_cache(None)
@@ -57,7 +59,7 @@ def angular(mark, k):
     ]
 
 
-def parts(graph, marks, F, h, B, turn, tol, windows=None):
+def parts(graph, marks, F, h, B, turn, tol, windows=None, transfers=None):
     low, high = 900, 1078
     d, r, n = F.shape
     assert n == 28 and 1 <= d <= 24 and 1 <= r <= 27 and F.dtype == np.int32
@@ -68,6 +70,16 @@ def parts(graph, marks, F, h, B, turn, tol, windows=None):
         and 2 * int(np.ptp(h)) <= A
         and max(map(abs, map(int, B.ravel()))) <= 4 * A
     )
+    knots = None
+    if np.ndim(turn) == 2:
+        assert (
+            turn.shape == (P, 9)
+            and turn.dtype == np.int64
+            and turn.min() >= 0
+            and turn.max() <= U // 4
+        )
+        knots = turn
+        turn = 0
     if np.ndim(turn) == 0:
         assert type(turn) is int and 0 <= turn <= 8
         turn = np.full(P, turn * 4096, dtype=np.int64)
@@ -108,6 +120,16 @@ def parts(graph, marks, F, h, B, turn, tol, windows=None):
     tabmap[np.arange(52, num), axis] = np.arange(156, 156 + len(axis))
     p = np.r_[vals, ext][tabmap]
 
+    if transfers is not None:
+        assert knots is not None
+        assert transfers.shape == (P, 9) and transfers.dtype == np.int64
+        assert -U <= int(transfers.min()) <= int(transfers.max()) <= U
+        j = np.arange(D + 1, dtype=np.int64)
+        left = np.minimum(j // 256, 7)
+        rem = j - left * 256
+        knots0 = transfers[ids[sel]] * sg[sel, :, None]
+        assert int(p.min()) >= -8 * U and int(p.max()) <= 8 * U
+        p += ((256 - rem) * knots0[:, :, left] + rem * knots0[:, :, left + 1]) // 256
     assert num == 52 + 2 * len(marks) and num <= 208
     weight = -h[tri[sel]]
     base = (
@@ -137,5 +159,12 @@ def parts(graph, marks, F, h, B, turn, tol, windows=None):
             mask[:52] = False
         cuts[mask] = token
     ptr = pointers(*grid, p, weight, pos, cur, tiers(), turns, cuts)
-    leaves = kernel.sweep(*ptr, num, tol * U * U // 10**6, out.ctypes.data)
+    if knots is None:
+        leaves = kernel.sweep(*ptr, num, tol * U * U // 10**6, out.ctypes.data)
+    else:
+        kk = np.zeros((num, 9), np.int64)
+        kk[52:] = knots[eextra]
+        leaves = kernel.sweep_linear(
+            *ptr, num, tol * U * U // 10**6, out.ctypes.data, kk.ctypes.data
+        )
     return base, z, face, axis, ids, sg, out, leaves

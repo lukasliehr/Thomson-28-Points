@@ -8,6 +8,8 @@ struct Block {
   const i64 *cur;
   int remainder;
   i64 tol, best = INT64_MAX, bottom = INT64_MAX;
+  bool tiled = false;
+  const i64 *knots = nullptr;
   uint64_t leaves = 0;
   static constexpr i64 span = 1LL << 18;
   i64 scale[9][3];
@@ -16,11 +18,27 @@ struct Block {
     i64 mx = std::max({std::abs(h[0]), std::abs(h[1]), std::abs(h[2])});
     i64 diff = *std::max_element(h, h + 3) - *std::min_element(h, h + 3);
     int hp = axis >= 0;
+    int curvature = 20 * (a.turn + (remainder != 0));
+    if (knots) {
+      // Piecewise affine weight on the marked side. The ordinates use scale S.
+      assert(hp && !a.turn && !remainder);
+      i64 mxDiff = 0;
+      for (int l = 0; l <= 8; l++) {
+        assert(0 <= knots[l] && knots[l] <= S / 4);
+        if (l)
+          mxDiff = std::max(mxDiff, std::abs(knots[l] - knots[l - 1]));
+      }
+      i64 slope = (8000 * mxDiff + 178 * S - 1) / (178 * S);
+      assert(slope <= 12);
+      curvature =
+          std::max(30, int(((2156 * slope + 250) * 10000 + 560 * 560 - 1) /
+                           (560 * 560)));
+    }
     for (int u = 0; u < 9; u++) {
       auto t = tiers + 18 * hp + 2 * u;
       i64 angular = (t[0] * mx + t[1] * diff + 100 * S - 1) / (100 * S);
       for (int l = 0; l < 3; l++) {
-        i64 c = cur[l] + angular + (hp ? 20 * (a.turn + (remainder != 0)) : 0);
+        i64 c = cur[l] + angular + (hp ? curvature : 0);
         i64 side = l == axis ? 178 : 340;
         assert(c >= 0 && c <= 20000);
         scale[u][l] = side * side * c;
@@ -50,12 +68,20 @@ struct Block {
     if (axis < 0)
       return a.b.point(x, y, z);
     i64 v = a.point(x, y, z);
-    if (!remainder)
+    if (!remainder && !knots)
       return v;
     int pos[3] = {x, y, z};
     i64 h = 900LL * G + 178LL * pos[axis];
     i64 b = 560LL * G + 340LL * pos[(axis + 1) % 3];
     i64 c = 560LL * G + 340LL * pos[(axis + 2) % 3];
+    if (knots) {
+      static_assert(G == 2048);
+      int l = std::min(pos[axis] / 256, 7);
+      int step = pos[axis] - 256 * l;
+      i64 coeff = knots[l] * (256 - step) + knots[l + 1] * step;
+      return v + floor_div(-wide(coeff) * (b * b + c * c - h * h) * S,
+                           wide(512) * b * c);
+    }
     wide num = -wide(remainder) * (h - 890LL * G) * (b * b + c * c - h * h) *
                (S / 4096) * S;
     return v + floor_div(num, wide(8) * b * c * (1000LL * G));
@@ -88,6 +114,8 @@ struct Block {
       can = t > 0;
       safe = t > 1;
     }
+    if (tiled && n > 256)
+      can = false;
     i64 cube[27];
     if (can) {
       i64 least = INT64_MAX;
@@ -128,10 +156,11 @@ struct Block {
                 can ? &cube[9 * u + 3 * v + w] : nullptr);
   }
 };
-extern "C" uint64_t sweep(const i64 *T, const i64 *V, const i64 *Y,
-                          const i64 *p, const i64 *h, const i64 *pos,
-                          const i64 *cur, const i64 *tiers, const i64 *turns,
-                          const i64 *cuts, int count, i64 tol, i64 *value) {
+static uint64_t sweep_impl(const i64 *T, const i64 *V, const i64 *Y,
+                           const i64 *p, const i64 *h, const i64 *pos,
+                           const i64 *cur, const i64 *tiers, const i64 *turns,
+                           const i64 *cuts, int count, i64 tol, i64 *value,
+                           const i64 *weights) {
   assert(tol > 0 && tol <= S * S);
   uint64_t leaves = 0;
   assert(count >= 52 && count <= 208);
@@ -156,6 +185,9 @@ extern "C" uint64_t sweep(const i64 *T, const i64 *V, const i64 *Y,
              1078,
              turn};
     Block R{a, tiers, m, cur, int(turns[f] % 4096), tol};
+    R.tiled = (weights != nullptr);
+    if (weights && m >= 0)
+      R.knots = weights + 9 * f;
     R.initialize();
     for (int n = G / 4, ib = 0, jb = 0, kb = 0; n >= 32; n /= 2) {
       int bi = ib, bj = jb, bk = kb;
@@ -188,4 +220,20 @@ extern "C" uint64_t sweep(const i64 *T, const i64 *V, const i64 *Y,
     leaves += R.leaves;
   }
   return leaves;
+}
+
+extern "C" uint64_t sweep(const i64 *T, const i64 *V, const i64 *Y,
+                          const i64 *p, const i64 *h, const i64 *pos,
+                          const i64 *cur, const i64 *tiers, const i64 *turns,
+                          const i64 *cuts, int count, i64 tol, i64 *value) {
+  return sweep_impl(T, V, Y, p, h, pos, cur, tiers, turns, cuts, count, tol,
+                    value, nullptr);
+}
+extern "C" uint64_t sweep_linear(const i64 *T, const i64 *V, const i64 *Y,
+                                 const i64 *p, const i64 *h, const i64 *pos,
+                                 const i64 *cur, const i64 *tiers,
+                                 const i64 *turns, const i64 *cuts, int count,
+                                 i64 tol, i64 *value, const i64 *weights) {
+  return sweep_impl(T, V, Y, p, h, pos, cur, tiers, turns, cuts, count, tol,
+                    value, weights);
 }
