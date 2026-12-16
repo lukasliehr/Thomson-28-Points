@@ -39,4 +39,4 @@ $$
 $$
 is a lower bound for all six faces and all three opposite pairs together. The same index has to occur on both sides of each shared chord. This finite minimum also permits discarding combinations whose enclosures for the sum of the six central angles omit $2\pi$. One must keep enclosures covering all configurations represented by an entry if using that extra test.
 
-The degree-six link, the five-variable identity and this cyclic minimum are exact. Whether the resulting energy improvement alone closes every interval is open.
+The degree-six link, the five-variable identity and this cyclic minimum are exact. The [terminal proof](../closure/README.md) instead uses piecewise affine weights and does not require this improvement.

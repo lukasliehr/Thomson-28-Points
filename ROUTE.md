@@ -1,21 +1,10 @@
 # A strategy for the Thomson problem at 28
 
-## Current reduction
+## From the earlier proofs to 28 points
 
-The [77-contact theorem](narrow/README.md) and [full graph reduction](finish/README.md) determine the hull combinatorics. Every global minimizer has the simplicial convex hull graph of the candidate. A noncongruent global minimizer would have 75 or 76 contacts through $.90$, with [three possible sets of missing contacts](templates.txt). The resulting lower bound is $310.487354208\le E_{28}$. Stationarity with energy at most the candidate's also gives the three-case conclusion for a noncongruent configuration.
+The [global argument](README.md) combines the ideas from 15 and 16 below with several new reductions. The main structural step is to work simultaneously with the true convex hull triangulation and the graph of chords through $.90$. Their difference is a short list of diagonal deletions. The [last interval calculation](closure/README.md) closes every surviving assignment using piecewise affine edge transfers and turn weights.
 
-## What would finish the proof
-
-Let $r_{ij}=\|y_i-y_j\|$, $t_{ij}=1-r_{ij}^2/2$, $E(Y)=\sum_{i<j}r_{ij}^{-1}$, and $X$ be the [certified tetrahedral equilibrium](local/README.md). Every open case has the same 74 compulsory contacts after relabelling. Only $(0,7),(1,15),(2,11),(3,4)$ need be exceptional. The pair $(0,7)$ is always exceptional. It is enough to exclude [the 165 remaining chord assignments](finish/boxes.txt) for a stationary configuration at or below $E(X)$. Equivalently, proving the 77th shortest chord at most $.90$ for every global minimizer would finish the problem.
-
-## The next reductions to try
-
-1. **Keep the reference labelling.** The [transport table](transport.txt) identifies all 78 supporting edges. The three labelled cases use actual hull edges, so the support and signed turn tests apply at every long edge. No change of triangulation is needed. A single proof on the domain with $r_{0,7},r_{1,15},r_{2,11}\le1.078$ and the other 75 edges through $.90$ covers rows 0 and 2, provided that it allows the whole interval for the third edge. The domain allowing $(0,7),(3,4)$ as exceptions covers row 1.
-2. **Use the twelve opposite pairs jointly.** In [the four-fan reduction](finish/STARS.md) a pair outside the triangulation becomes an explicit function of five chord variables. At the twelve selected edges the corresponding groups consume 24 different triangles and twelve different nonedges. Start from the certified individual lower prices and look for additional cost only near their simultaneous minima. In each six-triangle fan the intermediate centre chords must agree cyclically.
-3. **Use the stronger local exclusion.** With $G=\sum_{i<j}(t_{ij}-x_i\cdot x_j)^2$, a competitor in any remaining assignment must have $G>2$ by the [orbit comparison](collar/README.md). For row 1 the cyclic permutation checked in the transport proof allows the marked comparison through $G=2.300$. A positive lower bound for $E-U+\mu(2-G)$ with $\mu\ge0$ would therefore suffice in each box. The coefficient of $G$ can be absorbed into the first two Legendre polynomials. A rigorous implementation has to account for rounding the reference products. The sign of this bound is not established by the comparison theorem alone.
-4. **Subdivide the remaining intervals selectively.** The narrowest unsolved cases can be tested after halving one short interval at $.8575$ or after splitting a long edge. Keep both sides and choose the cut improving the weaker one. This [closed the last 77-contact mark](narrow/README.md). In each surviving leaf one can also apply the stationarity checks in Section 4C. There is no established running-time guarantee.
-
-Sections 1 and 2 explain the adaptation from 15 and 16. The graph counts in Sections 3 and 4A describe the earlier $.85$ and $.857$ route. The current bounds above supersede the corresponding earlier bounds.
+Sections 1 and 2 explain the adaptation from 15 and 16. The later sections record the development of the earlier $.85$ and $.857$ approaches and possible alternatives. Counts and open questions there refer to those intermediate steps. The complete proof has no outstanding graph or interval cases.
 
 ## 1. What succeeded at 15 and 16
 

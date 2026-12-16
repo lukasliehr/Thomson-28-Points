@@ -95,7 +95,10 @@ struct Sweep:Record{
         initgraph(word);
         g.preprocess(prices[0]);
         int saved[N]{};
-        g.solve(prices[0],&init[0][0],8);
+        int starts[40];
+        for (int i = 0; i < 8; ++i)
+            copy_n(init[i], 5, starts + 5 * i);
+        g.solve(prices[0],starts,8);
         copy_n(g.lab,N,saved);
         for(int k=0;k<F;k++)for(int i=0;i<3;i++){
             int root=g.face[k][2*i+1];

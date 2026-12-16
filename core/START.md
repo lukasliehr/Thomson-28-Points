@@ -1,6 +1,6 @@
 # The 28-point Thomson problem, short-edge theorem
 
-This is a computer-assisted proof of a conditional theorem. The global optimality problem is still open. Start with [the statement and proof](core/README.md). Every competing global minimizer must have **fewer than 78 chords of length at most .85**. The trial configuration has 78 such chords. No symmetry is assumed in the exclusion.
+This is a computer-assisted proof of a conditional theorem. This small package is restricted to that theorem. The full proof in the research repository also treats longer edges. Start with [the statement and proof](core/README.md). Every competing global minimizer must have **fewer than 78 chords of length at most .85**. The trial configuration has 78 such chords. No symmetry is assumed in the exclusion.
 
 Run from the root of this extracted package, with assertions enabled, on Linux with Python 3.12, GCC and G++ with OpenMP and signed 128-bit integers. Install [the dependencies](requirements.txt) in a virtual environment. The verification itself is offline.
 

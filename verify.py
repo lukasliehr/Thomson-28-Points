@@ -25,9 +25,9 @@ def verify(stage, jobs, output=None):
         print("Verified", file, round(time.monotonic() - t, 3), "seconds", flush=True)
 
     t0 = time.monotonic()
+    if stage in ("current", "closure") and not 1 <= jobs <= 32:
+        raise SystemExit("Use 1 through 32 workers.")
     if stage == "current":
-        if not 1 <= jobs <= 32:
-            raise SystemExit("Use 1 through 32 workers.")
         check("triangle.py", jobs)
         for file in (
             "long/prove",
@@ -75,7 +75,8 @@ def verify(stage, jobs, output=None):
         check("remaining.py")
         check("transport.py")
         check("finish/boxes.py")
-        check("collar/verify.py", "--orbit")
+    if stage in ("current", "closure"):
+        check("closure/check.py", jobs)
     if stage in ("all", "core", "geometry"):
         for file in ("check", "check_cap", "exposure", "pack"):
             check("caps/" + file + ".py")
@@ -117,7 +118,10 @@ def verify(stage, jobs, output=None):
         "PASS",
         stage,
         round(time.monotonic() - t0, 2),
-        "seconds. The long-edge cases remain open.",
+        "seconds.",
+        "Global minimum and uniqueness up to congruence checked."
+        if stage == "current"
+        else "Only the selected component was run.",
         flush=True,
     )
 
@@ -127,9 +131,10 @@ if __name__ == "__main__":
     ap.add_argument(
         "stage",
         nargs="?",
-        default="core",
+        default="current" if (ROOT / "closure/check.py").exists() else "core",
         choices=[
             "current",
+            "closure",
             "core",
             "geometry",
             "local",

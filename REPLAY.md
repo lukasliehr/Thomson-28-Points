@@ -1,0 +1,51 @@
+# Verification guide
+
+The [main argument](README.md) reduces global optimality and uniqueness to exclusion of three lists of intervals. The [terminal comparison](closure/README.md) closes all of them. This file describes how to check the numerical and finite parts. The geometric arguments accompanying the programs are part of the proof.
+
+## Running the checks
+
+Use Linux with GCC and G++ supporting C++20, OpenMP and signed 128-bit arithmetic, and Python 3.12 with the [pinned packages](requirements.txt). The proof does not call an external service. From the repository root or the extracted current archive run
+
+~~~sh
+sha256sum --quiet -c SHA256SUMS
+python -B verify.py current --jobs 12
+~~~
+
+The script sets numerical-library thread counts to one and accepts 1 through 32 workers. Keep assertions enabled in Python and the native code. A full replay generates short-lived C/C++ binaries, graph lists, and numerical proposals. Allow several GB of temporary space. Passing `--out tmp/match` on a fresh directory retains matching proposals. The verification is designed for Linux fork semantics. Runtime depends on compiler, hardware and concurrent workloads. The terminal comparison alone is much shorter.
+
+~~~sh
+python -B verify.py closure --jobs 9
+~~~
+
+The second command assumes [the 165 assignments](finish/boxes.txt) and all preceding geometric reductions. It reads fixed integer witnesses with no optimizer. The [last-stage log](closure/replay.txt) and [individual surplus bounds](closure/scores.txt) supply exact comparison targets. The other modes of [verify.py](verify.py) include historical partial proofs. In particular `core` is the earlier $.85$ result and `all` is the historical collection of component checks.
+
+## Where the coverage is checked
+
+| Scope | Program and record |
+|---|---|
+| Equilibrium, separation, exposure and support | [Candidate](local/candidate.py), [cap inequalities](caps/README.md) and [stronger chord restrictions](long/README.md) |
+| Face and degree restrictions | [Incidence](incidence/README.md), [separators](separators/README.md), [profiles](profiles87/README.md) |
+| No deletion | [Triangular theorem](triangle.py) including the candidate comparison, [log](logs/triangle.txt) |
+| Full hull domain | [Wide parent catalogue](logs/broad.txt), [degree eight](logs/valence.txt), [disk construction](disk/README.md), [higher profiles](high/README.md) |
+| One deletion | [Candidate map](mixed/one/README.md), [price corrections](diagonal/README.md), [repricing](residual/README.md), [single marks](single/README.md), [13 classes](near/one.txt), [last class](narrow/README.md) |
+| A pentagon | [Central triangle and two ears](fan/README.md), [all positions and counts](fan2/replay.txt) |
+| Two or more independent deletions in the dual | [Matching and count tests](matching/README.md), [compatible pairs](matching/POSITIONS.md), [two deletions](near/two.txt), [at least three](many/replay.txt) |
+| Ordered deletion sets | [First member and orbits](grouped/counts.txt), [fixed counts](grouped/terminal.txt) |
+| Specified contact graphs | [59 positions](finish/replay.txt), [intersection](logs/remaining.txt), [transport](logs/transport.txt), [symmetry](finish/boxes-run.txt) |
+| Final exclusions | [Fixed splines](closure/check.py), [log](closure/replay.txt) |
+
+The catalogue of the actual hull is an overestimate, and edges deleted from that triangulation specify the contact graph. A check on one graph can transfer to another only with a verified relabelling of all relevant edges. The three exceptional rows in [remaining.txt](remaining.txt) are an **intermediate** list. The signs in [open.txt](finish/open.txt) refer to the end of one earlier cover. The [spline witnesses](closure/spline.npz) are new inequalities on the assignments after relabelling.
+
+## Trust and reproducibility
+
+* Integer arrays, rational Bernstein inequalities, interval arithmetic with Arb, and explicit graph and interval covers justify exclusions. A numerical optimizer may suggest an inequality or an order for trying cases. A failed trial cannot eliminate a case. In several earlier stages the proposals are regenerated to save certificate space, so numerical differences on another architecture may give an inconclusive replay.
+* The proof uses the completeness of the bundled [plantri](sieve/vendor/plantri.c) minimum-degree-five generator for two parent orders. [The inverse operations](core/README.md#3-covering-all-the-maps) and the [disk recursion](disk/README.md) provide the additional coverage arguments. The code, arithmetic libraries, compiler and runtimes remain part of the trusted implementation.
+* The repository records mathematical arguments, executables in source form, coefficients, coverage ledgers and logs. A checksum authenticates the files against a manifest. The sign and coverage tests themselves must still be run. No claim of independent peer review or formal verification is made.
+
+The Worldstream invocation from a machine configured with the SSH alias is
+
+~~~sh
+ssh -o BatchMode=yes worldstream 'cd ~/N28 && export PATH=$HOME/N16/env/py/bin:$PATH && python -B verify.py current --jobs 12'
+~~~
+
+To build a deterministic archive containing the files named by the root inventory, run `python -B package.py`. The output is `output/Thomson28-current.tar.xz`. The older archives in output are retained for comparison.

@@ -4,7 +4,7 @@ Let \(X\) denote the [exact tetrahedral equilibrium](../local/README.md). Work w
 
 **Theorem.** Suppose \(Y\) is stationary on the product of 28 unit spheres, \(E(Y)\le E(X)\), and \(r_{(78)}(Y)\le9/10\). Then \(Y\) is a relabelled orthogonal image of \(X\). No condition on the degrees, graph or symmetry of \(Y\) is needed.
 
-This is a conditional theorem. The remaining global question is whether any minimizer can have fewer than 78 contacts through .90. A minimizer exists, is collision-free, and is stationary. Uniqueness and optimality would follow by excluding those remaining cases.
+This is a conditional theorem. A minimizer exists, is collision-free, and is stationary. The [full proof](../README.md) treats the complementary cases of fewer than 78 contacts through .90.
 
 ## 1. From an order statistic to a map
 

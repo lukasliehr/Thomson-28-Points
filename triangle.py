@@ -1,4 +1,4 @@
-"""Direct proof for 78 chords through .90. Long-edge cases remain open."""
+"""Direct proof for 78 chords through .90. This component assumes every hull edge is a contact."""
 
 from pathlib import Path
 import time, os, subprocess, sys
