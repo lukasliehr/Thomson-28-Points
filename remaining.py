@@ -4,9 +4,11 @@ from pathlib import Path
 from collections import Counter, defaultdict
 import lzma, sys
 
-ROOT = Path(__file__).resolve().parent
 import numpy as np
 from itertools import combinations
+
+ROOT = Path(__file__).resolve().parent
+ALL_PAIRS = tuple(combinations(range(28), 2))
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled.")
@@ -47,7 +49,6 @@ def oriented(word, u, v):
 
 
 def single_positions(words, lookup, active):
-    allpairs = list(combinations(range(28), 2))
     # No pentagon, just one missing contact.
     one = [line.split()[0] for line in rows("residual/single.xz")]
     classes = defaultdict(list)
@@ -57,7 +58,7 @@ def single_positions(words, lookup, active):
         if b < 0:
             i = lookup[one[r]]
             if i in active:
-                assert allpairs[e] == (u, v)
+                assert ALL_PAIRS[e] == (u, v)
                 classes[oriented(words[i], u, v)].append((i, e, u, v))
     groups = sorted(sorted(g) for g in classes.values())
     print(
@@ -111,7 +112,7 @@ def inputs(joint=False):
 
     E = edges(words[1235])
     assert partition()[-1][2] == set(elist())
-    pos = [E.index(allpairs[e]) for e in elist()]
+    pos = [E.index(ALL_PAIRS[e]) for e in elist()]
     families = {}
     for i, k, j, L, v in records("grouped/ledger.txt"):
         if v > 0 or k == 6:
