@@ -1,0 +1,13 @@
+.venv/
+.ruff_cache/
+__pycache__/
+*.so
+*.pyc
+*.aux
+*.out
+*.log
+tmp/
+output/*.zip
+!run27/*.log
+!bands27/witness/*.log
+!caps/replay.log

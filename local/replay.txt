@@ -1,0 +1,9 @@
+PASS  Unique root in parameter box, T symmetry, 78 hull edges and 52 triangles.
+PASS  E = [310.4915423582018490412778350807168821101621712695741929934570716111897230427383299656746852951042844697748835121 +/- 4.58e-110]
+PASS  Tangent curvature perpendicular to rotations exceeds 0.361833.
+PASS  Chord bounds, basis and polynomial correction. Testing matrix.
+PASS  slope 0.0035 through 0.40, slope 0.003 through 0.50, slope 0.00079 through 0.65, slope 0.00004 through 0.70
+PASS  unconditional  D <= 0.2750 or G <= 0.7000.
+PASS  Chord bounds, basis and polynomial correction. Testing matrix.
+PASS  slope 0.0026 through 0.70, slope 0.0024 through 0.90, slope 0.0013 through 1.10, slope 0.00004 through 1.33
+PASS  stationary and separated  D <= 0.3800 or G <= 1.3300.

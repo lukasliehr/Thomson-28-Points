@@ -1,0 +1,95 @@
+"""Run independent checks from a fresh working directory with assertions enabled."""
+
+from pathlib import Path
+import os, sys, time, subprocess, argparse
+
+ROOT = Path(__file__).resolve().parent
+
+
+def verify(stage, jobs, output=None):
+    if not __debug__:
+        raise SystemExit("Run without -O")
+    os.chdir(ROOT)
+    for k in (
+        "OPENBLAS_NUM_THREADS",
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "RAYON_NUM_THREADS",
+    ):
+        os.environ[k] = "1"
+
+    def check(file, *args):
+        t = time.monotonic()
+        print("Checking", file, *args, flush=True)
+        subprocess.run([sys.executable, "-B", "-u", file, *map(str, args)], check=True)
+        print("Verified", file, round(time.monotonic() - t, 3), "seconds", flush=True)
+
+    t0 = time.monotonic()
+    if stage in ("all", "core", "geometry"):
+        for file in ("check", "check_cap", "exposure", "pack"):
+            check("caps/" + file + ".py")
+        check("core/area.py")
+        check("wedge/check.py")
+    if stage in ("all", "core", "local"):
+        check("local/check.py", *(["--stationary"] if stage == "core" else []))
+    if stage in ("all", "core", "sieve"):
+        check("sieve/run.py", "--jobs", jobs)
+    if stage in ("all", "geometry"):
+        for file in (
+            "caps/height",
+            "caps/crossing",
+            "incidence/three",
+            "incidence/triangle",
+            "incidence/sector",
+            "incidence/star",
+            "incidence/count",
+            "separators/check",
+        ):
+            check(file + ".py")
+    if stage in ("all", "maps"):
+        check("local/modes.py")
+        check("maps/replay.py", min(4, jobs))
+    if stage in ("all", "survey"):
+        check(
+            "sieve/run.py",
+            "--survey",
+            "--jobs",
+            jobs,
+            *(["--out", output] if output else []),
+        )
+    if stage in ("all", "angular"):
+        check("sieve/join.py", jobs)
+        check("sieve/labelling.py")
+    if stage in ("all", "extension"):
+        check("extend/run.py", jobs)
+    print(
+        "PASS",
+        stage,
+        round(time.monotonic() - t0, 2),
+        "seconds. The long-edge cases remain open.",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "stage",
+        nargs="?",
+        default="core",
+        choices=[
+            "core",
+            "geometry",
+            "local",
+            "sieve",
+            "maps",
+            "survey",
+            "angular",
+            "extension",
+            "all",
+        ],
+    )
+    ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args()
+    verify(args.stage, args.jobs, args.out)

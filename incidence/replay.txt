@@ -1,0 +1,47 @@
+Trivalent hull vertex excluded. Bernstein intervals [24, 18, 23, 2, 7, 2, 1, 1] total 78
+Lower bound under this hypothesis 310521543/1000000
+All 3-cycles are facial. Every hull triangulation is 4-connected.
+Lower bound 3879269845742123/12500000000000 = 310.3415876593698     budget 0.14995534063015997
+slab 419/500 21/25 leaves 76 1
+slab 21/25 421/500 leaves 78 1
+slab 421/500 211/250 leaves 78 1
+slab 211/250 423/500 leaves 76 1
+slab 423/500 106/125 leaves 83 1
+slab 106/125 17/20 leaves 80 1
+slab 17/20 213/250 leaves 92 1
+slab 213/250 427/500 leaves 91 1
+slab 427/500 107/125 leaves 90 1
+slab 107/125 429/500 leaves 110 1
+No such triangle. 864 Bernstein leaves. 0.7020893096923828 s
+Lower bound 3879269845742123/12500000000000 = 310.3415876593698     budget 0.14995534063015997
+No empty contact semicircle. E > 310.491543 for an empty sector, 33 leaves, margin 0.00695144.
+star9 leaves 27817
+star8 leaves 31076
+Every hull degree is at most 8. Degree 8 requires two spokes >0.90. 1719 cases 1.02 s
+pent2 leaves 24481 0.97 s
+widelong10 leaves 32989 0.99 s
+widedefect10 leaves 15105 0.42 s
+widedetail14 leaves 16547 0.37 s
+eight2 leaves 36397 1.12 s
+widemix10 leaves 29240 0.67 s
+opall0 leaves 17968 0.46 s
+widejoint14 leaves 12266 0.26 s
+widerare10 leaves 11916 0.26 s
+Profiles 927 75 lower 310.4015626046838
+L,p 0 0 count 36 maxima 6 6 0 defect 8
+L,p 1 0 count 59 maxima 7 6 1 defect 9
+L,p 2 0 count 68 maxima 7 6 2 defect 9
+L,p 3 0 count 72 maxima 7 6 2 defect 9
+L,p 4 0 count 75 maxima 7 7 2 defect 9
+L,p 5 0 count 75 maxima 7 7 2 defect 9
+L,p 6 0 count 75 maxima 7 7 2 defect 9
+L,p 7 0 count 75 maxima 7 7 2 defect 9
+L,p 8 0 count 75 maxima 7 7 2 defect 9
+L,p 9 0 count 65 maxima 6 7 2 defect 8
+L,p 2 1 count 35 maxima 6 5 1 defect 7
+L,p 3 1 count 38 maxima 6 5 2 defect 7
+L,p 4 1 count 38 maxima 6 5 2 defect 7
+L,p 5 1 count 38 maxima 6 5 2 defect 7
+L,p 6 1 count 38 maxima 6 5 2 defect 7
+L,p 7 1 count 39 maxima 6 5 2 defect 7
+L,p 8 1 count 26 maxima 6 5 0 defect 6

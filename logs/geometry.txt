@@ -1,0 +1,147 @@
+Checking caps/check.py
+Trial configuration [310.4915423582018533980622899649343 +/- 9.40e-32]
+Lower bound 3879269845742123/12500000000000 = 310.34158765936985     budget 0.14995534063016
+Excluded 459/1000 13/25 margin 0.1412387395222767 grid 16
+Excluded 13/25 11/20 margin 0.03651536099358388 grid 16
+Excluded 11/20 14/25 margin 0.006829774634012072 grid 16
+Excluded 14/25 281/500 margin 0.0023962658834346196 grid 16
+Verified caps/check.py 0.418 seconds
+Checking caps/check_cap.py
+Cap OK: 25+28 Bernstein leaves. Empty cap at 826/1000 implies E > 310.494.
+Verified caps/check_cap.py 0.057 seconds
+Checking caps/exposure.py
+Lower bound 3879269845742123/12500000000000 = 310.34158765936985     budget 0.14995534063016
+Free incidence leaves 81
+Minimum four-point surplus 0.0017781265874707713
+Polar leaves at cosine -1 130
+Polar leaves at cosine 0 5
+Convexity leaves 8504
+PASS. Every chord of length at most 0.903 is an exposed hull edge.
+Verified caps/exposure.py 2.649 seconds
+Checking caps/pack.py
+Lower bound 3879269845742123/12500000000000 = 310.3415876593698     budget 0.14995534063015997
+876 900 900 48 margin 0.001580248888949103
+900 955 900 20 margin 0.0011243806421033272
+955 990 900 18 margin 0.014341965064925997
+990 1030 900 18 margin 0.011624855613908414
+1030 1085 944 16 margin 0.013485985470824713
+1085 1120 960 20 margin 0.007518381921269137
+1120 1130 971 24 margin 0.006182632768675631
+1130 1140 974 32 margin 0.0008612116650464901
+PASS. Common 0.90 contact for all chords from 0.876 to 1.140.
+Verified caps/pack.py 6.478 seconds
+Checking core/area.py
+cycle 4 chord cap 0.78 area upper [0.721442503882804974755541343041193 +/- 3.17e-34] area required 0.8787
+cycle 4 chord cap 0.85 area upper [0.889072061687332552962162388328946 +/- 2.94e-34] area required 0.90165
+cycle 5 chord cap 0.78 area upper [1.304199986572136727936116469382131 +/- 3.43e-34] area required 1.61095
+cycle 5 chord cap 0.85 area upper [1.631600413830563637756902676767991 +/- 4.78e-34] area required 1.6339
+PASS  Degrees 4 to 8, empty small triangles and the two small-cycle inequalities
+Verified core/area.py 0.027 seconds
+Checking wedge/check.py
+2 marks hull max 850 lower bound [310.4927099732096401471622903 +/- 7.65e-26]
+certified leaves 3327
+1 marks hull max 815 lower bound [310.4959733317954483142337481 +/- 6.35e-26]
+certified leaves 2088
+2 marks hull max 843 lower bound [310.4921980262657562637007032 +/- 6.97e-26]
+certified leaves 2732
+3 marks hull max 850 lower bound [310.5090968854769960806297304 +/- 6.29e-26]
+certified leaves 2293
+Verified wedge/check.py 0.624 seconds
+Checking caps/height.py
+Lower bound 3879269845742123/12500000000000 = 310.3415876593698     budget 0.14995534063015997
+Height slab 413/500 829/1000 free leaves 373 max depth 18
+Height slab 829/1000 104/125 free leaves 415 max depth 21
+Height slab 104/125 417/500 free leaves 520 max depth 21
+Height slab 417/500 209/250 free leaves 546 max depth 20
+Height slab 209/250 837/1000 free leaves 898 max depth 22
+Height slab 837/1000 419/500 free leaves 1455 max depth 27
+PASS. Support height >0.838, cofacial chords <1.091345.
+Verified caps/height.py 2.376 seconds
+Checking caps/crossing.py
+Lower bound 3879269845742123/12500000000000 = 310.34158765936985     budget 0.14995534063016
+Crossed chords through 0.95 0.92 imply sides below 0.903 leaves 596
+Crossed chords through 0.97 0.9 imply sides below 0.9 leaves 1172
+Verified caps/crossing.py 1.182 seconds
+Checking incidence/three.py
+Trivalent hull vertex excluded. Bernstein intervals [24, 18, 23, 2, 7, 2, 1, 1] total 78
+Lower bound under this hypothesis 310521543/1000000
+All 3-cycles are facial. Every hull triangulation is 4-connected.
+Verified incidence/three.py 0.142 seconds
+Checking incidence/triangle.py
+Lower bound 3879269845742123/12500000000000 = 310.3415876593698     budget 0.14995534063015997
+slab 419/500 21/25 leaves 76 1
+slab 21/25 421/500 leaves 78 1
+slab 421/500 211/250 leaves 78 1
+slab 211/250 423/500 leaves 76 1
+slab 423/500 106/125 leaves 83 1
+slab 106/125 17/20 leaves 80 1
+slab 17/20 213/250 leaves 92 1
+slab 213/250 427/500 leaves 91 1
+slab 427/500 107/125 leaves 90 1
+slab 107/125 429/500 leaves 110 1
+No such triangle. 864 Bernstein leaves. 0.6586751937866211 s
+Verified incidence/triangle.py 0.76 seconds
+Checking incidence/sector.py
+Lower bound 3879269845742123/12500000000000 = 310.3415876593698     budget 0.14995534063015997
+No empty contact semicircle. E > 310.491543 for an empty sector, 33 leaves, margin 0.00695144.
+Verified incidence/sector.py 0.608 seconds
+Checking incidence/star.py
+star9 leaves 27817
+star8 leaves 31076
+Every hull degree is at most 8. Degree 8 requires two spokes >0.90. 1719 cases 0.94 s
+Verified incidence/star.py 1.088 seconds
+Checking incidence/count.py
+pent2 leaves 24481 0.93 s
+widelong10 leaves 32989 0.96 s
+widedefect10 leaves 15105 0.4 s
+widedetail14 leaves 16547 0.36 s
+eight2 leaves 36397 1.09 s
+widemix10 leaves 29240 0.65 s
+opall0 leaves 17968 0.43 s
+widejoint14 leaves 12266 0.24 s
+widerare10 leaves 11916 0.25 s
+Profiles 927 75 lower 310.4015626046838
+L,p 0 0 count 36 maxima 6 6 0 defect 8
+L,p 1 0 count 59 maxima 7 6 1 defect 9
+L,p 2 0 count 68 maxima 7 6 2 defect 9
+L,p 3 0 count 72 maxima 7 6 2 defect 9
+L,p 4 0 count 75 maxima 7 7 2 defect 9
+L,p 5 0 count 75 maxima 7 7 2 defect 9
+L,p 6 0 count 75 maxima 7 7 2 defect 9
+L,p 7 0 count 75 maxima 7 7 2 defect 9
+L,p 8 0 count 75 maxima 7 7 2 defect 9
+L,p 9 0 count 65 maxima 6 7 2 defect 8
+L,p 2 1 count 35 maxima 6 5 1 defect 7
+L,p 3 1 count 38 maxima 6 5 2 defect 7
+L,p 4 1 count 38 maxima 6 5 2 defect 7
+L,p 5 1 count 38 maxima 6 5 2 defect 7
+L,p 6 1 count 38 maxima 6 5 2 defect 7
+L,p 7 1 count 39 maxima 6 5 2 defect 7
+L,p 8 1 count 26 maxima 6 5 0 defect 6
+Verified incidence/count.py 5.747 seconds
+Checking separators/check.py
+certificate 3 lower bound [310.8106589692085600844459531 +/- 3.38e-26]
+class 0 verified leaves 546
+class 1 verified leaves 756
+class 2 verified leaves 1375
+class 3 verified leaves 733
+certificate 2 lower bound [310.5233989000192392826861755 +/- 2.73e-26]
+class 0 verified leaves 2154
+class 1 verified leaves 3551
+class 2 verified leaves 1177
+class 3 verified leaves 2273
+certificate 41 lower bound [310.5074941091674174276828799 +/- 6.01e-26]
+class 0 verified leaves 1431
+class 1 verified leaves 1484
+class 2 verified leaves 2792
+class 3 verified leaves 2631
+certificate 42 lower bound [310.5242478570423182065576095 +/- 1.93e-26]
+class 0 verified leaves 1685
+class 1 verified leaves 1569
+class 2 verified leaves 3004
+class 3 verified leaves 3970
+certificate 7 lower bound [310.4940138640968269958468984 +/- 3.81e-26]
+class 0 verified leaves 826
+class 1 verified leaves 2718
+Verified separators/check.py 1.944 seconds
+PASS geometry 24.1 seconds. The long-edge cases remain open.
