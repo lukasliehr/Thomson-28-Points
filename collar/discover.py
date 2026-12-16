@@ -21,12 +21,16 @@ G = np.array([np.flatnonzero(OR == i)[0] for i in range(len(GR))])
 k = ((X @ X.T > 0.6).astype(int) @ (X @ X.T > 0.6).astype(int))[I, J]
 
 
-MARKED = "--marked" in sys.argv
+ORBIT = "--orbit" in sys.argv
+MARKED = "--marked" in sys.argv or ORBIT
 LONG = (
     np.flatnonzero((OR == 6) & (I < 4) & (J >= 8) & (J <= 11))
     if MARKED
     else np.array([], dtype=int)
 )
+
+if ORBIT:
+    LONG = np.flatnonzero(OR == 6)
 
 
 def selected(orders):
@@ -42,7 +46,10 @@ def interval(R, maxedge=0.90, ordinary=0.83):
     )
     hi = np.ceil(100 * np.where(RR < 0.8, ordinary, np.where(RR < 1, maxedge, 2)) / RR)
     if ordinary == 0.90:
-        hi[LONG] = np.ceil(109.2 / RR[LONG])
+        hi[LONG] = np.ceil((144.7 if ORBIT else 109.2) / RR[LONG])
+        if ORBIT:
+            sel = (RR > 1) & (k >= 2)
+            low[sel] = np.floor(90 / RR[sel])
     return np.c_[t, low, hi].astype(int).T
 
 
@@ -373,7 +380,11 @@ def solve(
 
 
 if __name__ == "__main__":
-    if MARKED:
+    if ORBIT:
+        solve(
+            R=0.466, eta=0.2, t1=0.11, b=0.37, steps=110, alpha=0.75, name="orbit.npz"
+        )
+    elif MARKED:
         solve(
             R=0.502, eta=0.2, t1=0.11, b=0.37, steps=110, alpha=0.75, name="marked.npz"
         )

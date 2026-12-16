@@ -42,7 +42,17 @@ from check import (
 from trial import corrections
 
 MARKED = "--marked" in sys.argv
-if MARKED:
+ORBIT = "--orbit" in sys.argv
+if ORBIT:
+    PATH, RADIUS, GRAM, ETA, EXTRAS, PROPOSAL = (
+        "orbit.npz",
+        ".4657",
+        "2.000",
+        200,
+        76,
+        0.466,
+    )
+elif MARKED:
     PATH, RADIUS, GRAM, ETA, EXTRAS, PROPOSAL = (
         "marked.npz",
         ".500",
@@ -65,13 +75,15 @@ LONG = {(0, 9), (1, 8), (2, 11), (3, 10)}
 
 def window(x, i, j, r):
     if r < 1:
+        if ORBIT and r > A(".8"):
+            return A(".562"), A("1.447")
         if MARKED and (i, j) in LONG:
             check(r > A(".8"), "long reference edge")
             return A(".562"), A("1.092")
         return A(".562"), A(".90")
     check(r > 1, "nonedge")
     k = sum(dot(x[i], p) > A(".6") and dot(x[j], p) > A(".6") for p in x)
-    return A(["1.14", ".97", ".903"][min(k, 2)]), A(2)
+    return A(["1.14", ".97", ".90" if ORBIT else ".903"][min(k, 2)]), A(2)
 
 
 def arrays(x, data, rad, theta, ke, eta):

@@ -74,6 +74,7 @@ def verify(stage, jobs, output=None):
         check("finish/check_leaves.py", jobs)
         check("remaining.py")
         check("transport.py")
+        check("collar/verify.py", "--orbit")
     if stage in ("all", "core", "geometry"):
         for file in ("check", "check_cap", "exposure", "pack"):
             check("caps/" + file + ".py")

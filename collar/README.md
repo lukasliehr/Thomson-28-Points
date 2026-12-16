@@ -80,3 +80,30 @@ The [marked check](marked.txt) permits the four chords \( (0,9),(1,8),(2,11),(3,
 This includes the case of one long triangulation edge in the [last reference orbit](../local/MODES.md) after a label permutation taking it to \((0,9)\). To see the lower bounds in this application, take all the nonedges of the full triangulation. Exposure gives 0.903. Zero common neighbors gives 1.14 because every contact is an edge of the full triangulation. For a chord through 0.97, crossing any short triangulation edge gives two common contacts by the crossing result. If it crosses only the unique long edge, its two endpoints are opposite corners of the incident pair of triangular faces. The four perimeter sides are short, again giving two common neighbors. Thus no nonedge with only one common neighbor can be this short. These implications are for a **single** long edge. For several long edges one must supply the pair bounds separately.
 
 The polynomial proof uses \(\eta=0.200\), weights 0.11 in the three lowest trial modes and 0.33 elsewhere, and 56 chord multipliers with the four designated edges omitted. The number of factor columns is 868. The numerical correction scaling is 0.502. The lower Gram bound at the marked radius is \( (28/3-0.125)/4>2.302 \). The optional discovery command accepts the same flag, with squared norm cutoff 0.0001 for compressed columns.
+
+## A comparison allowing all twelve edges of the longest orbit
+
+For the [transported contact graphs](../finish/README.md), a reference edge may be the other diagonal of a quadrilateral even if it is absent from the actual supporting triangulation. We can still apply one comparison in the common reference labels.
+
+Let $a,b$ and $c,d$ be opposite pairs in such a contact quadrilateral, with lengths $u,v$. Its sides have lengths at most $.90$ and at least two distinct sides are shorter than $.85$, by the [supporting triangle inequality](../long/README.md) on the two actual supporting triangles. Consequently
+$$
+ \sqrt{(4-u^2)(4-v^2)}
+ \ \ge\ (a+b)\cdot(c+d)
+ \ >\ 4-.85^2-.90^2=2.4675.
+$$
+Both diagonal lengths exceed $.90$, so both are less than $1.447$. This estimate is independent of which diagonal belongs to the actual triangulation. The last rational comparison is checked in [transport.py](../transport.py).
+
+Let $T_X$ be the 78-edge reference graph. In the orbit test the twelve reference chords longer than $.8$ but shorter than one may reach $1.447$. All other reference edges may reach $.90$. Nonedges with zero, one or at least two common reference neighbours have respective lower limits $1.14,.97,.90$. Indeed every contact lies in $T_X$. A nonedge of $T_X$ with at most one common reference neighbour cannot be a diagonal of a contact quadrilateral, since such a diagonal has two common contacts. The [common-contact](../long/README.md) and [crossing](../caps/CROSSING.md) estimates apply directly. For any other reference nonedge use only the absence of a contact. The geometric comparison also uses the global separation $.562$.
+
+Under these pair conditions and stationarity, the [integer matrix verification](orbit.txt) proves
+$$
+ D\le .4657\quad\text{or}\quad G\le 2
+ \quad\Longrightarrow\quad E(Y)>E(X)\quad\text{unless }D=0.
+$$
+Here $D,G$ refer to the displayed labelling of the reference graph. Apply the proof above with $\eta=.200$, radius $.4657$ and the 48 chord multipliers of [orbit.npz](orbit.npz). The numerical proposal used radius $.466$. The integer matrix includes 76 additional columns, including one for each of the 28 sphere constraints. In the Gram conversion $(28/3-.4657^2/2).4657^2>2$. Run
+
+~~~sh
+python -B collar/verify.py --orbit
+~~~
+
+The optional discovery script accepts the same flag in a scratch directory. The choice of optimization grids and the decomposition used in the search play no role in the final sign check.
