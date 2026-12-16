@@ -6,37 +6,38 @@ The [proof strategy and next calculations](ROUTE.md) compare the 15- and 16-poin
 
 ## Main result
 
-The [78-contact theorem](frontier/README.md) now reaches **0.90** without a degree or symmetry assumption. Write \(X\) for the [certified tetrahedral equilibrium](local/README.md) and \(r_{(78)}(Y)\) for the 78th shortest of the 378 chords, with multiplicity.
-\[
+The [78-contact theorem](frontier/README.md) now reaches **0.90** without a degree or symmetry assumption. Write $X$ for the [certified tetrahedral equilibrium](local/README.md) and $r_{(78)}(Y)$ for the 78th shortest of the 378 chords, with multiplicity.
+$$
 \boxed{\quad \nabla_{(S^2)^{28}}E(Y)=0,\quad E(Y)\le E(X),\quad r_{(78)}(Y)\le.90
 \quad\Longrightarrow\quad Y\cong X.\quad}
-\]
+$$
 
 Congruence allows an orthogonal transformation and relabelling. Every chord through .903 is an exposed edge at this energy and stationarity, and a triangulation of the hull has exactly 78 edges. Thus **every different global minimizer would have to leave a nontriangular face** in the graph of chords through .90. Proving that none does would settle global optimality and uniqueness. The remaining cases have between 69 and 77 contacts.
 
-The [compact proof](core/README.md) through .85 and the [previous extension](extend/README.md) through .857 remain available. The [new proof](frontier/README.md) combines a link inequality, a two-ring enumeration and a larger local comparison. Run `python -B triangle.py 3` for the .90 theorem.
+The [compact proof](core/README.md) through .85 and the [previous extension](extend/README.md) through .857 remain available. The [new proof](frontier/README.md) combines a link inequality, a two-ring enumeration and a larger local comparison. Run `python -B triangle.py 3` for the .90 theorem. The [full replay](logs/triangle.txt) took 884.24 seconds on Worldstream with three workers.
 
 ## Certified results
 
 The current global bracket and the equilibrium energy are
-\[
+$$
  310.40156<E_{28}\le E(X)
  =310.49154235820184904127783508071688211016\ldots .
-\]
-The [local calculation](local/candidate.py) encloses \(E(X)\) to 100 decimal places. Its exact parameter box defines one tetrahedron and two 12-point orbits. The symmetry group is the order-12 rotation group \(T\). The [coordinate table](local/candidate.txt) has error below \(10^{-125}\) per entry. The 100 decimals refer to this equilibrium. The global lower bound is the one in the bracket.
+$$
+The [local calculation](local/candidate.py) encloses $E(X)$ to 100 decimal places. Its exact parameter box defines one tetrahedron and two 12-point orbits. The symmetry group is the order-12 rotation group $T$. The [coordinate table](local/candidate.txt) has error below $10^{-125}$ per entry. The 100 decimals refer to this equilibrium. The global lower bound is the one in the bracket.
 
-For a triangulated hull \(T_Y\) write \(M\) for its largest edge chord and \(n_d\) for its counts of degree \(d\). Join all chords through .90 to form the short-edge graph.
+For a triangulated hull $T_Y$ write $M$ for its largest edge chord and $n_d$ for its counts of degree $d$. Join all chords through .90 to form the short-edge graph.
 
 | Domain | Verified restriction |
 |---|---|
-| Arbitrary global minimizer | [Every chord is above .562](caps/README.md). Every direction has support above .838. Hull degrees are 4 through 8 and \(n_4\le6\). |
+| Arbitrary global minimizer | [Every chord is above .562](caps/README.md). Every direction has support above .838. Hull degrees are 4 through 8 and [at most five fours](profiles87/README.md). |
 | Arbitrary global minimizer | [69 to 78 edges](incidence/README.md) in the .90 graph. Its faces are triangles and quadrilaterals apart from at most one pentagon. |
+| Exactly 77 contacts | [One quadrilateral](diagonal/README.md). At most three fours, [4,290 possible triangulations](diagonal/remaining.xz), 70,016 marked diagonals. [Graph 221 is excluded](mixed/one/README.md). |
 | Any labelling of a different global minimizer | [Aligned displacement](local/README.md) exceeds .38 and squared Gram error exceeds 1.33. |
 | At most one four | [22,759 possible maps](pending/distinct.xz) up to relabelling on the full width interval. This is a covering list. |
-| All degrees and \(M\le .90\) | [Every noncandidate graph excluded](frontier/README.md). The final bound \(G_X<2.468\) lies inside the [local comparison](collar/README.md) through 2.480. |
-| Degrees five and six, \(M\le .92\) | [Five of 437 maps](maps/README.md) remain. They share the same 66 shorter reference edges. |
+| All degrees and $M\le .90$ | [Every noncandidate graph excluded](frontier/README.md). The final bound $G_X<2.468$ lies inside the [local comparison](collar/README.md) through 2.480. |
+| Degrees five and six, $M\le .92$ | [Five of 437 maps](maps/README.md) remain. They share the same 66 shorter reference edges. |
 
-The [improved support and common-neighbor proofs](long/README.md) give a maximum cofacial chord below 1.078 and a shortest side below .85 in every supporting triangle. The [previous combined profile file](pending/profiles.txt) has 751 necessary degree and face-count tuples. The [profile checker](sieve/rows.py) combines the restrictions. No sufficiency claim is implicit.
+The [improved support and common-neighbor proofs](long/README.md) give a maximum cofacial chord below 1.078 and a shortest side below .85 in every supporting triangle. The [marked stars](profiles87/README.md) also imply that five fours require at least five long edges. The [previous combined profile file](pending/profiles.txt) has 751 necessary degree and face-count tuples. The [profile checker](sieve/rows.py) combines the restrictions. No sufficiency claim is implicit.
 
 ## Verification
 
@@ -47,6 +48,7 @@ The [isolated check](logs/isolated.txt) took 171.89 seconds with three workers o
 ~~~sh
 sha256sum --quiet -c SHA256SUMS
 python -B verify.py core --jobs 3
+python -B triangle.py 3
 python -B verify.py all --jobs 4
 ~~~
 

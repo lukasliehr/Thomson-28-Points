@@ -117,7 +117,7 @@ def classify(work, jobs):
     command(RUN, "-B", ROOT / "core/five.py", remaining)
 
 
-def survey(work, jobs, out):
+def broad(work, jobs):
     base = prices(work, "wide", ["table1.json", "table3.json"])
     rows = scan(work, base, jobs)
     hist = sorted(sum(len(a) == 4 for a in s.split()[1].split(",")) for s in rows)
@@ -135,6 +135,11 @@ def survey(work, jobs, out):
     with lzma.open(ROOT / "pending/distinct.xz", "rt") as stream:
         require(stream.read().splitlines() == distinct and len(distinct) == 22759)
     print("Compared all", len(distinct), "distinct adjacency words.", flush=True)
+    return rows
+
+
+def survey(work, jobs, out):
+    rows = broad(work, jobs)
     t = prices(work, "s90", ["short900.json"])
     p = (
         command(work / "scan", t, input=("\n".join(rows) + "\n").encode(), stdout=-1)
@@ -159,7 +164,9 @@ if __name__ == "__main__":
         raise SystemExit("Run with assertions enabled")
     a = argparse.ArgumentParser()
     a.add_argument("--jobs", type=int, default=3)
-    a.add_argument("--survey", action="store_true")
+    mode = a.add_mutually_exclusive_group()
+    mode.add_argument("--survey", action="store_true")
+    mode.add_argument("--broad", action="store_true")
     a.add_argument("--out", type=Path)
     opt = a.parse_args()
     require(1 <= opt.jobs <= 32)
@@ -167,7 +174,9 @@ if __name__ == "__main__":
         path = Path(d)
         start = time.monotonic()
         build(path)
-        if opt.survey:
+        if opt.broad:
+            broad(path, opt.jobs)
+        elif opt.survey:
             survey(path, opt.jobs, opt.out)
         else:
             classify(path, opt.jobs)
