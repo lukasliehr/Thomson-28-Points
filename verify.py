@@ -63,8 +63,17 @@ def verify(stage, jobs, output=None):
             check("matching/polish.py", folder, jobs)
             check("matching/polished_check.py", folder, jobs)
             check("matching/regular.py", folder, jobs)
-            check("fan/finish.py", folder, jobs)
+            check("fan2/all.py", folder, jobs)
+            check("many/run.py", folder, jobs)
+            check("near/two.py", folder, jobs)
+            check("near/one.py", jobs)
+            check("narrow/base.py", jobs)
+            check("narrow/last.py", jobs)
+            check("grouped/counts.py", folder, jobs)
+            check("grouped/terminal.py", folder, jobs)
+        check("finish/check_leaves.py", jobs)
         check("remaining.py")
+        check("transport.py")
     if stage in ("all", "core", "geometry"):
         for file in ("check", "check_cap", "exposure", "pack"):
             check("caps/" + file + ".py")

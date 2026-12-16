@@ -1,26 +1,25 @@
 # A strategy for the Thomson problem at 28
 
-## New result after the first reduction
+## Current reduction
 
-The [78-contact theorem](frontier/README.md) closes the whole triangular .90 branch. The link argument covers high-degree cases without map generation. A [two-ring disk proof](disk/README.md) and [two final covers](mixed/README.md) close the graph search, and the [new local test](collar/README.md) proves strict comparison through a squared Gram error of 2.480 under the corresponding chord conditions. Thus a noncongruent minimizer must have **at least one nontriangular contact face**. Additional bounds in [the marked-point update](long/README.md) give cofacial chords below 1.078, a shortest side below .85 in every supporting triangle, and a common-contact interval through 1.16.
-
-The [last six degree cases](high/README.md) complete the hull enumeration. Subsequent [matching](matching/README.md) and [pentagon](fan/ANGULAR.md) inequalities imply $310.440968\le E_{28}$ and reduce a noncongruent competitor to [208 possible triangulations](remaining.txt), with no more than one four and two sevens. At 76 or 77 contacts only eleven triangulations remain, all with degrees five and six. This includes both ways of losing two contacts, namely two quadrilaterals or a single pentagon.
+The [77-contact theorem](narrow/README.md) and [full graph reduction](finish/README.md) leave a possible noncongruent global minimizer only at 75 or 76 contacts through $.90$. Its actual triangulation is regular row 40 or 221. There are [16 remaining sets of marked edges](remaining.txt), with all deleted positions specified. They imply $310.480068539\le E_{28}$. Their [eight contact graphs](templates.txt) all arise by deleting two or three disjoint edges from the contact graph of the candidate. The same is true of any noncongruent stationary configuration with energy at most the candidate's.
 
 ## What would finish the proof
 
-Let $r_{ij}=\|y_i-y_j\|$, $t_{ij}=1-r_{ij}^2/2$, $E(Y)=\sum_{i<j}r_{ij}^{-1}$, and let $r_{(78)}$ denote the 78th shortest of the 378 chords, with multiplicity. Write $X$ for the [exact tetrahedral equilibrium](local/README.md). The current target is
+Let $r_{ij}=\|y_i-y_j\|$, $t_{ij}=1-r_{ij}^2/2$, $E(Y)=\sum_{i<j}r_{ij}^{-1}$, and $X$ be the [certified tetrahedral equilibrium](local/README.md). Every global minimizer has at least 75 contacts. It is now enough to force the 77th shortest chord to be at most $.90$. Proving this for every global minimizer is also necessary for uniqueness, since the candidate has 78 chords shorter than $.814$.
+
+## How to use the remaining graphs
+
+1. **Keep the reference labelling.** The [transport table](transport.txt) already gives a common coordinate system. With $L$ deletions, $78-L$ reference pairs have chords at most $.90$. Every other pair has chord greater than $.90$. At each of the $L$ quadrilaterals both diagonals are long. Only the diagonal specified by the flip bit is known to obey the support bound $1.078$ and the signed turn inequality. The other diagonal is outside the actual triangulation and is longer than $.903$.
+2. **Couple both diagonals to their boundary.** If the two diagonal lengths are $d,e$ and the four sides are $s_1,\ldots,s_4$, Cauchy–Schwarz on the sums of opposite unit vectors gives
 $$
- \text{every global minimizer has } r_{(78)}\le .90.
+ (4-d^2)(4-e^2)\ge\left(4-\tfrac12\sum_{j=1}^4s_j^2\right)^2.
 $$
-It is sufficient by the [78-contact theorem](frontier/README.md) and necessary for uniqueness of the global class because $X$ has 78 chords shorter than .814. Equality at .90 is already covered. The smaller [core](core/README.md) and [extension](extend/README.md) suffice if one proves the stronger bound .85 or .857.
+   At least two distinct sides are shorter than $.85$, one in each supporting triangle by the [short-side theorem](long/README.md), and all four are at most $.90$. The quantity squared on the right is therefore greater than $2.4675$. On a box with sharper upper limits for the four sides and a lower limit on one diagonal, this gives a better upper limit on the other. The quadrilaterals have no vertex in common, so there is no competing assignment of diagonals or sides. One can feed these bounds directly into the univariate residual prices.
+3. **Use a local comparison only on its proved domain.** For a fixed labelling let $G=\sum_{i<j}(t_{ij}-x_i\cdot x_j)^2$. Refit the angular inequality for $E-U-\mu G$, $\mu>0$. Any lower bound $M$ for this expression forces $G\le -M/\mu$ under $E\le U$. The [unconditional stationary test](local/README.md) applies through $G=1.33$ for the known separation. The [marked test](collar/README.md) reaches $2.300$ with extra restrictions. Its four exceptional positions, the bounds on the other edges and the nonedge intervals must all be checked in the same labelling. In particular a diagonal that has been flipped may violate a reference nonedge bound. A new comparison adapted to the disjoint quadrilaterals could cover several rows at once.
+4. **Restrict only the remaining intervals.** A direct route is to refine the short edges joining two sixes with fives opposite, followed by the high halves of the few tight intervals. This [closed the last 77-contact mark](narrow/README.md). In each surviving leaf one can also apply the stationarity checks in Section 4C. The remaining deficit is a certified bound on how much the proof must improve. There is no established running-time guarantee.
 
-## The next reductions to try
-
-1. **One missing diagonal.** [Fourteen marked classes](single/orbits.txt) remain. The worst lower bounds are on regular row 40. Refine the signed turn multiplier on the exceptional edge and use the exact nonedge intervals after deletion. A useful test is to optimize the trial bound on both sides of each possible short-edge cut, keeping the cut with the best weaker child. [This worked on six difficult pairs of deletions](matching/regular.txt). If both children have strict surpluses the parent is excluded. Otherwise retain all unresolved children. Keep an actual hull edge for every supporting-plane test.
-2. **Two missing diagonals.** The [two-quadrilateral list](matching/last.txt) has 311 classes after removing the six mixed cases. The [pure pentagon list](fan/ANGULAR.md) has ten. In both, all other contacts are fixed. On the hardest classes, apply the marked local comparison only after establishing its actual pair intervals under a verified relabelling. Even if this comparison fails, the angular bounds can be used as pruning tests in the 53-coordinate fallback of Section 4C.
-3. **Three or more missing contacts.** Separate the central triangle of a pentagon when present. For the other deletions keep the pair restrictions and all affine inequalities, as in [the compatibility tests](matching/POSITIONS.md). At a partial matching, re-evaluate the coefficients on the forced edges, delete conflicting partners, and use the sum of the cheapest remaining changes as a bound for every completion. Restricting the remaining edge domains may justify a new shared angular inequality. The two-quadrilateral search demonstrates the benefit of explicitly grouping choices around one forced edge. No runtime guarantee for this extension is known.
-
-Sections 1 and 2 explain the adaptation from 15 and 16. The graph counts in Sections 3 and 4A describe the earlier .85 and .857 route. The new .90 theorem closes that branch. The current counts above supersede the corresponding earlier bounds.
+Sections 1 and 2 explain the adaptation from 15 and 16. The graph counts in Sections 3 and 4A describe the earlier $.85$ and $.857$ route. The current bounds above supersede the corresponding earlier bounds.
 
 ## 1. What succeeded at 15 and 16
 

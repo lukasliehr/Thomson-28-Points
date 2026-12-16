@@ -5,8 +5,8 @@ from collections import Counter, defaultdict
 import lzma, sys
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "fan"))
-from rooted import catalog
+import numpy as np
+from itertools import combinations
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled.")
@@ -46,13 +46,12 @@ def oriented(word, u, v):
     return min(key(a, b, c) for a, b in [(u, v), (v, u)] for c in adj[u] & adj[v])
 
 
-def report(write=False):
+def inputs():
     words = [s.split()[0] for s in rows("residual/hulls.xz")]
     lookup = {w: i for i, w in enumerate(words)}
     assert len(lookup) == 4702
     active = {lookup[s.split()[0]] for s in rows("high/reduced.xz")}
-    cases = defaultdict(set)
-    raw = Counter()
+    allpairs = list(combinations(range(28), 2))
     # No pentagon, just one missing contact.
     one = [line.split()[0] for line in rows("residual/single.xz")]
     classes = defaultdict(list)
@@ -62,8 +61,7 @@ def report(write=False):
         if b < 0:
             i = lookup[one[r]]
             if i in active:
-                cases[1, 0].add(i)
-                raw[1, 0] += 1
+                assert allpairs[e] == (u, v)
                 classes[oriented(words[i], u, v)].append((i, e, u, v))
     groups = sorted(sorted(g) for g in classes.values())
     print(
@@ -77,111 +75,154 @@ def report(write=False):
             f"{h} {e} {u} {v} " + (" ".join(str(row[1]) for row in g[1:]) or "-") + "\n"
         )
     file = ROOT / "single/orbits.txt"
-    if write:
-        file.write_text(pairs)
     assert file.read_text() == pairs
-    # Dual matchings with two or more edges.
+    with np.load(ROOT / "near/one.npz", allow_pickle=False) as data:
+        done = {tuple(map(int, a[:2])) for a in data["keys"]}
+    # Both narrow verifiers use exactly this last marked position.
+    assert done.isdisjoint({(370, 5)})
+    assert done | {(370, 5)} == {tuple(g[0][:2]) for g in groups}
+    print("All single-diagonal cases covered.")
     for line in rows("matching/allowed.xz"):
         i, l, *mask = line.split()
-        i, l = int(i), int(l)
-        assert i in active and 2 <= l <= 9 and len(mask) == 78
-        assert sum(bool(int(c, 16)) for c in mask) >= l
-        if l > 2:
-            cases[l, 0].add(i)
-    # At exactly two quadrilaterals use the pair-specific and binary split checks.
-    for line in (ROOT / "matching/last.txt").read_text().splitlines()[1:]:
-        i, a, b, size, margin = map(int, line.split())
-        assert i in active and 0 <= b < a < 78 and size > 0 and margin >= -26640683
-        if profile(words[i]) == (0, 0):
-            cases[2, 0].add(i)
-            raw[2, 0] += size
-    # All fan positions, retaining the actual triangulation.
-    coded = ["".join(chr(65 + len(r)) + r for r in w.split(",")) for w in words]
-    marked = defaultdict(list)
-    for line in rows("fan/remaining.xz"):
-        w, k, p = line.split()
-        marked[lookup[w]].append((int(k), int(p)))
-    schedule = [
-        list(map(int, l.split()))
-        for l in (ROOT / "fan/schedule.txt").read_text().splitlines()
+        assert int(i) in active and 2 <= int(l) <= 9 and len(mask) == 78
+    levels = {}
+    previous = [
+        r for r in records("matching/last.txt") if profile(words[r[0]]) == (0, 0)
     ]
-    for group, rec in zip(catalog(coded, marked), schedule, strict=True):
-        assert group[0] == tuple(rec[:3]) and 0 <= rec[7] < 64
-        for q in range(6):
-            if rec[7] & (1 << q):
-                for i, k, p in group:
-                    if i in active:
-                        cases[q + 2, 1].add(i)
-                        raw[q + 2, 1] += 1
-    P = set(
-        tuple(map(int, s.split()))
-        for s in (ROOT / "residual/counts.txt").read_text().splitlines()[1:]
+    two = records("near/scores.txt")
+    assert len(previous) == len(two) == 311
+    for (i, a, b, size, old), row in zip(previous, two, strict=True):
+        assert (
+            i in active and 0 <= b < a < 78 and size > 0 and (i, a, b, size) == row[:4]
+        )
+        score = max(old, row[4])
+        if score <= 0:
+            levels[i, (b, a)] = score
+    assert len(levels) == 21
+    # Candidate labels are those transported in the orbit proof.
+    sys.path.insert(0, str(ROOT / "matching"))
+    from orbit import partition
+    from masks import elist
+
+    E = edges(words[1235])
+    assert partition()[-1][2] == set(elist())
+    pos = [E.index(allpairs[e]) for e in elist()]
+    families = {}
+    for i, k, j, L, v in records("grouped/ledger.txt"):
+        if v > 0 or k == 6:
+            continue
+        if k == 7:
+            assert i == 1235 and 0 < j < 2**12 and j.bit_count() == L
+            marks = tuple(sorted(pos[h] for h in range(12) if j >> h & 1))
+            levels[i, marks] = v
+        else:
+            assert (i, k, j, L) not in families
+            families[i, k, j, L] = v
+    # Every remaining region is covered by the fixed-count calculation.
+    prices = records("grouped/prices.txt")
+    assert len(families) == len(prices) and set(families) == {r[:4] for r in prices}
+    bounds = {r[:4]: max(families[r[:4]], r[4]) for r in prices}
+    live = defaultdict(list)
+    for i, k, j, L, v, *sel in records("grouped/positions.txt"):
+        key = i, k, j, L
+        assert key in bounds and v <= 0 and len(sel) == L and sel == sorted(set(sel))
+        live[key].append(v)
+        score = max(v, bounds[key])
+        if score <= 0:
+            marks = tuple(sel)
+            levels[i, marks] = max(score, levels.get((i, marks), score))
+    assert {q for q, v in bounds.items() if v <= 0} == set(live)
+    print(
+        "Before the final interval checks",
+        len(levels),
+        sorted(Counter((i, len(m)) for i, m in levels).items()),
     )
-    out = defaultdict(lambda: [[], []])
-    for (L, p), ids in sorted(cases.items()):
-        for i in ids:
-            f, b = profile(words[i])
-            if (f, b, 0, L, p) in P:
-                out[i][p].append(L)
-    for (L, p), ids in sorted(cases.items()):
-        K = [i for i in ids if i in out and L in out[i][p]]
+    return words, levels
+
+
+def records(name):
+    return [
+        tuple(map(int, line.split()))
+        for line in (ROOT / name).read_text().splitlines()[1:]
+    ]
+
+
+def neighbors(word):
+    return [set(ord(x) - 97 for x in s) for s in word.split(",")]
+
+
+def edges(word):
+    E = sorted((u, v) for u, row in enumerate(neighbors(word)) for v in row if u < v)
+    assert len(E) == 78
+    return E
+
+
+def verify_shape(words, levels):
+    for (i, M), v in levels.items():
+        assert (
+            i in (370, 870, 1235)
+            and profile(words[i]) == (0, 0)
+            and 2 <= len(M) <= 4
+            and v <= 0
+        )
+        assert tuple(sorted(set(M))) == M and 0 <= min(M) <= max(M) < 78
+        E = edges(words[i])
+        g = neighbors(words[i])
+        changed = set()
+        for e in M:
+            a, b = E[e]
+            c, d = g[a] & g[b]
+            assert len(g[a]) == len(g[b]) == 6 and len(g[c]) == len(g[d]) == 5
+            assert d not in g[c]
+            changed.update([tuple(sorted((a, b, c))), tuple(sorted((a, b, d)))])
+        assert len(changed) == 2 * len(M)
+    print(
+        "PASS  All retained diagonals have two degree-six ends and two degree-five opposite vertices."
+    )
+
+
+def report(write=False):
+    words, levels = inputs()
+    verify_shape(words, levels)
+    before = len(levels)
+    seen = set()
+    for i, L, v, *sel in records("finish/scores.txt"):
+        key = (i, tuple(sel))
+        assert L == len(sel) and key in levels and key not in seen
+        seen.add(key)
+        if v > 0:
+            del levels[key]
+        else:
+            levels[key] = max(levels[key], v)
+    print("Additional positions excluded", before - len(levels))
+    out = "hull L bound deletions\n"
+    for (i, m), v in sorted(levels.items(), key=lambda z: (len(z[0][1]), *z[0])):
+        out += " ".join(map(str, (i, len(m), v, *m))) + "\n"
+    dest = ROOT / "remaining.txt"
+    if write:
+        dest.write_text(out)
+    assert dest.read_text() == out
+    for L in sorted({len(m) for i, m in levels}):
+        rows0 = {k: v for k, v in levels.items() if len(k[1]) == L}
         print(
             "L",
             L,
-            "p",
-            p,
-            "hulls",
-            len(K),
-            "profiles",
-            sorted(Counter(profile(words[i]) for i in K).items()),
+            "count",
+            len(rows0),
+            "by hull",
+            sorted(Counter(i for i, m in rows0).items()),
+            "energy floor",
+            310491543000 + min(rows0.values()),
+            "billionths",
         )
     print(
-        "Total hulls",
-        len(out),
-        "degree counts",
-        sorted(Counter(profile(words[i]) for i in out).items()),
+        "PASS  Remaining marked positions",
+        len(levels),
+        "hulls",
+        sorted(set(i for i, m in levels)),
+        "global floor in billionths",
+        310491543000 + min(levels.values()),
     )
-    tot = sum(len(q) + len(p) for q, p in out.values())
-    print(
-        "Hull/count triples",
-        tot,
-        "distinct count profiles",
-        len(
-            {
-                (*profile(words[i]), n, p)
-                for i, t in out.items()
-                for p, ls in enumerate(t)
-                for n in ls
-            }
-        ),
-    )
-    print(
-        "One quadrilateral",
-        raw[1, 0],
-        sorted(cases[1, 0]),
-        "one pentagon alone",
-        raw[2, 1],
-        sorted(cases[2, 1]),
-    )
-    assert all(
-        0 <= f <= 1 and 0 <= b <= 2 for f, b in map(profile, (words[i] for i in out))
-    )
-    text = "hull n4 n7 L_without_pentagon L_with_pentagon\n"
-    for i, (plain, fan) in sorted(out.items()):
-        f, b = profile(words[i])
-        fmt = lambda seq: "".join(map(str, seq)) or "-"
-        text += f"{i} {f} {b} {fmt(plain)} {fmt(fan)}\n"
-    path = ROOT / "remaining.txt"
-    if write:
-        path.write_text(text)
-    assert path.read_text() == text
-    short = cases[1, 0] | cases[2, 0] | cases[2, 1]
-    print(
-        "At least 76 contacts", sorted(short), "two quadrilateral positions", raw[2, 0]
-    )
-    assert len(short) == 11 and all(profile(words[i]) == (0, 0) for i in short)
-    assert len(out) == 208 and tot == 1514
-    print("PASS  All remaining branches tabulated.")
 
 
 if __name__ == "__main__":

@@ -1,21 +1,15 @@
 One-quadrilateral marked classes 14 from 17
-L 1 p 0 hulls 4 profiles [((0, 0), 4)]
-L 2 p 0 hulls 11 profiles [((0, 0), 11)]
-L 2 p 1 hulls 4 profiles [((0, 0), 4)]
-L 3 p 0 hulls 109 profiles [((0, 0), 37), ((0, 1), 44), ((0, 2), 2), ((1, 0), 6), ((1, 1), 16), ((1, 2), 4)]
-L 3 p 1 hulls 115 profiles [((0, 0), 38), ((0, 1), 41), ((0, 2), 2), ((1, 0), 11), ((1, 1), 21), ((1, 2), 2)]
-L 4 p 0 hulls 113 profiles [((0, 0), 39), ((0, 1), 45), ((0, 2), 3), ((1, 0), 6), ((1, 1), 16), ((1, 2), 4)]
-L 4 p 1 hulls 115 profiles [((0, 0), 38), ((0, 1), 41), ((0, 2), 2), ((1, 0), 11), ((1, 1), 21), ((1, 2), 2)]
-L 5 p 0 hulls 114 profiles [((0, 0), 40), ((0, 1), 45), ((0, 2), 3), ((1, 0), 6), ((1, 1), 16), ((1, 2), 4)]
-L 5 p 1 hulls 119 profiles [((0, 0), 38), ((0, 1), 43), ((0, 2), 2), ((1, 0), 11), ((1, 1), 22), ((1, 2), 3)]
-L 6 p 0 hulls 118 profiles [((0, 0), 40), ((0, 1), 45), ((0, 2), 4), ((1, 0), 7), ((1, 1), 16), ((1, 2), 6)]
-L 6 p 1 hulls 123 profiles [((0, 0), 38), ((0, 1), 45), ((0, 2), 2), ((1, 0), 11), ((1, 1), 23), ((1, 2), 4)]
-L 7 p 0 hulls 120 profiles [((0, 0), 40), ((0, 1), 46), ((0, 2), 4), ((1, 0), 8), ((1, 1), 16), ((1, 2), 6)]
-L 7 p 1 hulls 142 profiles [((0, 0), 45), ((0, 1), 51), ((0, 2), 2), ((1, 0), 13), ((1, 1), 26), ((1, 2), 5)]
-L 8 p 0 hulls 126 profiles [((0, 0), 42), ((0, 1), 48), ((0, 2), 5), ((1, 0), 9), ((1, 1), 16), ((1, 2), 6)]
-L 9 p 0 hulls 181 profiles [((0, 0), 53), ((0, 1), 69), ((0, 2), 8), ((1, 0), 14), ((1, 1), 27), ((1, 2), 10)]
-Total hulls 208 degree counts [((0, 0), 59), ((0, 1), 76), ((0, 2), 8), ((1, 0), 18), ((1, 1), 36), ((1, 2), 11)]
-Hull/count triples 1514 distinct count profiles 75
-One quadrilateral 17 [47, 370, 533, 870] one pentagon alone 22 [365, 370, 870, 1235]
-At least 76 contacts [47, 365, 370, 533, 870, 1064, 1235, 1352, 1356, 1357, 1814] two quadrilateral positions 697
-PASS  All remaining branches tabulated.
+All single-diagonal cases covered.
+Representative (3, 27) size 12
+Representative (26, 27) size 6
+Representative (4, 27) size 12
+Representative (4, 20) size 12
+Representative (4, 23) size 12
+Representative (4, 11) size 12
+Representative (3, 4) size 12
+Before the final interval checks 59 [((370, 2), 12), ((370, 3), 15), ((370, 4), 4), ((870, 2), 2), ((870, 3), 4), ((1235, 2), 7), ((1235, 3), 11), ((1235, 4), 4)]
+PASS  All retained diagonals have two degree-six ends and two degree-five opposite vertices.
+Additional positions excluded 43
+L 2 count 10 by hull [(370, 5), (1235, 5)] energy floor 310480068539 billionths
+L 3 count 6 by hull [(370, 3), (1235, 3)] energy floor 310480419732 billionths
+PASS  Remaining marked positions 16 hulls [370, 1235] global floor in billionths 310480068539
