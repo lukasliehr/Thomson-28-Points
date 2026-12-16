@@ -64,6 +64,12 @@ struct Block {
     int pos[] = {i, j, k};
     for (int u = 0; u < 3; u++) {
       i64 split = a.b.box[u];
+      if (split > G) {
+        // A second cut can leave both ends strictly inside the grid.
+        if (pos[u] + n <= split / 4096 || pos[u] >= split % 4096)
+          return false;
+        continue;
+      }
       if (split > 0 && pos[u] + n <= split)
         return false;
       if (split < 0 && pos[u] >= -split)
@@ -138,8 +144,11 @@ extern "C" uint64_t sweep(const i64 *T, const i64 *V, const i64 *Y,
       assert(-8 * S <= p[t] && p[t] <= 8 * S);
     assert(0 <= turns[f] && turns[f] <= 8 * 4096);
     int turn = int(turns[f] / 4096);
-    for (int t = 0; t < 3; t++)
-      assert(-G < cuts[3 * f + t] && cuts[3 * f + t] < G);
+    for (int t = 0; t < 3; t++) {
+      i64 c = cuts[3 * f + t];
+      assert((-G < c && c < G) ||
+             (0 < c / 4096 && c / 4096 < c % 4096 && c % 4096 < G));
+    }
     Marked a{{T, V, Y, p, h, cuts + 3 * f},
              p + std::max(0, m) * NN,
              m,

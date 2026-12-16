@@ -123,7 +123,15 @@ def parts(graph, marks, F, h, B, turn, tol, windows=None):
     turns = np.r_[np.zeros(52, np.int64), turn[eextra]]
     cuts = np.zeros((num, 3), np.int64)
     for edge, token in (windows or {}).items():
-        assert type(token) is int and 0 < abs(token) < D and graph[edge] < 0
+        assert 0 <= edge < P and graph[edge] < 0
+        if type(token) is tuple:
+            lo, hi = token
+            assert type(lo) is type(hi) is int and 0 <= lo < hi <= D == 2048
+            if (lo, hi) == (0, D):
+                continue
+            token = -hi if not lo else lo if hi == D else 4096 * lo + hi
+        else:
+            assert type(token) is int and 0 < abs(token) < D
         mask = ids[sel] == edge
         if edge in marks:
             mask[:52] = False
