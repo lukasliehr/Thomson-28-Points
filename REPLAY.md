@@ -27,7 +27,7 @@ The [joint calculation](shallow/README.md) proves the same result with one commo
 python -B verify.py compact --jobs 12
 ~~~
 
-Both global commands include the last spline check. For the compact distribution use `python -B package.py --compact`. It omits binary witnesses for superseded or optional branches. The [independent combinatorial checks](audit/README.md) on the historical intermediate lists are intended for the full repository. They can be run with `python -B audit/check.py`.
+The [smaller last cover](shallow/README.md#a-smaller-last-cover) replaces 2,793 ordinary leaf tests with 2,254 and an explicit mask union. Both global commands include the same last spline check. For the compact distribution use `python -B package.py --compact`. It omits binary witnesses for superseded or optional branches. The [independent combinatorial checks](audit/README.md) on the historical intermediate lists are intended for the full repository. They can be run with `python -B audit/check.py`.
 
 ## Where the coverage is checked
 

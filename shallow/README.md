@@ -35,3 +35,13 @@ Every other position must have a positive bound among the shared and individual 
 ## Reproduction
 
 Run `python -B verify.py compact --jobs 12` from the repository root. This is a separate complete route. It omits the dedicated short-graph census, the diagonal census, the extra single-mark repricing and the large initial single-mark passes. The previous classification files in the repository remain useful for cross-checks.
+
+## A smaller last cover
+
+The compact route also removes 539 ordinary leaf tests. [endgame.py](endgame.py) begins directly at the 59 full markings from the two-deletion and fixed-count proofs. For 56 markings it verifies the complete ordinary binary tree as in [the larger calculation](../finish/README.md).
+
+For the other three markings, let $E$ be the 78 lexicographic edges of hull 1235. Fix its set $M$ of deleted edges and $D$ the twelve distinguished edges defined by [elist](../mixed/masks.py). Assign a bit to each member of $D\setminus M$. Both closed halves at $.815$ are allowed. A verified ordinary leaf cutting only some of these edges excludes every complete bit string extending its partial assignment. Likewise every assignment in [the terminal spline list](../finish/boxes.txt) is an obligation discharged by [the separate spline verifier](../closure/check.py). The compact proof reads their domains directly from the same function as that verifier. It never uses the old negative scores to make an exclusion.
+
+For each partial assignment, include all its images under the supplied permutations preserving $M$. The checker converts the permutations to hull labels and checks bijectivity and preservation of the whole graph and $D$. It then represents the union by an integer with one bit per complete assignment. It requires the full mask of size 1,024, 1,024 and 512 respectively. The tests cover the original continuous intervals, including every choice at equality. They are valid without supposing that the competing point set has any nontrivial automorphism.
+
+[The 2,254 ordinary tests](endgame.txt) are all strictly positive. Together with [165 positive spline tests](../closure/replay.txt) they suffice, without verifying the discarded leaves. The [selection indices](leaf-ids.txt) index the original leaf file in the repository. The compact package stores exactly these selected integer arrays in `shallow/reduced.npz` instead. Neither the selection algorithm nor minimality of the selected set is a premise. The program optionally regenerates the selection with `python -B shallow/endgame.py --select` in a full scratch checkout.

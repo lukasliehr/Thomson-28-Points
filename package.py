@@ -17,7 +17,7 @@ def core():
         "caps": "README.md EXPOSURE.md check.py certificate.json check_cap.py cap.json trial.txt exposure.py jets.json gap_check.py gap.json pack.py",
         "sieve": "README.md run.py edge.py labels.cpp scan.cpp family.cpp verify.py prices.py short850.json engine/* vendor/*",
         "maps": "README.md angles.cpp check.py check_exclusions.py fast.py h6.txt replay.py",
-        "separators": "kernel.py",
+        "separators": "kernel.py PERIMETER.md",
         "wedge": "README.md check.py *.json",
     }
     files = {}
@@ -60,8 +60,29 @@ def compact():
         narrow/last.npz narrow/seed.npy near/one.npz shallow/bounds.npz
     """.split()
     )
+    if "shallow/reduced.npz" in files:
+        keep.remove("finish/leaves.npz")
+        keep.add("shallow/reduced.npz")
     if not keep <= files.keys():
         raise ValueError(sorted(keep - files.keys()))
+    if "finish/leaves.npz" in keep:
+        import numpy as np
+        import zipfile
+
+        ids = list(map(int, files["shallow/leaf-ids.txt"].split()))
+        archive = io.BytesIO()
+        with (
+            np.load(io.BytesIO(files["finish/leaves.npz"]), allow_pickle=False) as data,
+            zipfile.ZipFile(archive, "w") as out,
+        ):
+            for field in ("keys", "F", "h", "B", "turns"):
+                raw = io.BytesIO()
+                np.save(raw, data[field][ids], allow_pickle=False)
+                info = zipfile.ZipInfo(field + ".npy")
+                out.writestr(info, raw.getvalue(), compress_type=zipfile.ZIP_LZMA)
+        files["shallow/reduced.npz"] = archive.getvalue()
+        keep.remove("finish/leaves.npz")
+        keep.add("shallow/reduced.npz")
     files = {
         p: v for p, v in files.items() if not p.endswith((".npz", ".npy")) or p in keep
     }

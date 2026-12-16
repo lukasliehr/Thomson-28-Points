@@ -74,3 +74,13 @@ python -B closure/check.py 9
 ~~~
 
 This [standalone last step](replay.txt) assumes the preceding geometric and assignment reductions. It reads fixed integer witnesses and does no fitting. The [ledger](scores.txt) uses zero-based assignment numbers, omitting the input header. The full proof command also regenerates and checks the input list. The optimization that suggested the witnesses used smooth minima on progressively finer grids and L-BFGS. Orthogonalizing, sparsifying and rounding the factor rows reduces the file size. Only the resulting integer arrays enter the verification.
+
+## Optional numerical experiment
+
+[refit.py](refit.py) implements the sampled objective and its analytic gradient in NumPy and SciPy. It starts at the decoded certificate for a specified data line. It is an illustration of the method, with a different search schedule from the original discovery. For example, from a checkout with the search dependencies installed run
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python -B closure/refit.py 11 --nodes 17 --steps 10 --replay
+~~~
+
+For values $v_i$ on a sample grid it uses $-t\log\sum_i\exp(-v_i/t)$ in place of each minimum, with $t>0$. Its derivatives are weighted averages with weights proportional to $\exp(-v_i/t)$. At the knots of the turn weight the search enforces the interval $[0,1/4]$. It minimizes the negative of the resulting sampled lower estimate. The optional replay rounds the initial and refitted arrays separately and evaluates the rigorous bounds. An improvement on the grid can weaken the continuous certificate. The experiment never writes the proof archive.

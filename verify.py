@@ -93,10 +93,13 @@ def verify(stage, jobs, output=None):
             check("narrow/last.py", jobs)
             check("grouped/counts.py", folder, jobs)
             check("grouped/terminal.py", folder, jobs)
-        check("finish/check_leaves.py", jobs)
-        check("remaining.py", *(["--joint"] if compact else []))
-        check("transport.py")
-        check("finish/boxes.py")
+        if compact:
+            check("shallow/endgame.py", jobs)
+        else:
+            check("finish/check_leaves.py", jobs)
+            check("remaining.py")
+            check("transport.py")
+            check("finish/boxes.py")
     if stage in ("current", "compact", "closure"):
         check("closure/check.py", jobs)
     if stage in ("all", "core", "geometry"):

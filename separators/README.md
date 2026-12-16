@@ -24,7 +24,7 @@ For a face write \(T_f\) for half its spherical area. On the cycle we use
 \]
 For a quadrilateral set \(P(a)=\arcsin(a^2/(4-a^2))/2\). Split along one diagonal. In a triangle whose adjacent sides have angular lengths \(x,y\), the half area is the absolute argument of \(1+\tan(x/2)\tan(y/2)e^{i\gamma}\), where \(\gamma\) is the included angle. This follows by the determinant formula for the solid angle. The product of tangents is below one, so the argument is bounded by the arcsine of the product. Apply the arithmetic-geometric mean inequality followed by convexity of arcsine to the two squared tangents. The two triangle areas bound the smaller disk even when the diagonal lies outside it, by signed area in their common open hemisphere.
 
-For a pentagon put \(x(a)=2\arcsin(a/2)\). The [polygonal isoperimetric argument](../core/README.md#1-small-cycles-by-area-alone) applies, since \(.56<x(a)<1.16<2\pi/5\). If the mean arc length is \(x\), the half area is at most
+For a pentagon put \(x(a)=2\arcsin(a/2)\). The [polygonal isoperimetric argument](PERIMETER.md) applies, since \(.56<x(a)<1.16<2\pi/5\). If the mean arc length is \(x\), the half area is at most
 \[
  5f(x),\qquad f(x)=\arcsin\big(\cos(\pi/5)/\cos(x/2)\big)-3\pi/10.
 \]
