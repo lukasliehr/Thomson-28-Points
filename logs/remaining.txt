@@ -9,7 +9,7 @@ Representative (4, 11) size 12
 Representative (3, 4) size 12
 Before the final interval checks 59 [((370, 2), 12), ((370, 3), 15), ((370, 4), 4), ((870, 2), 2), ((870, 3), 4), ((1235, 2), 7), ((1235, 3), 11), ((1235, 4), 4)]
 PASS  All retained diagonals have two degree-six ends and two degree-five opposite vertices.
-Additional positions excluded 43
-L 2 count 10 by hull [(370, 5), (1235, 5)] energy floor 310480068539 billionths
-L 3 count 6 by hull [(370, 3), (1235, 3)] energy floor 310480419732 billionths
-PASS  Remaining marked positions 16 hulls [370, 1235] global floor in billionths 310480068539
+Additional positions excluded 56
+L 2 count 2 by hull [(1235, 2)] energy floor 310487354208 billionths
+L 3 count 1 by hull [(1235, 1)] energy floor 310488108980 billionths
+PASS  Remaining marked positions 3 hulls [1235] global floor in billionths 310487354208

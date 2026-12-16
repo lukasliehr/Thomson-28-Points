@@ -4,21 +4,27 @@
 
 The [proof strategy and next calculations](ROUTE.md) compare the 15- and 16-point methods, give the new reductions and identify the remaining cases. [Sources](SOURCES.md) include the two pinned repositories. All energies below count each unordered pair once on the unit sphere.
 
-## Main result
+## The hull is determined
 
-Write $X$ for the [certified tetrahedral equilibrium](local/README.md), $H(Y)$ for the graph of chords of length at most $.90$ and $E(Y)=\sum_{i<j}1/\|y_i-y_j\|$. The [77-contact theorem](narrow/README.md) gives
-$$
-\boxed{\quad \nabla_{(S^2)^{28}} E(Y)=0,\quad E(Y)\le E(X),\quad |E(H(Y))|\ge77
-\quad\Longrightarrow\quad Y\cong X.\quad}
-$$
-Congruence allows an orthogonal transformation and relabelling. The [full reduction](finish/README.md) gives a stronger description of the possible exceptions. Any noncongruent stationary competitor with energy at most $E(X)$ has **75 or 76 contacts**. In a suitable labelling, its entire contact graph is obtained from the 78-edge graph of $X$ by deleting **two or three vertex-disjoint edges** in one twelve-edge orbit. The nontriangular contact faces are vertex-disjoint quadrilaterals. All contact degrees and all hull triangulation degrees are five or six.
+Write $X$ for the [certified tetrahedral equilibrium](local/README.md), $H(Y)$ for the graph of chords of length at most $.90$, and $E(Y)=\sum_{i<j}1/\|y_i-y_j\|$ on the unit sphere.
 
-There are [16 marked triangulations](remaining.txt) on just **two hulls**, giving [eight contact graphs](templates.txt). [The transport table](transport.txt) gives the full vertex permutation and actual choice of diagonals for every row. The necessity of these conditions does not establish that any such competitor exists.
+**Every global minimizer has a simplicial convex hull with exactly the edge graph of $X$.** In particular its hull has 78 edges, 52 triangular faces, twelve vertices of degree five and sixteen of degree six. The [proof](finish/README.md) applies to any stationary $Y$ with $E(Y)\le E(X)$. It does not impose tetrahedral symmetry on $Y$.
+
+In the labels of [the equilibrium](local/candidate.txt), only the following three possibilities remain for a noncongruent competitor. Each listed pair is an edge of the actual hull longer than $.90$. All other hull edges have length at most $.90$.
+
+| Row | Long edges in candidate labels | Contacts | Open chord assignments |
+|---:|---|---:|---:|
+| 0 | $(0,7),(1,15)$ | 76 | 127 |
+| 1 | $(0,7),(3,4)$ | 76 | 25 |
+| 2 | $(0,7),(1,15),(2,11)$ | 75 | 13 |
+
+[The transport table](transport.txt) checks each relabelling on the entire hull. The quadrilaterals made by deleting the long edges have disjoint vertex sets. In every case the contact graph contains the same 74 reference edges. Among the twelve edges of the longest reference orbit, at least three lengths exceed $.815$ and at most eight reach $.815$. After alignment with $X$, any such competitor must have Frobenius displacement greater than $.4657$ and squared Gram error greater than $2$ by the [orbit comparison](collar/README.md#a-comparison-allowing-all-twelve-edges-of-the-longest-orbit).
+
+[The 77-contact theorem](narrow/README.md) proves congruence to $X$ whenever $Y$ is stationary, $E(Y)\le E(X)$ and $H(Y)$ has at least 77 edges. Congruence allows an orthogonal transformation and relabelling. The three exceptional rows are necessary cases. Their realizability at this energy is open.
 
 The global energy bracket is
 $$
- 310.480068539\le E_{28}\le E(X)
- =310.49154235820184904127783508071688211016\ldots .
+ \boxed{310.487354208\le E_{28}\le E(X)=310.49154235820184904127783508071688211016\ldots .}
 $$
 
 The [equilibrium calculation](local/candidate.py) encloses $E(X)$ to 100 decimal places. Its exact parameter box defines one tetrahedron and two 12-point orbits with the order-12 tetrahedral rotation group. The [coordinate table](local/candidate.txt) has error below $10^{-125}$ per entry. The 100 decimals refer to this equilibrium.
@@ -34,16 +40,16 @@ Compactness and divergence at collision give a global minimizer, which is statio
 | Any pentagon | [Excluded for all six possible quadrilateral counts](fan2/README.md) |
 | $L\ge5$, no pentagon | [Excluded by matching, ordering and complete assignments](grouped/README.md) |
 | $L=4$, no pentagon | [Excluded by the final interval checks](finish/README.md) |
-| $L=3$, no pentagon | [Six marked rows, energy at least 310.480419732](remaining.txt) |
-| $L=2$, no pentagon | [Ten marked rows, energy at least 310.480068539](remaining.txt) |
+| $L=3$, no pentagon | [One marked row, energy at least 310.488108980](remaining.txt) |
+| $L=2$, no pentagon | [Two marked rows, energy at least 310.487354208](remaining.txt) |
 
 For a retained row the third column $b$ certifies $E(Y)\ge U+10^{-9}b$. Take the minimum over the exhaustive list. [The combined checker](remaining.py) reproduces these [bounds and counts](logs/remaining.txt).
 
 ## What remains
 
-The first column of [remaining.txt](remaining.txt) is the zero-based line index in [hulls.xz](residual/hulls.xz). The second column is $L$. Following the bound are all $L$ deleted indices among the 78 lexicographically sorted edges, starting at zero. Hulls 370 and 1235 correspond to regular rows 40 and 221. In each triangulation every deleted edge joins degree-six vertices and has two degree-five opposite vertices.
+Start with [the remaining assignments](finish/boxes.txt). The [2,793 final leaf tests](finish/replay.txt) leave 219 of 2,560 assignments. [Relabelling with the marks fixed](finish/boxes-run.txt) leaves **165 representatives**. The counts in the table above are after this reduction. The twelve chord columns are indexed in the candidate labels above. M denotes a missing contact with length in $(.90,1.078)$, 0 a chord in $[.562,.815]$ and 1 a chord in $[.815,.90]$. The first two columns identify the row and its integer energy bound. All 66 other hull edges are contacts.
 
-[The graph comparison](transport.py) uses the exact candidate coordinates to obtain a common labelling. The remaining cases can be approached through the actual supporting triangulations or through the eight graphs in the candidate labels. The latter description preserves all contacts. A restored candidate diagonal can differ from the actual supporting diagonal. The [next reductions](ROUTE.md) use this distinction.
+[remaining.txt](remaining.txt) gives the same three cases in the original hull labels. The first column is the zero-based line index in [hulls.xz](residual/hulls.xz), here 1235 throughout, corresponding to regular row 221. After $L$ and the bound, the deleted positions are indexed in the 78 lexicographically sorted edges starting at zero. The [next reductions](ROUTE.md) exploit the common hull, including an [exact formula](finish/STARS.md) coupling twelve pairs outside the hull to their incident triangles.
 
 ## Mathematical reductions
 
@@ -56,7 +62,7 @@ The first column of [remaining.txt](remaining.txt) is the zero-based line index 
 
 The standalone compressed core is below 1 MB. It is the fastest entry point. The original research archive through .857 is retained for comparison. The .90 and full-interval results use the current repository sources and data. Run `python -B package.py` to build a standalone archive of the exact source and certificate files in the root manifest. Both versions use Python and native C/C++ checkers. No Lean build or earlier proof download is required.
 
-The [isolated core check](logs/isolated.txt) took 171.89 seconds with three workers on a busy Worldstream server. The [earlier run](logs/core.txt) took 88.38 seconds. The [triangular proof](logs/triangle.txt) took 884.24 seconds on Worldstream with three workers. The [77-contact run](logs/single.txt) and [matching run](logs/matching.txt) regenerated their trial factors. The [affine calculations](logs/projection.txt), [pair passes](matching/pair-runs.txt) and [fixed-fan refinement](logs/pentagons.txt) were checked by stage. The [pentagon](fan2/replay.txt), [degree](many/replay.txt), [single](narrow/base.txt), [last boxes](narrow/last.txt), [double](near/two.txt), [ordered](grouped/counts.txt), [fixed-count](grouped/terminal.txt) and [final](finish/replay.txt) runs were also verified by stage. The combined command assembles these checks. These timings apply only to the proved reductions. The scripts use Linux, Bash, GCC and G++ with C++20, OpenMP and signed 128-bit integers, Python 3.12.16, NumPy 2.5.5 and python-flint 0.8.0. Keep assertions enabled. On an extracted copy check the manifest, then run one of these commands with an interpreter that has the [dependencies](requirements.txt).
+The [isolated core check](logs/isolated.txt) took 171.89 seconds with three workers on a busy Worldstream server. The [earlier run](logs/core.txt) took 88.38 seconds. The [triangular proof](logs/triangle.txt) took 884.24 seconds on Worldstream with three workers. The [77-contact run](logs/single.txt) and [matching run](logs/matching.txt) regenerated their trial factors. The [affine calculations](logs/projection.txt), [pair passes](matching/pair-runs.txt) and [fixed-fan refinement](logs/pentagons.txt) were checked by stage. The [pentagon](fan2/replay.txt), [degree](many/replay.txt), [single](narrow/base.txt), [last boxes](narrow/last.txt), [double](near/two.txt), [ordered](grouped/counts.txt), [fixed-count](grouped/terminal.txt) and [final](finish/replay.txt) runs were also verified by stage. The [orbit comparison](collar/orbit.txt) is the last local check. The combined command assembles these checks. These timings apply only to the proved reductions. The scripts use Linux, Bash, GCC and G++ with C++20, OpenMP and signed 128-bit integers, Python 3.12.16, NumPy 2.5.5 and python-flint 0.8.0. Keep assertions enabled. On an extracted copy check the manifest, then run one of these commands with an interpreter that has the [dependencies](requirements.txt).
 
 ~~~sh
 sha256sum --quiet -c SHA256SUMS
@@ -65,7 +71,7 @@ python -B triangle.py 3
 python -B verify.py core --jobs 3
 ~~~
 
-The first command after the hash check includes the triangular theorem. Use `--out tmp/match` on a fresh directory to keep the numerical proposals. Allow several GB of temporary space. The other two proof commands replay smaller subsets. The historical `all` mode replays the earlier stages through .857. To replay the latest reduction on the existing server from the local machine, run
+The first command after the hash check includes the triangular theorem. For a shorter replay of the final stages alone, see [the final proof](finish/README.md#replay). Use `--out tmp/match` on a fresh directory to keep the numerical proposals. Allow several GB of temporary space. The other two proof commands replay smaller subsets. The historical `all` mode replays the earlier stages through .857. To replay the latest reduction on the existing server from the local machine, run
 
 ~~~sh
 ssh -o BatchMode=yes worldstream 'cd ~/N28 && export PATH=$HOME/N16/env/py/bin:$PATH && python -B verify.py current --jobs 3'
@@ -73,7 +79,7 @@ ssh -o BatchMode=yes worldstream 'cd ~/N28 && export PATH=$HOME/N16/env/py/bin:$
 
 | Stage | Scope and recorded checks |
 |---|---|
-| `current` | [Triangular theorem](logs/triangle.txt), [wide parent catalogue](logs/broad.txt), [degree-eight exclusion](logs/valence.txt), [one-diagonal prices](logs/diagonal.txt), [marked angular check](logs/marked-angular.txt), [matching checks](matching/README.md), [pentagon exclusion](fan2/README.md), [ordered deletions](grouped/README.md), [combined counts](logs/remaining.txt) and [transport](logs/transport.txt) |
+| `current` | [Triangular theorem](logs/triangle.txt), [wide parent catalogue](logs/broad.txt), [degree-eight exclusion](logs/valence.txt), [one-diagonal prices](logs/diagonal.txt), [marked angular check](logs/marked-angular.txt), [matching checks](matching/README.md), [pentagon exclusion](fan2/README.md), [ordered deletions](grouped/README.md), [combined counts](logs/remaining.txt) and [transport](logs/transport.txt), [last assignments](finish/boxes-run.txt) and [orbit comparison](collar/orbit.txt) |
 | `core` | [Complete conditional .85 proof](logs/core.txt), including generation, fitting, interval verification and the stationary comparison |
 | `geometry` | [Global geometry and incidence](logs/geometry.txt), including the full-width short-cycle proof |
 | `local` | [Unrestricted and stationary local bounds](local/replay.txt) |

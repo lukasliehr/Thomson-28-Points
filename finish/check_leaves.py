@@ -22,9 +22,12 @@ def one(job):
     M = E[list(mark)]
     win = {}
     for token in path:
-        e = abs(token) - 1
-        assert 0 <= e < 378 and g[e] < 0 and e not in M and e not in win
-        win[e] = 1536 * (1 if token > 0 else -1)
+        j, e = divmod(abs(token) - 1, 378)
+        assert g[e] < 0
+        split = 1536 if j == 0 else 1792 if j == 1 else j - 2
+        lo, hi = win.get(e, (0, 2048))
+        assert lo < split < hi
+        win[e] = (lo, split) if token < 0 else (split, hi)
     return rounded_price(g, M, F[k], h[k], B[k], turns[k], 1, 230, win)
 
 
@@ -50,22 +53,37 @@ def run(jobs, write):
     for ids in groups.values():
         cover([tasks[k][2] for k in ids])
     assert 560 * 2048 + 340 * 1536 == 815 * 2048
+    assert 560 * 2048 + 340 * 1792 == 2048 * 857 + 1024
     with tempfile.TemporaryDirectory() as d:
         kernel.build(Path(d))
         first = one(tasks[0])
         with get_context("fork").Pool(jobs) as pool:
             values = [first] + pool.map(one, tasks[1:], chunksize=1)
     text = "hull L bound deletions\n"
+    masks = "hull L bound deletions_then_signed_cuts\n"
     closed = []
     for (i, mark), ids in sorted(groups.items()):
         v = min(values[k] for k in ids)
         text += " ".join(map(str, (i, len(mark), v, *mark))) + "\n"
         if v > 0:
             closed.append(v)
+        else:
+            for k in ids:
+                if values[k] <= 0:
+                    masks += (
+                        " ".join(
+                            map(str, (i, len(mark), values[k], *mark, *tasks[k][2]))
+                        )
+                        + "\n"
+                    )
     file = HERE / "scores.txt"
     if write:
         file.write_text(text)
     assert file.read_text() == text
+    p = HERE / "open.txt"
+    if write:
+        p.write_text(masks)
+    assert p.read_text() == masks
     print(
         "PASS  Checked",
         len(tasks),

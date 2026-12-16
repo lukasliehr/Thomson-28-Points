@@ -1,7 +1,6 @@
 """Express all open contact graphs in the labels of the exact candidate."""
 
 from remaining import ROOT, records, rows, edges, combinations, defaultdict, sys
-from itertools import product
 from collections import Counter
 
 sys.path.insert(0, str(ROOT / "local"))
@@ -75,6 +74,8 @@ def data():
         if len(adj[i]) == len(adj[j]) == 6 and len(adj[a]) == len(adj[b]) == 5:
             reverse[i, j] = (a, b)
     assert len(reverse) == 12
+    assert {e for e in T if dot(x[e[0]], x[e[1]]) < Q(17, 25)} == set(reverse)
+    assert all(dot(x[i], x[j]) > Q(3, 5) for i, j in T)
     assert {i for i, j in reverse} == set(range(4)) and {j for i, j in reverse} == set(
         range(4, 16)
     )
@@ -86,18 +87,40 @@ def data():
         assert len(V) == 3 and pairs == set(combinations(sorted(V), 2))
         small += sorted(V)
     assert sorted(small) == list(range(16, 28))
+    # Each of these 12 edges covers two separate triangles of the hull.
+    stars = {tuple(sorted(e + (i,))) for e, f in reverse.items() for i in f}
+    assert len(stars) == 24 and len(set(reverse.values())) == 12
+    assert all(set(combinations(t, 2)) <= T for t in stars)
+    assert all(sum(a in t for t in stars) == 6 for a in range(4))
     return T, reverse
 
 
 def compute(words, positions):
     T, R = data()
+    # A single common 74-edge subgraph of the candidate triangulation.
+    allowed = {(0, 7), (1, 15), (2, 11), (3, 4)}
+    cases = [((0, 7), (1, 15)), ((0, 7), (3, 4)), ((0, 7), (1, 15), (2, 11))]
+    covers = [allowed - {(2, 11)}, allowed - {(3, 4)}]
+    assert set.union(*covers) == allowed
+    # A nonsimplicial facet would admit another triangulation by one flip.
+    ref = signature(T)[0]
+    for e, f in R.items():
+        assert f not in T and signature((T - {e}) | {f})[0] != ref
+    print("All twelve single flips differ from the reference triangulation.")
+    for domain in covers:
+        assert domain <= set(R) and len(T - domain) == 75
+        assert len({v for e in domain for v in e + R[e]}) == 12
+    assert len(T - allowed) == 74 and len({v for e in allowed for v in e + R[e]}) == 16
+    # Cauchy bound for the other diagonal of a contact quadrilateral.
+    assert (4 - Q(85, 100) ** 2 - Q(9, 10) ** 2) ** 2 > (4 - Q(9, 10) ** 2) * (
+        4 - Q(1447, 1000) ** 2
+    )
     targets = {}
-    for L in (2, 3):
-        for S in combinations(sorted(R), L):
-            if len({a for a, b in S}) != L:
-                continue
-            key, order = signature(T - set(S))
-            targets.setdefault(key, (S, order))
+    for S in cases:
+        key, order = signature(T - set(S), set(S))
+        assert key not in targets
+        targets[key] = (S, order)
+    assert len({signature(T - set(S))[0] for S in cases}) == len(cases)
     output = "row template flips permutation_to_candidate\n"
     template = {}
     count = Counter()
@@ -107,13 +130,28 @@ def compute(words, positions):
         M = {E[b] for b in ids}
         H = set(E) - M
         assert len(H) == 78 - L and len(M) == L
-        key, order = signature(H)
+        key, order = signature(H, M)
         assert key in targets, (i, ids)
         S, dest = targets[key]
+        assert set(S) <= allowed
         P = [dest[order.index(j)] for j in range(28)]
         assert sorted(P) == list(range(28))
         assert transport(P, H) == T - set(S)
+        assert any(T - domain <= transport(P, H) for domain in covers)
+        assert (0, 7) in S
+        if set(S) == {(0, 7), (3, 4)}:
+            # One positive cyclic shift of candidate coordinates takes
+            # this pair to the four-exception comparison domain.
+            pi = []
+            for a in range(28):
+                b, j = divmod(a, 4)
+                start = 1 if b <= 3 else 4
+                block = 0 if b == 0 else start + (b - start + 1) % 3
+                pi.append(4 * block + [0, 2, 3, 1][j])
+            assert sorted(pi) == list(range(28)) and transport(pi, T) == T
+            assert transport(pi, S) == {(0, 9), (1, 8)}
         actual = transport(P, M)
+        assert i == 1235 and actual == set(S) and transport(P, E) == T
         switches = []
         corners = set()
         for e in S:
@@ -140,7 +178,11 @@ def compute(words, positions):
     table = "template rows missing_candidate_chords\n"
     for s, k in template.items():
         table += f"{k} {count[k]} " + " ".join(f"{a}-{b}" for a, b in s) + "\n"
+    assert len(positions) == len(seen) == len(template) == 3
     print(table, end="")
+    print(
+        "Every row has the full candidate triangulation. No diagonal switches are needed."
+    )
     print(
         "PASS  Positions",
         len(positions),
