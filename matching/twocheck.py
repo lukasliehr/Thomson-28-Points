@@ -34,15 +34,33 @@ def one(i, slot=None, group=None):
     x = np.load(
         folder / level / f"b{i if slot is None else slot}.npy", allow_pickle=False
     )
+    pairs = wanted[i] if group is None else group
+    return [
+        pair
+        for pair, v in zip(
+            pairs,
+            scores(
+                g,
+                x,
+                pairs,
+                1 if level != "pair" else 4,
+                180 if level != "pair" else 150,
+            ),
+            strict=True,
+        )
+        if v <= 0
+    ]
+
+
+def scores(g, x, pairs, tol, pieces):
+    marks = np.flatnonzero(g < 0)
     assert x.shape == (28 * 24 * 26 + 28 + 6 * 378 + 2,) and np.max(np.abs(x)) < 10
     F, h, B, _, _ = round_trial(np.r_[x[:-380], x[-2:]], 24, 26)
     t = np.rint(np.minimum(2.0, (np.sqrt(0.5) + 1.8 * x[-380:-2]) ** 2) * 16384).astype(
         np.int64
     )
-    base, z, face, axis, ids, sg, out, n = kernel.parts(
-        g, marks, F, h, B, t, 1 if level != "pair" else 4
-    )
-    prices = nonedge(z, g, 180 if level != "pair" else 150)
+    base, z, face, axis, ids, sg, out, n = kernel.parts(g, marks, F, h, B, t, tol)
+    prices = nonedge(z, g, pieces)
     assert len(marks) == 78 and len(out) == 208
     base = int((base * U**2).lower().floor().unique_fmpz()) + sum(map(int, out[:52]))
     delta = []
@@ -51,8 +69,7 @@ def one(i, slot=None, group=None):
         delta.append(
             sum(int(out[52 + k]) - int(out[face[k]]) for k in [2 * j, 2 * j + 1])
         )
-    pairs = wanted[i] if group is None else group
-    remaining = []
+    result = []
     adj = np.zeros((28, 28), np.int8)
     adj[I, J] = adj[J, I] = g < 0
     for start in range(0, len(pairs), 256):
@@ -69,9 +86,8 @@ def one(i, slot=None, group=None):
             assert (
                 len({face[2 * u], face[2 * u + 1], face[2 * v], face[2 * v + 1]}) == 4
             )
-            if base + delta[u] + delta[v] + (int(pr) << 16) <= 0:
-                remaining.append((u, v))
-    return remaining
+            result.append(base + delta[u] + delta[v] + (int(pr) << 16))
+    return result
 
 
 def verify(dest, jobs, write=False, paired=False):

@@ -350,9 +350,14 @@ struct Fit {
     static thread_local double tmp[W];
     constexpr double jump = .075;
     constexpr double balance = .012;
+#ifdef LINEAR_PRICE
+    double lam = .008 * x.v[Q - 2];
+    cost -= 2 * least * lam;
+#else
     double lam = balance * (x.v[Q - 2] * x.v[Q - 2] - x.v[Q - 1] * x.v[Q - 1]);
     cost -= balance * (2 * least * x.v[Q - 2] * x.v[Q - 2] -
                        2 * most * x.v[Q - 1] * x.v[Q - 1]);
+#endif
     for (auto &f : face) {
       int m = f.mark >= 0;
       const auto &h = T.h[m];
@@ -393,6 +398,27 @@ struct Fit {
         }
       R &out = st[q++];
       if (g) {
+#ifdef TRIM_WEIGHTS
+        // Search only. Skip terms with negligible soft-min weight.
+        double s = 0, u = 0, y = 0, z = 0, zeta = 0;
+        memset(out.g, 0, sizeof(out.g));
+        for (int p = 0; p < W; p++) {
+          double val = tmp[p];
+          if (val > v + 36 * t) continue;
+          double a = exp((v-val)/t);
+          s += a;
+          u += a*h[0][p]; y += a*h[1][p]; z += a*h[2][p];
+          zeta += a*h[3][p];
+          out.g[0][p/(n*n)] += a;
+          out.g[1][(p/n)%n] += a;
+          out.g[2][p%n] += a;
+        }
+        out.derivative = (m && vK*vK<2.) ? 8.*vK*scaleK*zeta/s : 0.;
+        out.angle[0] = u/s; out.angle[1] = y/s; out.angle[2] = z/s;
+        for(int j=0;j<3;j++)
+          for(int k=0;k<n;k++)
+            out.g[j][k] /= s;
+#else
         double s = 0, u = 0, y = 0, z = 0;
         for (int p = 0; p < W; p++) {
           double v1 = exp(max(-40., (v - tmp[p]) / t));
@@ -427,6 +453,7 @@ struct Fit {
             out.g[0][i] += u;
             out.g[1][j] += u;
           }
+#endif
         v -= t * log(s);
       }
       if (m)
@@ -521,8 +548,12 @@ struct Fit {
         mass += st[j].wt;
       }
     }
+#ifdef LINEAR_PRICE
+    g->v[Q - 2] = .008 * (mass - 2 * least);
+#else
     g->v[Q - 2] = 2 * balance * x.v[Q - 2] * (mass - 2 * least);
     g->v[Q - 1] = 2 * balance * x.v[Q - 1] * (2 * most - mass);
+#endif
 #endif
     for (int j = 0; j < q; j++) {
       auto &f = face[j];

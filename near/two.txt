@@ -1,0 +1,9 @@
+Compiled.
+Roots 11 103.3
+Groups 40 cases 58 seconds 173.4
+Groups 80 cases 98 seconds 173.4
+Groups 120 cases 138 seconds 173.4
+Groups 160 cases 178 seconds 173.4
+Groups 200 cases 239 seconds 176.2
+Groups 240 cases 306 seconds 176.2
+PASS  Verified 311 representatives with 243 trials. Remaining 21 classes, 81 placements. [(370, 12), (870, 2), (1235, 7)] seconds 176.2

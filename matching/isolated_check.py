@@ -35,15 +35,22 @@ def price(graph, marks, x, tol, pieces, windows=None):
     turns = np.rint(
         np.minimum(2.0, (np.sqrt(0.5) + 1.8 * x[-380:-2]) ** 2) * 16384
     ).astype(np.int64)
+    return rounded_price(graph, marks, F, h, B, turns, tol, pieces, windows)
+
+
+def rounded_price(graph, marks, F, h, B, turns, tol, pieces, windows=None):
     base, z, face, axis, ids, sg, out, n = kernel.parts(
         graph, marks, F, h, B, turns, tol, windows
     )
-    assert len(set(map(int, face))) == 4 and len(out) == 56
+    assert 1 <= len(marks) <= 2
+    assert len(set(map(int, face))) == 2 * len(marks) and len(out) == 52 + 2 * len(
+        marks
+    )
     total = sum(map(int, out)) - sum(int(out[f]) for f in face)
     adj = np.zeros((28, 28), np.int64)
     adj[I, J] = adj[J, I] = graph < 0
     adj[I[marks], J[marks]] = adj[J[marks], I[marks]] = 0
-    assert adj.sum() == 152
+    assert adj.sum() == 156 - 2 * len(marks)
     common = np.minimum(3, (adj @ adj)[I, J])
     a, b = 1 - Q(900, 1000) ** 2 / 2, 1 - Q(562, 1000) ** 2 / 2
     for j in range(4):
