@@ -1,0 +1,10 @@
+BUILD/p -m5a 27
+329824 triangulations written to stdout; cpu=0.82 sec
+parent order 27 count 329824
+BUILD/p -m5a 28
+1204737 triangulations written to stdout; cpu=3.14 sec
+parent order 28 count 1204737
+Order 27, 329824 distinct maps, 97968165 rooted, disk recurrence 97968165
+Order 28, 1204737 distinct maps, 373267186 rooted, disk recurrence 373267186
+PASS  Both parent lists are complete.
+PASS  Parent census 29.24 s

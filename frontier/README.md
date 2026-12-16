@@ -19,7 +19,7 @@ On a nonedge, zero common neighbors forces chord above 1.14 by the common-contac
 * With no four, generate the [minimum-degree-five parents](../core/README.md#3-covering-all-the-maps) on 28 vertices. With one four, reverse either its deletion from a 27-vertex parent or a flip in a 28-vertex parent. The two high neighbors required by that argument follow from the full-width small-cycle estimates. The [same verified table](../sieve/short900.json) on all faces leaves respectively 1,033, 1,900 and 0 records.
 * With two or more fours, first apply [link charges](../link/README.md), which rule out the profiles containing at least four sevens and the pair \((5,3)\). Use [two rings and disk insertion](../disk/README.md) on the other profiles. The same table leaves exactly 1,861 records. The option to emit those records stops the disk stage before its separate pair passes.
 
-The generator in the first step is the bundled, unmodified plantri 5.8, whose completeness is trusted. The other steps have explicit coverage arguments. The 4,794 records include repeated rooted copies. Deduplication compares complete adjacency after relabelling. Equality is sufficient for a certified match, independently of whether every possible duplication is detected. There are 2,745 representatives in this run.
+The first step uses the bundled, unmodified plantri 5.8 and [checks its output independently](../parents/README.md). The other steps have explicit coverage arguments. The 4,794 records include repeated rooted copies. Deduplication compares complete adjacency after relabelling. Equality is sufficient for a certified match, independently of whether every possible duplication is detected. There are 2,745 representatives in this run.
 
 ## 3. Price the pairs, then the triangles
 

@@ -1,6 +1,6 @@
 # Verification guide
 
-The [main argument](README.md) reduces global optimality and uniqueness to exclusion of three lists of intervals. The [terminal comparison](closure/README.md) closes all of them. This file describes how to check the numerical and finite parts. The geometric arguments accompanying the programs are part of the proof.
+The [proof manuscript](PROOF.md) and [outline](README.md) reduce global optimality and uniqueness to exclusion of three lists of intervals. The [terminal comparison](closure/README.md) closes all of them. This file describes how to check the numerical and finite parts. The geometric arguments accompanying the programs are part of the proof.
 
 ## Running the checks
 
@@ -36,6 +36,7 @@ The [smaller last cover](shallow/README.md#a-smaller-last-cover) replaces 2,793 
 | Equilibrium, separation, exposure and support | [Candidate](local/candidate.py), [cap inequalities](caps/README.md) and [stronger chord restrictions](long/README.md) |
 | Face and degree restrictions | [Incidence](incidence/README.md), [separators](separators/README.md), [profiles](profiles87/README.md) |
 | No deletion | [Triangular theorem](triangle.py) including the candidate comparison, [log](logs/triangle.txt) |
+| Parent generation | [Rooted recurrence and complete map codes](parents/README.md), [check](parents/replay.txt) |
 | Full hull domain | [Wide parent catalogue](logs/broad.txt), [degree eight](logs/valence.txt), [disk construction](disk/README.md), [higher profiles](high/README.md) |
 | One deletion | [Candidate map](mixed/one/README.md), [price corrections](diagonal/README.md), [repricing](residual/README.md), [single marks](single/README.md), [13 classes](near/one.txt), [last class](narrow/README.md) |
 | A pentagon | [Central triangle and two ears](fan/README.md), [all positions and counts](fan2/replay.txt) |
@@ -49,7 +50,7 @@ The catalogue of the actual hull is an overestimate, and edges deleted from that
 ## Trust and reproducibility
 
 * Integer arrays, rational Bernstein inequalities, interval arithmetic with Arb, and explicit graph and interval covers justify exclusions. A numerical optimizer may suggest an inequality or an order for trying cases. A failed trial cannot eliminate a case. In several earlier stages the proposals are regenerated to save certificate space, so numerical differences on another architecture may give an inconclusive replay.
-* The proof uses the completeness of the bundled [plantri](sieve/vendor/plantri.c) minimum-degree-five generator for two parent orders. [The inverse operations](core/README.md#3-covering-all-the-maps) and the [disk recursion](disk/README.md) provide the additional coverage arguments. The code, arithmetic libraries, compiler and runtimes remain part of the trusted implementation.
+* The [parent checker](parents/count.cpp) establishes the validity, distinctness and completeness of the output of [plantri](sieve/vendor/plantri.c) for both orders. Run it separately with `python -B sieve/run.py --parents`. [The inverse operations](core/README.md#3-covering-all-the-maps) and the [disk recursion](disk/README.md) provide the additional coverage arguments. The code, arithmetic libraries, compiler and runtimes remain part of the trusted implementation.
 * The repository records mathematical arguments, executables in source form, coefficients, coverage ledgers and logs. A checksum authenticates the files against a manifest. The sign and coverage tests themselves must still be run. No claim of independent peer review or formal verification is made.
 
 The Worldstream invocation from a machine configured with the SSH alias is

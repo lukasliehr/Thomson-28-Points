@@ -19,6 +19,8 @@ and that number plus $10^{-100}$.
 
 ## Proof
 
+The [proof manuscript](PROOF.md) develops the shorter route with a common graph catalogue for all contact counts. The outline here gives the route with separate checks at 77 and 78 contacts. Both use an [independent count of the parent triangulations](parents/README.md).
+
 Compactness and divergence at collisions give a global minimizer. Every minimizer is stationary. It therefore suffices to show that any stationary $Y$ with $E(Y)\le E(X)$ is congruent to $X$. Set $U=310.491543>E(X)$. All numerical exclusions below apply under the geometric conditions established for such a competitor.
 
 **1. Reduce to a marked triangulation.** The [marked-point estimates](caps/README.md) put the origin inside the hull, separate the charges by more than $.562$ and show that chords through $.903$ are strictly exposed edges. Let $H$ be the graph of all chords through $.90$, and triangulate the actual convex hull to get $T$. Then $H\subseteq T$ and $T$ has 78 edges and 52 faces. The [polygon argument](incidence/GEOMETRY.md) and [incidence bounds](incidence/README.md) give
@@ -50,7 +52,7 @@ The [spline proof](closure/README.md) and [all 165 scores](closure/scores.txt) g
 
 ## Reproduction
 
-The proof consists of the mathematical reductions linked above and their native and Python checkers. It uses exact integers, rational Bernstein bounds and Arb enclosures. The [plantri 5.8](sieve/vendor/plantri.c) minimum-degree-five generator is a trusted dependency in the parent construction. Other trust assumptions include the compiler, integer arithmetic, Python, NumPy and FLINT/Arb. The numerical fitters propose coefficients. Each exclusion requires a separate rigorous sign or coverage check. The result is a conventional computer-assisted proof and has not undergone external peer review.
+The proof consists of the mathematical reductions linked above and their native and Python checkers. It uses exact integers, rational Bernstein bounds and Arb enclosures. The parent construction checks the output of [plantri 5.8](sieve/vendor/plantri.c) against an independent disk recurrence. The two rooted counts are 97,968,165 and 373,267,186. The trust assumptions include the mathematical arguments, the checkers, the compiler, integer arithmetic, Python, NumPy and FLINT/Arb. The numerical fitters propose coefficients. Each exclusion requires a separate rigorous sign or coverage check. The result is a conventional computer-assisted proof and has not undergone external peer review.
 
 Use Linux, Python 3.12, [the pinned dependencies](requirements.txt), GCC and G++ with C++20, OpenMP and signed 128-bit arithmetic. Keep assertions enabled. From the repository root or the extracted current archive run
 

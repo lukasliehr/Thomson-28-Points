@@ -11,6 +11,7 @@ OUT.mkdir(exist_ok=True)
 def core():
     groups = {
         "": "verify.py requirements.txt",
+        "parents": "README.md count.cpp replay.txt",
         "core": "README.md area.py five.py two.cpp five.npz",
         "logs": "core.txt",
         "local": "README.md candidate.py candidate.txt check.py equilibrium.npz positive.cpp scalar.py trial.py",

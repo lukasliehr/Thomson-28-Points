@@ -6,7 +6,7 @@ The compact proof avoids separate map enumerations at 78 and 77 contacts. It use
 
 Use the [geometric and incidence restrictions](../incidence/README.md), [separators](../separators/README.md) and [full-domain profile tests](../profiles87/README.md). Degrees are four through seven after [valence](../valence/README.md). Write $f=n_4$, $b=n_7$. There are at most five fours.
 
-* For $f\le1$, [the wide sweep](../sieve/run.py) regenerates [the parent list](../pending/distinct.xz) from the 27- and 28-vertex plantri families and the two inverse operations. The degree-eight test removes the 94 records with an eight.
+* For $f\le1$, [the wide sweep](../sieve/run.py) regenerates [the parent list](../pending/distinct.xz) from the [independently counted](../parents/README.md) 27- and 28-vertex plantri families and the two inverse operations. The degree-eight test removes the 94 records with an eight.
 * For $2\le f\le5$ and $0\le b\le3$, use [the two-ring enumeration](../residual/README.md#1-the-full-chord-interval). The `--hulls-only` switch in [reprice.py](../residual/reprice.py) stops after checking the [4,702 hulls](../residual/hulls.xz). The single-deletion lists are not input to this part.
 * For $f\ge2$ and $b\ge4$, [the full-interval link table](../profiles87/link-profiles.txt) has exactly six possible degree pairs with $n_8=0$. Every such row has $L\ge2$ and no pentagon. [The high-degree checker](../high/run.py) reads that table directly, before any restriction to positive deletion count. [Its proof](../high/README.md) eliminates all six pairs.
 

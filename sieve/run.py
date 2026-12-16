@@ -22,7 +22,7 @@ def command(*args, **kw):
     return subprocess.run(list(map(str, args)), check=True, **kw)
 
 
-def build(work):
+def build(work, parents_only=False):
     source = HERE / "vendor/plantri.c"
     require(
         hashlib.sha256(source.read_bytes()).hexdigest()
@@ -37,6 +37,25 @@ def build(work):
         "-o",
         work / "p",
     )
+    for k, count in ((27, 329824), (28, 1204737)):
+        f = work / str(k)
+        with f.open("wb") as out:
+            command(work / "p", "-m5a", k, stdout=out)
+        require(f.stat().st_size == count * (7 * k - 9))
+        # Unpadded rows have k-1 commas, 6*k-12 neighbors, number, space and newline.
+        print("parent order", k, "count", count, flush=True)
+    command(
+        os.environ.get("CXX", "g++"),
+        "-O3",
+        "-march=native",
+        "-std=c++20",
+        ROOT / "parents/count.cpp",
+        "-o",
+        work / "count",
+    )
+    command(work / "count", work / "27", work / "28")
+    if parents_only:
+        return
     for exe in ["scan", "family"]:
         command(
             os.environ.get("CXX", "g++"),
@@ -47,13 +66,6 @@ def build(work):
             "-o",
             work / exe,
         )
-    for k, count in ((27, 329824), (28, 1204737)):
-        f = work / str(k)
-        with f.open("wb") as out:
-            command(work / "p", "-m5a", k, stdout=out)
-        require(f.stat().st_size == count * (7 * k - 9))
-        # Unpadded rows have k-1 commas, 6*k-12 neighbors, number, space and newline.
-        print("parent order", k, "count", count, flush=True)
 
 
 def prices(work, key, names):
@@ -166,6 +178,7 @@ if __name__ == "__main__":
     a.add_argument("--jobs", type=int, default=3)
     mode = a.add_mutually_exclusive_group()
     mode.add_argument("--survey", action="store_true")
+    mode.add_argument("--parents", action="store_true")
     mode.add_argument("--broad", action="store_true")
     a.add_argument("--out", type=Path)
     opt = a.parse_args()
@@ -173,7 +186,10 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as d:
         path = Path(d)
         start = time.monotonic()
-        build(path)
+        build(path, opt.parents)
+        if opt.parents:
+            print("PASS  Parent census", round(time.monotonic() - start, 2), "s")
+            sys.exit(0)
         if opt.broad:
             broad(path, opt.jobs)
         elif opt.survey:
