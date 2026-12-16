@@ -34,38 +34,17 @@ def core():
 
 
 def full():
-    names = [
-        "README.md",
-        "ROUTE.md",
-        "SOURCES.md",
-        "requirements.txt",
-        "requirements-search.txt",
-        "verify.py",
-        "package.py",
-        ".gitignore",
-    ]
-    files = {p: (ROOT / p).read_bytes() for p in names}
-    for folder in (
-        "core",
-        "caps",
-        "extend",
-        "incidence",
-        "local",
-        "logs",
-        "sieve",
-        "wedge",
-        "separators",
-        "maps",
-        "pending",
-    ):
-        for p in (ROOT / folder).rglob("*"):
-            name = p.relative_to(ROOT)
-            if (
-                p.is_file()
-                and not {"tmp", "__pycache__", ".ruff_cache"}.intersection(name.parts)
-                and p.suffix not in [".pyc", ".so"]
-            ):
-                files[str(name)] = p.read_bytes()
+    """Bundle exactly the research tree checked by the root inventory."""
+    files = {}
+    manifest = (ROOT / "SHA256SUMS").read_text()
+    for entry in manifest.splitlines():
+        digest, name = entry.split("  ", 1)
+        if name in files or Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError(name)
+        data = (ROOT / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f"Hash mismatch for {name}")
+        files[name] = data
     return files
 
 
@@ -93,6 +72,7 @@ def archive(label, files):
 
 
 if __name__ == "__main__":
-    archive("core", core())
-    if "--core" not in sys.argv:
-        archive("research", full())
+    if "--core" in sys.argv:
+        archive("core", core())
+    else:
+        archive("current", full())

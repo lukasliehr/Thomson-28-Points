@@ -25,6 +25,26 @@ def verify(stage, jobs, output=None):
         print("Verified", file, round(time.monotonic() - t, 3), "seconds", flush=True)
 
     t0 = time.monotonic()
+    if stage == "current":
+        if not 1 <= jobs <= 32:
+            raise SystemExit("Use 1 through 32 workers.")
+        check("triangle.py", jobs)
+        for file in (
+            "long/prove",
+            "long/triangle",
+            "long/lens",
+            "profiles87/wide",
+            "profiles87/one",
+        ):
+            check(file + ".py")
+        check("sieve/run.py", "--broad", "--jobs", jobs)
+        check("valence/run.py", jobs)
+        check("mixed/one/longproof.py")
+        check("mixed/one/finish.py", min(3, jobs))
+        check("collar/verify.py", "--marked")
+        check("diagonal/run.py", jobs)
+        check("residual/reprice.py", jobs)
+        check("residual/roles.py")
     if stage in ("all", "core", "geometry"):
         for file in ("check", "check_cap", "exposure", "pack"):
             check("caps/" + file + ".py")
@@ -78,6 +98,7 @@ if __name__ == "__main__":
         nargs="?",
         default="core",
         choices=[
+            "current",
             "core",
             "geometry",
             "local",

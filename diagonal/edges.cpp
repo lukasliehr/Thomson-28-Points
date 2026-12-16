@@ -111,6 +111,7 @@ struct Record{
         if(lo||hi||back)cout<<s<<' '<<lo<<' '<<hi<<' '<<back<<'\n';
     }
 };
+#ifndef MARKED_LIBRARY
 int main(int argc,char**argv){
     if(argc!=3)abort();
     load(argv[1]);if(ntable!=1)abort();
@@ -126,3 +127,4 @@ int main(int argc,char**argv){
     cout.flush();if(!cin.eof()||!cout.good())abort();
     cerr<<"records "<<total<<" marked "<<marks<<" first "<<firstpass<<" open "<<survived<<"\n";
 }
+#endif

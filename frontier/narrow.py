@@ -14,7 +14,7 @@ from check_exclusions import Q, tab, interval_table
 HERE = Path(__file__).resolve().parent
 
 
-def makesolver(work, d, r, m):
+def makesolver(work, d, r, m, diagonal=False):
     args = [
         "-std=c++20",
         "-march=native",
@@ -23,6 +23,8 @@ def makesolver(work, d, r, m):
         f"-DRANK={r}",
         f"-DPIECES={m}",
     ]
+    if diagonal:
+        args.append("-DONE_DIAGONAL")
     if os.uname().machine == "x86_64":
         args.append("-mprefer-vector-width=512")
     cxx = os.environ.get("CXX", "g++")

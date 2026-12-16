@@ -108,7 +108,11 @@ struct Oracle {
 #ifdef SHARE
   Grid grid[5][3];
 #else
+#ifdef ONE_DIAGONAL
+  Grid grid[6];
+#else
   Grid grid[5];
+#endif
 #endif
   double sc;
   double sep,contact,gap,longside;
@@ -118,6 +122,9 @@ struct Oracle {
     for (int i = 0; i < N; ++i)
       for (int j = i + 1; j < N; ++j)
         pair[i][j] = typ[w++];
+#ifdef ONE_DIAGONAL
+    grid[5].fill(1 - 1.078 * 1.078 / 2, longside, n);
+#endif
     for (int k = 0; k < 5; ++k) {
       double t = k == 4   ? longside
                  : k == 0 ? -1
@@ -319,7 +326,11 @@ int main(int argc, char **argv) {
   if (int(ns) != jobs)
     return 4;
   for (auto u : data)
+#ifdef ONE_DIAGONAL
+    if (u > 5)
+#else
     if (u > 4)
+#endif
       return 5;
   constexpr int batch = 512;
   vector<int32_t> result(batch * L);

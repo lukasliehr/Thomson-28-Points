@@ -47,7 +47,17 @@ Labels readgraph(const string &code, int mode) {
       G[i] |= 1u << j;
     }
   }
+#ifdef ONE_DIAGONAL
+  check(mode == 0 && pos + 2 == code.size());
+  int u = code[pos] - 'a', v = code[pos+1] - 'a';
+  check(0 <= u && u < v && v < n);
+  check((G[u] >> v & 1) && (G[v] >> u & 1));
+  G[u] ^= 1u << v;
+  G[v] ^= 1u << u;
+  check(popcount(G[u] & G[v]) == 2);
+#else
   check(pos == code.size());
+#endif
   for (int i = 0; i < N; ++i)
     for (int j = 0; j < N; ++j)
       check(((G[i] >> j) ^ (G[j] >> i)) % 2 == 0);
@@ -56,6 +66,12 @@ Labels readgraph(const string &code, int mode) {
   for (int i = mode; i < N; ++i)
     for (int j = i + 1; j < N; ++j) {
       int k = popcount(G[i] & G[j] & ~uint32_t(mode));
+#ifdef ONE_DIAGONAL
+      if (i == u && j == v) {
+        out[col++] = 5;
+        continue;
+      }
+#endif
       if (G[i] >> j & 1)
         out[col++] = 4;
       else
@@ -63,7 +79,11 @@ Labels readgraph(const string &code, int mode) {
     }
   return out;
 }
+#ifdef ONE_DIAGONAL
+alignas(64) int64_t T[6][d + 1][q];
+#else
 alignas(64) int64_t T[5][d + 1][q];
+#endif
 static_assert(d <= 20 && r <= 16 && q < 16384);
 bool accept(const Labels &labels, const Row &F) {
   int64_t trace = 0;

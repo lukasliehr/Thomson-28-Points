@@ -2,6 +2,8 @@
 
 Write $T$ for a triangulation of the actual convex hull of a stationary configuration of unordered energy $E\le E(X)$, $H$ for all chords through $.90$, and $L=78-|E(H)|$. **If $L=1$, the marked pair $(T,e)$ is covered by [4,290 rows with 70,016 possible positions](remaining.xz).** In particular $n_4\le3$. The [candidate triangulation](../mixed/one/README.md) cannot occur. Here $e$ is the edge of $T$ missing from $H$. There is no assertion that any row can be realized.
 
+The [subsequent refinement](../residual/README.md) reduces this to 25,284 positions on 1,550 triangulations with at most one four. The present stage supplies the input to that refinement.
+
 The following price identity is more general. It works for any $L$ when $H$ has no pentagon. Indeed [the polygon argument](../incidence/GEOMETRY.md) makes the deleted edges a matching of the dual graph. Consequently each exceptional triangle has precisely one long side. A pentagonal face would have a triangle with two long sides, outside this calculation.
 
 ## A correction for each missing contact

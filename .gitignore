@@ -12,3 +12,4 @@ output/*.zip
 !bands27/witness/*.log
 !caps/replay.log
 !long/replay.log
+output/Thomson28-current.tar.xz

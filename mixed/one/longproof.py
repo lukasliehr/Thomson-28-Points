@@ -54,8 +54,8 @@ def build(work):
     return setup(work), lib
 
 
-def labels(e):
-    g = regular(221)
+def labels(e, graph=None):
+    g = regular(221) if graph is None else graph
     require(g[e] == -1)
     H = np.zeros((28, 28), np.int64)
     H[I, J] = H[J, I] = g < 0
@@ -110,13 +110,13 @@ def special_value(e, sign, F, B, low, high, penalty):
 
 
 class Marked:
-    def __init__(self, libs, e, F, B, low, high, penalty, turn):
+    def __init__(self, libs, e, F, B, low, high, penalty, turn, graph=None):
         self.args = low, high, turn
         self.ordinary, self.special = libs
         self.queue = []
         self.handled = 0
         self.grid = extended_grid(low, high)
-        for tri, ids, sg in faces(labels(e)):
+        for tri, ids, sg in faces(labels(e, graph)):
             if e not in ids:
                 self.queue.append(None)
             else:
@@ -146,25 +146,36 @@ class Marked:
 
 
 def price(
-    libs, o, triplet, win=None, low=900, high=1092, penalty=None, turn=0, marker=None
+    libs,
+    o,
+    triplet,
+    win=None,
+    low=900,
+    high=1092,
+    penalty=None,
+    turn=0,
+    marker=None,
+    graph=None,
+    name=221,
+    tolerance=3,
 ):
     e = REP[o] if marker is None else marker
-    require(regular(221)[e] < 0 and e not in (win or {}))
+    require((regular(221) if graph is None else graph)[e] < 0 and e not in (win or {}))
     require(turn in (0, 1, 2, Q(1, 4)))
     F, h, B = triplet
     curvature()
-    obj = Marked(libs, e, F, B, low, high, penalty, int(4 * turn))
+    obj = Marked(libs, e, F, B, low, high, penalty, int(4 * turn), graph)
     v = certify(
         obj,
-        221,
+        name,
         F,
         h,
         B,
         win or {},
-        3 * U * U // 10**6,
+        tolerance * U * U // 10**6,
         136,
         width=900,
-        labels=labels(e),
+        labels=labels(e, graph),
         crossing=True,
         penalty=penalty,
     )

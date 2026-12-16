@@ -129,6 +129,7 @@ def project(data):
     )
     assert margin(1, 0, 1) > margin(0, 0, 1) and margin(0, 1, 1) > margin(0, 0, 1)
     assert min(margin(0, 0, 2), margin(2, 3, 1), margin(4, 2, 1)) > 0
+    assert margin(2, 4, 0) == -376192014
     return margin
 
 
