@@ -1,0 +1,14 @@
+Placements 1030 rooted representatives 838 using shifts 20
+Compiled 61.8
+Checked 100 minima [4295, 3563, 3343, 3225, 3188, 3175] seconds 142.5
+Checked 200 minima [4265, 3563, 3343, 3037, 2688, 2350] seconds 268.6
+Checked 300 minima [2582, 2322, 2192, 2068, 1949, 1835] seconds 297.2
+Checked 400 minima [2582, 2322, 2192, 2068, 1949, 1835] seconds 304.3
+Checked 500 minima [2582, 2322, 2192, 2068, 1949, 1835] seconds 345.8
+Checked 600 minima [2100, 1794, 1604, 1414, 1244, 1123] seconds 394.5
+Checked 700 minima [2100, 1794, 1604, 1414, 1244, 1123] seconds 404.7
+Checked 800 minima [2100, 1794, 1604, 1414, 1244, 1123] seconds 435.4
+Checked 838 minima [2100, 1794, 1604, 1414, 1244, 1123] seconds 473.7
+Ordinary 818 least surplus in millionths [2100, 1794, 1604, 1414, 1244, 1123]
+Shifted 20 least surplus in millionths [5947, 4979, 4027, 3111, 2300, 1625]
+PASS. No pentagon at any remaining contact count.
