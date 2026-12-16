@@ -1,0 +1,28 @@
+Starting positions and hulls (25284, 1550) workers 6 cached trial factors False
+Pass 1 excluded 21108 trials 1548 minimum margin 4.022317368861109e-06 leaves 874449722 remaining (4176, 152) seconds 194.21
+Pass 2 excluded 3073 trials 152 minimum margin 1.2701763312681785e-05 leaves 196202654 remaining (1103, 53) seconds 291.53
+Pass 3 excluded 923 trials 923 minimum margin 6.803049058730236e-06 leaves 264276918 remaining (180, 30) seconds 317.05
+Remaining 34 marks on 12 hulls [((0, 0), 30), ((0, 1), 4)]
+Pass 4 excluded 146 minimum margin 2.220995905940694e-05 leaves 81154275 seconds 340.48
+PASS  All positions outside single/left.txt excluded.
+Closed binary leaves 43 minimum margin 2.3843692653654805e-05 seconds 1.48
+PASS  Remaining 17 marks on 4 hulls [((0, 0), 17)]
+20 87 3 13 -6598257
+20 364 22 24 -6723727
+135 5 0 6 -9794529
+135 215 9 18 -3909038
+135 251 11 21 -9351001
+135 282 13 23 -944260
+135 307 15 23 -7902179
+135 313 16 18 -8898150
+135 340 18 26 -4140914
+135 371 23 27 -6827130
+188 216 9 19 -4862516
+188 329 17 24 -8844440
+188 358 21 23 -7485126
+350 53 2 3 -2994720
+350 155 6 15 -1181387
+350 252 11 22 -3021676
+350 339 18 25 -1123297
+PASS  Checked 35 leaves. Minimum 10^9(E-U) strictly above -9794529
+Remaining 17 marks on 4 hulls [((0, 0), 17)]

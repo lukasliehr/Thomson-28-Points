@@ -1,0 +1,8 @@
+schedules [1550, 152, 1103]
+Starting positions and hulls (25284, 1550) workers 4 cached trial factors True
+Pass 1 excluded 21108 trials 1548 minimum margin 4.022317368861109e-06 leaves 874449722 remaining (4176, 152) seconds 121.15
+Pass 2 excluded 3073 trials 152 minimum margin 1.2701763312681785e-05 leaves 196202654 remaining (1103, 53) seconds 156.33
+Pass 3 excluded 923 trials 923 minimum margin 6.803049058730236e-06 leaves 264276918 remaining (180, 30) seconds 180.01
+Remaining 34 marks on 12 hulls [((0, 0), 30), ((0, 1), 4)]
+Pass 4 excluded 146 minimum margin 2.220995905940694e-05 leaves 85852179 seconds 212.49
+PASS  All positions outside single/left.txt excluded.

@@ -1,0 +1,4 @@
+Closed binary leaves 43 minimum margin 2.3843692653654805e-05 seconds 3.29
+PASS  Remaining 17 marks on 4 hulls [((0, 0), 17)]
+Closed binary leaves 43 minimum margin 2.3843692653654805e-05 seconds 2.37
+PASS  Remaining 17 marks on 4 hulls [((0, 0), 17)]
