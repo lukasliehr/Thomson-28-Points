@@ -4,6 +4,8 @@ Take a global minimizer or a stationary configuration of unordered energy at mos
 
 **If there is a pentagon, then $L\le7$, $n_4\le1$ and $n_7\le2$.** The two degree counts refer to $T$. There are at most five quadrilaterals in addition to the pentagon. The [first list](remaining.xz) covers 1,030 placements on 165 of the 4,702 input records. Before pricing there were 719,236 positions. This is a covering list. No existence of a realization is inferred.
 
+The [optional graph-specific check](ANGULAR.md) reduces this list further. With no other nontriangular face it leaves ten rooted placements on just four triangulations, all with degrees five and six.
+
 From the root after the existing geometry and full hull checks, run the following command with assertions enabled.
 
 ~~~sh

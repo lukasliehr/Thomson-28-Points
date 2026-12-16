@@ -1,0 +1,14 @@
+First 1863 1863
+Second 441
+Third 313
+Minimum at two to six quadrilaterals, in millionths -50575
+Quadrilaterals 2 remaining 116 minimum -48593 profiles [((0, 0), 37), ((0, 1), 46), ((0, 2), 3), ((1, 0), 9), ((1, 1), 17), ((1, 2), 4)]
+Quadrilaterals 3 remaining 122 minimum -50540 profiles [((0, 0), 40), ((0, 1), 48), ((0, 2), 3), ((1, 0), 9), ((1, 1), 17), ((1, 2), 5)]
+Quadrilaterals 4 remaining 125 minimum -50575 profiles [((0, 0), 42), ((0, 1), 48), ((0, 2), 3), ((1, 0), 10), ((1, 1), 17), ((1, 2), 5)]
+Quadrilaterals 5 remaining 126 minimum -50571 profiles [((0, 0), 42), ((0, 1), 49), ((0, 2), 3), ((1, 0), 10), ((1, 1), 17), ((1, 2), 5)]
+Quadrilaterals 6 remaining 131 minimum -50560 profiles [((0, 0), 42), ((0, 1), 50), ((0, 2), 4), ((1, 0), 10), ((1, 1), 19), ((1, 2), 6)]
+Quadrilaterals 7 remaining 142 minimum -56864 profiles [((0, 0), 44), ((0, 1), 52), ((0, 2), 5), ((1, 0), 10), ((1, 1), 23), ((1, 2), 8)]
+Quadrilaterals 8 remaining 190 minimum -56849 profiles [((0, 0), 51), ((0, 1), 66), ((0, 2), 11), ((1, 0), 16), ((1, 1), 34), ((1, 2), 10), ((2, 1), 1), ((2, 2), 1)]
+Quadrilaterals 9 remaining 313 minimum -57592 profiles [((0, 0), 70), ((0, 1), 99), ((0, 2), 24), ((1, 0), 26), ((1, 1), 55), ((1, 2), 27), ((2, 1), 4), ((2, 2), 7), ((2, 3), 1)]
+Cover 313 maps and 1265 map/count pairs
+PASS  All other hull and count pairs excluded with no pentagon and L >= 2.

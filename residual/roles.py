@@ -137,6 +137,9 @@ def main():
             flush=True,
         )
     assert min(bound.values()) >= 6208258430540000
+    assert min(b for row, b in bound.items() if row[3] >= 7 or row[4]) > int(
+        2 * S * Q(31044311, 100000)
+    )
     P = [r for r in P if bound[r] <= int(2 * S * U)]
     assert all(
         c == 0

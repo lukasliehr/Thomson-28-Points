@@ -1,7 +1,7 @@
 """Run independent checks from a fresh working directory with assertions enabled."""
 
 from pathlib import Path
-import os, sys, time, subprocess, argparse
+import os, sys, time, subprocess, argparse, tempfile
 
 ROOT = Path(__file__).resolve().parent
 
@@ -45,9 +45,26 @@ def verify(stage, jobs, output=None):
         check("diagonal/run.py", jobs)
         check("residual/reprice.py", jobs)
         check("residual/roles.py")
-        check("high/run.py",jobs)
+        check("high/run.py", jobs)
         check("high/tighten.py")
-        check("fan/run.py",jobs)
+        check("fan/run.py", jobs)
+        check("single/run.py", jobs)
+        with tempfile.TemporaryDirectory() as d:
+            folder = output.resolve() if output is not None else Path(d)
+            check("matching/run.py", jobs, "--out", folder)
+            check("matching/twocuts.py", folder, jobs)
+            check("matching/twocheck.py", folder, jobs)
+            check("matching/paired.py", folder, jobs)
+            check("matching/twocheck.py", folder, jobs, "--paired")
+            check("matching/groups.py", folder, jobs)
+            check("matching/groupcheck.py", folder, jobs)
+            check("matching/isolate.py", folder, jobs)
+            check("matching/isolated_check.py", folder, jobs)
+            check("matching/polish.py", folder, jobs)
+            check("matching/polished_check.py", folder, jobs)
+            check("matching/regular.py", folder, jobs)
+            check("fan/finish.py", folder, jobs)
+        check("remaining.py")
     if stage in ("all", "core", "geometry"):
         for file in ("check", "check_cap", "exposure", "pack"):
             check("caps/" + file + ".py")

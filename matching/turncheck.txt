@@ -1,0 +1,17 @@
+Tables ready 20.86
+Verified 50 left in pass 39 seconds 26.39
+Verified 100 left in pass 73 seconds 31.52
+Verified 150 left in pass 107 seconds 35.42
+Verified 200 left in pass 137 seconds 40.97
+Verified 250 left in pass 162 seconds 45.06
+Verified 300 left in pass 191 seconds 49.93
+Verified 301 left in pass 191 seconds 50.2
+Quadrilaterals 2 hulls 105 [((0, 0), 37), ((0, 1), 40), ((0, 2), 2), ((1, 0), 6), ((1, 1), 16), ((1, 2), 4)]
+Quadrilaterals 3 hulls 110 [((0, 0), 37), ((0, 1), 44), ((0, 2), 3), ((1, 0), 6), ((1, 1), 16), ((1, 2), 4)]
+Quadrilaterals 4 hulls 113 [((0, 0), 39), ((0, 1), 45), ((0, 2), 3), ((1, 0), 6), ((1, 1), 16), ((1, 2), 4)]
+Quadrilaterals 5 hulls 114 [((0, 0), 40), ((0, 1), 45), ((0, 2), 3), ((1, 0), 6), ((1, 1), 16), ((1, 2), 4)]
+Quadrilaterals 6 hulls 118 [((0, 0), 40), ((0, 1), 45), ((0, 2), 4), ((1, 0), 7), ((1, 1), 16), ((1, 2), 6)]
+Quadrilaterals 7 hulls 122 [((0, 0), 41), ((0, 1), 47), ((0, 2), 4), ((1, 0), 8), ((1, 1), 16), ((1, 2), 6)]
+Quadrilaterals 8 hulls 128 [((0, 0), 42), ((0, 1), 48), ((0, 2), 5), ((1, 0), 9), ((1, 1), 17), ((1, 2), 7)]
+Quadrilaterals 9 hulls 191 [((0, 0), 53), ((0, 1), 73), ((0, 2), 10), ((1, 0), 14), ((1, 1), 31), ((1, 2), 10)]
+PASS  Final cover 191 hulls 1001 hull/count pairs

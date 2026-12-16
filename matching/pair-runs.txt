@@ -1,0 +1,103 @@
+Hulls 105 marks 126583
+Trial quantiles [-0.04447335 -0.00490892  0.00046894  0.00247511  0.00321375  0.00383866
+  0.00489634]
+Hulls 74 positions 18879 degrees [((0, 0), 30), ((0, 1), 26), ((0, 2), 2), ((1, 0), 4), ((1, 1), 10), ((1, 2), 2)] seconds 40.8
+PASS  All remaining pairs of quadrilateral diagonals covered.
+Hulls 74 marks 18879
+Trial quantiles [-0.04373737 -0.00709442 -0.00018162  0.00148746  0.00248     0.00308291
+  0.00626635]
+Hulls 25 positions 13174 degrees [((0, 0), 14), ((0, 1), 7), ((1, 0), 1), ((1, 1), 3)] seconds 30.3
+PASS  All remaining pairs of quadrilateral diagonals covered.
+Groups 593 marks 13174
+100 positive 79 seconds 3.5
+200 positive 144 seconds 6.9
+300 positive 214 seconds 10.3
+400 positive 272 seconds 14.4
+500 positive 347 seconds 17.7
+593 positive 433 seconds 19.1
+100 groups 539 possible pairs 29.9
+200 groups 1586 possible pairs 37.7
+300 groups 2403 possible pairs 44.0
+400 groups 3836 possible pairs 50.9
+500 groups 4369 possible pairs 60.6
+Hulls 22 positions 4467 degrees [((0, 0), 13), ((0, 1), 5), ((1, 0), 1), ((1, 1), 3)] seconds 69.5
+PASS  All remaining pairs covered by groups.xz
+Individual representatives 2513
+50 positive 50 seconds 0.9
+100 positive 99 seconds 1.0
+150 positive 148 seconds 2.2
+200 positive 193 seconds 4.8
+250 positive 238 seconds 4.8
+300 positive 288 seconds 4.8
+350 positive 335 seconds 6.0
+400 positive 383 seconds 7.6
+450 positive 429 seconds 7.6
+500 positive 477 seconds 8.2
+550 positive 527 seconds 8.2
+600 positive 573 seconds 8.4
+650 positive 617 seconds 11.2
+700 positive 661 seconds 11.9
+750 positive 688 seconds 14.1
+800 positive 733 seconds 16.0
+850 positive 778 seconds 18.3
+900 positive 822 seconds 18.3
+950 positive 872 seconds 18.3
+1000 positive 917 seconds 20.3
+1050 positive 959 seconds 22.3
+1100 positive 1009 seconds 22.3
+1150 positive 1052 seconds 24.5
+1200 positive 1097 seconds 25.3
+1250 positive 1141 seconds 27.4
+1300 positive 1178 seconds 27.6
+1350 positive 1221 seconds 29.4
+1400 positive 1264 seconds 31.2
+1450 positive 1305 seconds 33.1
+1500 positive 1349 seconds 34.2
+1550 positive 1399 seconds 34.2
+1600 positive 1446 seconds 35.3
+1650 positive 1494 seconds 36.8
+1700 positive 1543 seconds 36.8
+1750 positive 1593 seconds 36.8
+1800 positive 1637 seconds 38.9
+1850 positive 1680 seconds 40.5
+1900 positive 1723 seconds 41.9
+1950 positive 1773 seconds 41.9
+2000 positive 1819 seconds 42.7
+2050 positive 1863 seconds 43.5
+2100 positive 1904 seconds 44.1
+2150 positive 1939 seconds 47.6
+2200 positive 1986 seconds 48.3
+2250 positive 2033 seconds 49.7
+2300 positive 2078 seconds 51.7
+2350 positive 2123 seconds 52.1
+2400 positive 2172 seconds 52.4
+2450 positive 2222 seconds 52.4
+2500 positive 2272 seconds 52.4
+2513 positive 2285 seconds 52.4
+Representatives 2513 actual pairs 4204
+200 20 27.8
+400 39 29.5
+600 52 31.4
+800 107 33.0
+1000 133 34.8
+1200 161 36.4
+1400 208 38.1
+1600 234 39.8
+1800 248 41.7
+2000 285 43.2
+2200 325 45.0
+2400 347 46.7
+Hulls 16 pairs 757 representatives 351 by hull [(47, 6), (338, 1), (365, 40), (366, 2), (370, 180), (371, 1), (533, 7), (870, 50), (1064, 1), (1235, 32), (1352, 23), (1356, 1), (1357, 2), (1814, 3), (3515, 1), (3763, 1)]
+PASS  All remaining pairs represented in duos.txt. 50.5 seconds
+Representatives to refine 351
+50 positive 25 seconds 6.3
+100 positive 38 seconds 14.4
+150 positive 57 seconds 20.9
+200 positive 76 seconds 27.0
+250 positive 93 seconds 33.4
+300 positive 114 seconds 40.8
+350 positive 132 seconds 47.8
+351 positive 133 seconds 47.8
+Hulls 16 pairs 703 representatives 317 by hull [(47, 5), (338, 1), (365, 31), (366, 2), (370, 166), (371, 1), (533, 7), (870, 43), (1064, 1), (1235, 31), (1352, 22), (1356, 1), (1357, 1), (1814, 3), (3515, 1), (3763, 1)]
+Least surplus in billionths -26640683
+PASS  All remaining pairs represented in last.txt. 38.5 seconds

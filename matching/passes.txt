@@ -1,0 +1,177 @@
+proposed 100 positive 61 second 53 seconds 15.84
+proposed 200 positive 133 second 98 seconds 28.46
+proposed 300 positive 196 second 161 seconds 44.13
+proposed 400 positive 247 second 212 seconds 59.0
+proposed 500 positive 320 second 251 seconds 71.07
+proposed 600 positive 379 second 292 seconds 84.01
+proposed 700 positive 449 second 333 seconds 96.92
+proposed 800 positive 517 second 379 seconds 112.7
+proposed 900 positive 574 second 433 seconds 128.87
+proposed 1000 positive 634 second 481 seconds 143.23
+proposed 1100 positive 696 second 536 seconds 156.79
+proposed 1200 positive 764 second 579 seconds 170.5
+proposed 1300 positive 823 second 632 seconds 187.45
+proposed 1400 positive 885 second 673 seconds 203.97
+proposed 1500 positive 960 second 715 seconds 220.68
+proposed 1600 positive 1031 second 761 seconds 240.12
+proposed 1700 positive 1095 second 808 seconds 261.93
+proposed 1800 positive 1165 second 851 seconds 282.67
+proposed 1900 positive 1232 second 894 seconds 300.77
+proposed 2000 positive 1305 second 937 seconds 317.19
+proposed 2100 positive 1389 second 977 seconds 331.97
+proposed 2200 positive 1460 second 1028 seconds 351.53
+proposed 2300 positive 1534 second 1069 seconds 366.74
+proposed 2400 positive 1597 second 1118 seconds 382.31
+proposed 2500 positive 1665 second 1176 seconds 398.92
+proposed 2600 positive 1739 second 1218 seconds 416.83
+proposed 2700 positive 1812 second 1265 seconds 435.09
+proposed 2800 positive 1872 second 1327 seconds 450.42
+proposed 2900 positive 1945 second 1372 seconds 463.2
+proposed 3000 positive 2013 second 1429 seconds 478.66
+proposed 3100 positive 2082 second 1481 seconds 491.32
+proposed 3200 positive 2148 second 1527 seconds 505.23
+proposed 3300 positive 2223 second 1574 seconds 519.89
+proposed 3400 positive 2279 second 1637 seconds 534.38
+proposed 3500 positive 2337 second 1697 seconds 547.56
+proposed 3600 positive 2399 second 1750 seconds 561.55
+proposed 3700 positive 2472 second 1791 seconds 573.74
+proposed 3800 positive 2541 second 1854 seconds 588.27
+proposed 3900 positive 2611 second 1903 seconds 601.9
+proposed 4000 positive 2690 second 1948 seconds 613.8
+proposed 4100 positive 2784 second 1966 seconds 621.16
+proposed 4200 positive 2869 second 2003 seconds 631.13
+proposed 4300 positive 2954 second 2042 seconds 642.93
+proposed 4400 positive 3019 second 2101 seconds 656.94
+proposed 4500 positive 3092 second 2161 seconds 670.73
+proposed 4600 positive 3155 second 2221 seconds 683.44
+proposed 4700 positive 3217 second 2286 seconds 696.92
+proposed 4702 positive 3219 second 2288 seconds 696.92
+Main process tables ready 4.99
+Rows 100 left 47 by count [23, 25, 30, 33, 34, 34, 36, 41, 42, 47] min -54868 seconds 20.096
+Rows 200 left 88 by count [42, 44, 57, 61, 65, 67, 71, 76, 78, 87] min -54868 seconds 32.357
+Rows 300 left 137 by count [66, 74, 93, 105, 108, 111, 116, 122, 125, 134] min -54868 seconds 45.843
+Rows 400 left 195 by count [100, 113, 142, 156, 160, 162, 167, 174, 178, 188] min -68189 seconds 57.927
+Rows 500 left 235 by count [114, 133, 167, 183, 188, 192, 198, 207, 214, 227] min -68189 seconds 71.299
+Rows 600 left 283 by count [145, 166, 205, 222, 227, 231, 239, 249, 258, 275] min -68189 seconds 87.443
+Rows 700 left 326 by count [162, 188, 237, 259, 264, 271, 279, 290, 299, 315] min -68189 seconds 100.64
+Rows 800 left 368 by count [178, 208, 262, 288, 295, 303, 314, 325, 335, 357] min -68189 seconds 111.471
+Rows 900 left 418 by count [203, 238, 298, 327, 335, 344, 357, 371, 382, 407] min -68189 seconds 123.115
+Rows 1000 left 464 by count [231, 269, 338, 370, 378, 387, 400, 414, 427, 451] min -68189 seconds 136.136
+Rows 1100 left 508 by count [252, 293, 367, 400, 411, 423, 437, 453, 469, 494] min -68189 seconds 149.294
+Rows 1200 left 551 by count [274, 317, 396, 430, 443, 456, 473, 490, 509, 537] min -68189 seconds 162.666
+Rows 1300 left 600 by count [300, 346, 430, 468, 482, 495, 514, 534, 554, 585] min -76032 seconds 176.2
+Rows 1400 left 640 by count [332, 379, 463, 503, 517, 532, 553, 573, 594, 625] min -76032 seconds 188.756
+Rows 1500 left 676 by count [353, 402, 489, 532, 548, 564, 584, 605, 627, 658] min -76032 seconds 202.918
+Rows 1600 left 714 by count [366, 416, 507, 550, 566, 583, 607, 635, 659, 696] min -76032 seconds 215.667
+Rows 1700 left 755 by count [380, 436, 535, 583, 600, 618, 642, 671, 697, 737] min -76032 seconds 228.99
+Rows 1800 left 799 by count [394, 452, 555, 608, 625, 644, 669, 703, 732, 781] min -76032 seconds 242.34
+Rows 1900 left 839 by count [418, 480, 585, 638, 655, 674, 699, 737, 768, 821] min -76032 seconds 262.015
+Rows 2000 left 877 by count [438, 503, 610, 667, 684, 704, 730, 769, 800, 859] min -76032 seconds 276.831
+Rows 2100 left 911 by count [446, 515, 625, 685, 704, 726, 752, 791, 824, 893] min -76032 seconds 294.118
+Rows 2200 left 952 by count [460, 531, 643, 706, 725, 749, 779, 819, 856, 934] min -76032 seconds 307.757
+Rows 2300 left 985 by count [476, 549, 664, 727, 746, 770, 802, 845, 885, 966] min -76032 seconds 323.913
+Rows 2400 left 1032 by count [496, 572, 693, 758, 780, 805, 840, 883, 928, 1012] min -76032 seconds 336.366
+Rows 2500 left 1074 by count [512, 596, 722, 786, 809, 835, 870, 915, 966, 1053] min -76032 seconds 351.082
+Rows 2600 left 1109 by count [522, 608, 736, 805, 830, 856, 893, 941, 994, 1088] min -76032 seconds 366.731
+Rows 2700 left 1145 by count [531, 618, 749, 818, 845, 874, 913, 964, 1021, 1124] min -76032 seconds 382.663
+Rows 2800 left 1200 by count [558, 648, 784, 857, 886, 917, 956, 1008, 1067, 1178] min -76032 seconds 393.12
+Rows 2900 left 1231 by count [571, 663, 804, 879, 910, 941, 982, 1036, 1097, 1209] min -76032 seconds 404.875
+Rows 3000 left 1276 by count [587, 682, 826, 903, 935, 968, 1011, 1070, 1135, 1253] min -76032 seconds 417.209
+Rows 3100 left 1318 by count [599, 698, 845, 927, 960, 1000, 1046, 1105, 1171, 1293] min -76032 seconds 428.251
+Rows 3200 left 1365 by count [618, 718, 868, 954, 987, 1030, 1078, 1142, 1211, 1340] min -76032 seconds 439.015
+Rows 3300 left 1402 by count [627, 729, 882, 972, 1005, 1050, 1100, 1166, 1239, 1376] min -76032 seconds 448.521
+Rows 3400 left 1454 by count [645, 754, 915, 1006, 1043, 1090, 1144, 1212, 1289, 1427] min -76032 seconds 460.802
+Rows 3500 left 1502 by count [666, 777, 945, 1040, 1078, 1128, 1185, 1256, 1334, 1475] min -76032 seconds 472.775
+Rows 3600 left 1547 by count [687, 803, 975, 1070, 1112, 1162, 1220, 1291, 1376, 1520] min -76032 seconds 483.209
+Rows 3700 left 1580 by count [694, 814, 990, 1086, 1128, 1180, 1241, 1314, 1404, 1553] min -76032 seconds 492.997
+Rows 3800 left 1629 by count [709, 836, 1013, 1111, 1155, 1209, 1273, 1348, 1444, 1602] min -76032 seconds 502.918
+Rows 3900 left 1669 by count [720, 853, 1036, 1137, 1181, 1238, 1302, 1378, 1477, 1641] min -76032 seconds 510.992
+Rows 4000 left 1700 by count [728, 864, 1049, 1153, 1198, 1255, 1320, 1398, 1501, 1671] min -76032 seconds 519.669
+Rows 4100 left 1714 by count [728, 865, 1051, 1155, 1200, 1257, 1322, 1403, 1508, 1685] min -76032 seconds 526.558
+Rows 4200 left 1739 by count [731, 869, 1056, 1162, 1209, 1265, 1330, 1415, 1526, 1709] min -76032 seconds 535.309
+Rows 4300 left 1765 by count [736, 875, 1064, 1170, 1218, 1275, 1343, 1428, 1544, 1734] min -76032 seconds 544.548
+Rows 4400 left 1817 by count [744, 884, 1083, 1192, 1243, 1302, 1376, 1464, 1584, 1786] min -76032 seconds 551.422
+Rows 4500 left 1858 by count [755, 896, 1097, 1209, 1261, 1321, 1396, 1487, 1612, 1827] min -76032 seconds 558.488
+Rows 4600 left 1906 by count [769, 912, 1115, 1230, 1285, 1346, 1423, 1520, 1651, 1875] min -76032 seconds 566.148
+Rows 4700 left 1954 by count [779, 923, 1127, 1243, 1300, 1363, 1447, 1552, 1687, 1923] min -76032 seconds 573.971
+Rows 4702 left 1954 by count [779, 923, 1127, 1243, 1300, 1363, 1447, 1552, 1687, 1923] min -76032 seconds 573.976
+1863
+Second pass 100 positive trials 78 deeper 23 seconds 9.38
+Second pass 200 positive trials 152 deeper 42 seconds 15.99
+Second pass 300 positive trials 223 deeper 61 seconds 22.63
+Second pass 400 positive trials 298 deeper 85 seconds 31.2
+Second pass 500 positive trials 366 deeper 107 seconds 38.98
+Second pass 600 positive trials 438 deeper 134 seconds 48.1
+Second pass 700 positive trials 513 deeper 165 seconds 58.97
+Second pass 800 positive trials 599 deeper 179 seconds 64.86
+Second pass 900 positive trials 687 deeper 208 seconds 74.54
+Second pass 1000 positive trials 763 deeper 240 seconds 84.51
+Second pass 1100 positive trials 852 deeper 257 seconds 91.04
+Second pass 1200 positive trials 933 deeper 285 seconds 103.8
+Second pass 1300 positive trials 1018 deeper 305 seconds 112.95
+Second pass 1400 positive trials 1106 deeper 321 seconds 119.13
+Second pass 1500 positive trials 1189 deeper 349 seconds 128.2
+Second pass 1600 positive trials 1279 deeper 367 seconds 137.25
+Second pass 1700 positive trials 1375 deeper 378 seconds 144.36
+Second pass 1800 positive trials 1468 deeper 398 seconds 155.79
+Second pass 1863 positive trials 1529 deeper 408 seconds 159.75
+Tables ready 24.6
+Verified 100 left in pass 28 by count [9, 9, 12, 15, 16, 18, 18, 20, 23, 28] seconds 34.65
+Verified 200 left in pass 58 by count [27, 28, 31, 35, 36, 38, 39, 43, 48, 58] seconds 43.1
+Verified 300 left in pass 94 by count [42, 46, 49, 55, 58, 60, 63, 67, 76, 94] seconds 51.27
+Verified 400 left in pass 122 by count [51, 55, 58, 65, 70, 77, 81, 89, 99, 122] seconds 59.45
+Verified 500 left in pass 161 by count [70, 75, 79, 86, 94, 103, 107, 118, 130, 161] seconds 68.6
+Verified 600 left in pass 196 by count [80, 88, 94, 102, 113, 123, 127, 141, 155, 196] seconds 78.23
+Verified 700 left in pass 231 by count [87, 95, 103, 112, 126, 137, 143, 159, 178, 231] seconds 87.56
+Verified 800 left in pass 250 by count [94, 102, 110, 122, 137, 148, 155, 172, 192, 250] seconds 95.83
+Verified 900 left in pass 271 by count [96, 105, 115, 128, 143, 154, 162, 180, 202, 271] seconds 115.48
+Verified 1000 left in pass 302 by count [102, 113, 125, 139, 156, 168, 177, 197, 222, 302] seconds 122.91
+Verified 1100 left in pass 319 by count [103, 116, 129, 144, 162, 175, 185, 206, 233, 319] seconds 131.42
+Verified 1200 left in pass 342 by count [109, 123, 136, 153, 171, 185, 196, 219, 248, 342] seconds 139.16
+Verified 1300 left in pass 363 by count [113, 128, 141, 158, 177, 191, 203, 227, 261, 363] seconds 147.08
+Verified 1400 left in pass 380 by count [115, 132, 146, 164, 187, 201, 213, 237, 273, 380] seconds 154.56
+Verified 1500 left in pass 405 by count [124, 141, 155, 174, 197, 214, 226, 251, 291, 405] seconds 162.25
+Verified 1600 left in pass 417 by count [125, 142, 156, 175, 199, 217, 230, 257, 299, 417] seconds 170.1
+Verified 1700 left in pass 425 by count [125, 142, 156, 176, 200, 218, 231, 259, 303, 425] seconds 177.66
+Verified 1800 left in pass 436 by count [125, 142, 156, 176, 200, 218, 231, 260, 308, 436] seconds 185.67
+Verified 1863 left in pass 441 by count [125, 142, 156, 176, 200, 218, 231, 260, 309, 441] seconds 190.58
+Third pass 25 positive trials 7 deeper 11 seconds 8.66
+Third pass 50 positive trials 13 deeper 21 seconds 13.61
+Third pass 75 positive trials 24 deeper 32 seconds 17.5
+Third pass 100 positive trials 35 deeper 46 seconds 21.92
+Third pass 125 positive trials 40 deeper 61 seconds 30.1
+Third pass 150 positive trials 49 deeper 73 seconds 33.49
+Third pass 175 positive trials 57 deeper 84 seconds 39.16
+Third pass 200 positive trials 66 deeper 102 seconds 49.34
+Third pass 225 positive trials 78 deeper 115 seconds 54.18
+Third pass 250 positive trials 90 deeper 129 seconds 62.14
+Third pass 275 positive trials 108 deeper 148 seconds 70.2
+Third pass 300 positive trials 121 deeper 163 seconds 82.77
+Third pass 325 positive trials 134 deeper 181 seconds 91.09
+Third pass 350 positive trials 147 deeper 198 seconds 98.16
+Third pass 375 positive trials 159 deeper 215 seconds 107.14
+Third pass 400 positive trials 167 deeper 227 seconds 112.13
+Third pass 425 positive trials 183 deeper 246 seconds 121.47
+Third pass 441 positive trials 197 deeper 258 seconds 122.69
+Tables ready 45.65
+Verified 100 left in pass 79 by count [35, 37, 39, 43, 44, 45, 45, 46, 54, 79] seconds 58.18
+Verified 200 left in pass 159 by count [65, 70, 75, 80, 82, 83, 83, 86, 109, 159] seconds 71.31
+Verified 300 left in pass 221 by count [80, 87, 93, 98, 101, 102, 104, 112, 143, 221] seconds 106.82
+Verified 400 left in pass 291 by count [98, 107, 114, 120, 123, 124, 129, 139, 183, 291] seconds 119.03
+Verified 441 left in pass 313 by count [100, 109, 116, 122, 125, 126, 131, 142, 190, 313] seconds 123.7
+Variable turns 20 positive trials 8 seconds 8.42
+Variable turns 40 positive trials 15 seconds 9.6
+Variable turns 60 positive trials 22 seconds 12.07
+Variable turns 80 positive trials 31 seconds 13.57
+Variable turns 100 positive trials 41 seconds 15.21
+Variable turns 120 positive trials 49 seconds 16.02
+Variable turns 140 positive trials 57 seconds 17.61
+Variable turns 160 positive trials 67 seconds 22.45
+Variable turns 180 positive trials 81 seconds 22.45
+Variable turns 200 positive trials 91 seconds 24.06
+Variable turns 220 positive trials 103 seconds 26.65
+Variable turns 240 positive trials 117 seconds 28.26
+Variable turns 260 positive trials 132 seconds 32.09
+Variable turns 280 positive trials 143 seconds 36.22
+Variable turns 300 positive trials 155 seconds 36.22
+Variable turns 301 positive trials 156 seconds 36.22
