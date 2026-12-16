@@ -45,6 +45,9 @@ def verify(stage, jobs, output=None):
         check("diagonal/run.py", jobs)
         check("residual/reprice.py", jobs)
         check("residual/roles.py")
+        check("high/run.py",jobs)
+        check("high/tighten.py")
+        check("fan/run.py",jobs)
     if stage in ("all", "core", "geometry"):
         for file in ("check", "check_cap", "exposure", "pack"):
             check("caps/" + file + ".py")

@@ -24,6 +24,7 @@ from boxes import (
     chord,
     boxes,
     alpha,
+    lag,
     mu_bound,
     mu_table,
     T,
@@ -40,7 +41,13 @@ def verify(path, eps=(7, 110), verbose=False):
     h, c, lam, tr, mu, ell, dual = (
         data[k] for k in ("h", "c", "lam", "tr", "mu", "ell", "dual")
     )
+    # Optional independent antisymmetric transfers used only on long edges.
+    psi = data.get("psi")
+    if psi is not None:
+        assert len(psi) == 6 and all(len(r) == 3 for r in psi)
+        assert all(type(x) is int for x in sum(psi, []))
     pent = "phi" in data
+    assert psi is None or not pent
     phi = data.get("phi", 0)
     assert type(phi) is int and len(eps) == 2 + pent
     assert all(
@@ -84,6 +91,16 @@ def verify(path, eps=(7, 110), verbose=False):
     for (a, b), row in zip(combinations(range(4), 2), tr, strict=True):
         polys[4 * a + b] = row
         polys[4 * b + a] = [-r for r in row]
+    shift = [lag([0] * 3) for _ in range(16)]
+    if psi is not None:
+        for (i, j), row in zip(combinations(range(4), 2), psi, strict=True):
+            shift[4 * i + j] = lag(row)
+            shift[4 * j + i] = -lag(row)
+    second = (
+        max(abs(p.derivative().derivative()[0]) for p in shift) / S
+        if psi is not None
+        else Q(0)
+    )
     mrows = [[Q(t, S) for t in row] for row in mu]
     turn = [mu_table(row) for row in mrows]
     curve = [max(mu_bound(row)) for row in mrows]
@@ -104,6 +121,14 @@ def verify(path, eps=(7, 110), verbose=False):
             (t * (a * G**2 + t * (b * G + t * c)) + G**3 - 1) // G**3
             for a, b, c in polys
         ]
+
+    @lru_cache(None)
+    def extended(i):
+        base = transfer(i)
+        if psi is None:
+            return base
+        r = Q(chord(i), G)
+        return [v + int(y(r).ceil()) for v, y in zip(base, shift, strict=True)]
 
     groups = {}
     for face in ok:
@@ -142,7 +167,7 @@ def verify(path, eps=(7, 110), verbose=False):
                 12
                 + angular(beta, T(z) if w else T(v), D)
                 + transcurve
-                + (curve[edge] if w else 0)
+                + (curve[edge] + second if w else 0)
                 + (curve[edge2] if w == 2 else 0)
             )
 
@@ -150,7 +175,7 @@ def verify(path, eps=(7, 110), verbose=False):
 
         @lru_cache(None)
         def floor(i, j, k):
-            t0 = transfer(i)
+            t0 = extended(i) if w else transfer(i)
             t1 = transfer(j)
             t2 = transfer(k)
             total = res(i) + res(j) + res(k) + toll
@@ -174,7 +199,9 @@ def verify(path, eps=(7, 110), verbose=False):
                 floor,
                 bound,
                 lambda i, j, k: (
-                    (w == 1 or a != b or i >= j) and (w == 2 or b != d or j >= k)
+                    (w == 1 or a != b or i >= j)
+                    and (w == 2 or b != d or j >= k)
+                    and (psi is None or chord(i) * 1000 < 1078 * G)
                 ),
             )
         except AssertionError:

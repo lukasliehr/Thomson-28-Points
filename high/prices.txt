@@ -1,0 +1,8 @@
+table d35.json types 520 base -701662053227386 vertex [6760866332915, 18358387746073, 30024155236099, 41854245623154]
+verified 49 groups 637378 leaves 19.3 s
+Minimum at 3 5 over all L (no pentagon) 803442173 in units of 1/ 10000000000000
+PASS  Excluded 3 5 without any graph enumeration.
+table d54.json types 520 base -701656980851052 vertex [6787692325731, 18334614950170, 30037095182213, 41868936978657]
+verified 49 groups 569501 leaves 16.8 s
+Minimum at 5 4 over all L (no pentagon) 21314266894 in units of 1/ 10000000000000
+PASS  Excluded 5 4 without any graph enumeration.
