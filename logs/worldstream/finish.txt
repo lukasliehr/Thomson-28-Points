@@ -1,0 +1,99 @@
+Checking narrow/base.py 10
+Compiled.
+Depth 3 open prefixes 8 checked leaves 0 least billionths - elapsed 2.2
+Depth 4 open prefixes 16 checked leaves 0 least billionths - elapsed 3.5
+Depth 5 open prefixes 32 checked leaves 0 least billionths - elapsed 6.3
+Depth 6 open prefixes 64 checked leaves 0 least billionths - elapsed 19.5
+Depth 7 open prefixes 103 checked leaves 25 least billionths 35096 elapsed 56.0
+Depth 8 open prefixes 97 checked leaves 134 least billionths 11104 elapsed 114.1
+Depth 9 open prefixes 83 checked leaves 245 least billionths 5838 elapsed 199.3
+Depth 10 open prefixes 44 checked leaves 367 least billionths 5838 elapsed 255.1
+Depth 11 open prefixes 37 checked leaves 418 least billionths 5838 elapsed 283.7
+Depth 12 open prefixes 0 checked leaves 466 least billionths 1772 elapsed 297.7
+PASS. Remaining terminal intervals 26
+Verified narrow/base.py 352.02 seconds
+Checking narrow/last.py 10
+000000001100 () 425059
+000001001100 () 485352
+001000001100 (-308, -252) 445779
+001000001100 (-308, 252) 289303
+001000001100 (308,) 102614
+001000101100 (-314,) 460870
+001000101100 (314,) 602205
+001001001100 (-308,) 382795
+001001001100 (308,) 675140
+001001101100 () 575238
+001010001100 (-308,) 325848
+001010001100 (308,) 429555
+001010101100 (-308,) 460368
+001010101100 (308,) 527846
+001011001100 (-308,) 436835
+001011001100 (308,) 461335
+001011101100 () 503020
+001100001100 () 119537
+001100101100 () 669923
+001101001100 () 677524
+011000001100 () 793121
+100000001100 () 64959
+100001001100 () 679899
+100010001100 () 720871
+100100001100 () 664236
+101000001100 (-308, -252) 604456
+101000001100 (-308, 252) 347133
+101000001100 (308,) 469759
+101000101100 () 463422
+101001001100 () 594243
+101010001100 (-252,) 557710
+101010001100 (252,) 510666
+101010101100 () 491849
+101100001100 () 311564
+111000001100 () 535998
+111100001100 () 653883
+PASS  All 26 additional boxes excluded by 36 leaves. Minimum surplus in billionths 64959
+Verified narrow/last.py 33.72 seconds
+Checking finish/check_leaves.py 10
+PASS  Checked 2793 leaves for 59 positions. Positive 56 minimum positive billionths 18
+Verified finish/check_leaves.py 146.97 seconds
+Checking remaining.py
+One-quadrilateral marked classes 14 from 17
+All single-diagonal cases covered.
+Representative (3, 27) size 12
+Representative (26, 27) size 6
+Representative (4, 27) size 12
+Representative (4, 20) size 12
+Representative (4, 23) size 12
+Representative (4, 11) size 12
+Representative (3, 4) size 12
+Before the final interval checks 59 [((370, 2), 12), ((370, 3), 15), ((370, 4), 4), ((870, 2), 2), ((870, 3), 4), ((1235, 2), 7), ((1235, 3), 11), ((1235, 4), 4)]
+PASS  All retained diagonals have two degree-six ends and two degree-five opposite vertices.
+Additional positions excluded 56
+L 2 count 2 by hull [(1235, 2)] energy floor 310487354208 billionths
+L 3 count 1 by hull [(1235, 1)] energy floor 310488108980 billionths
+PASS  Remaining marked positions 3 hulls [1235] global floor in billionths 310487354208
+Verified remaining.py 0.43 seconds
+Checking transport.py
+PASS  Unique root in parameter box, T symmetry, 78 hull edges and 52 triangles.
+PASS  E = [310.4915423582018490412778350807168821101621712695741929934570716111897230427383299656746852951042844697748835121 +/- 4.58e-110]
+All twelve single flips differ from the reference triangulation.
+template rows missing_candidate_chords
+0 1 0-7 1-15
+1 1 0-7 3-4
+2 1 0-7 1-15 2-11
+Every row has the full candidate triangulation. No diagonal switches are needed.
+PASS  Positions 3 marked hull classes 3 contact graph classes 3
+Verified transport.py 0.24 seconds
+Checking finish/boxes.py
+PASS  Unique root in parameter box, T symmetry, 78 hull edges and 52 triangles.
+PASS  E = [310.4915423582018490412778350807168821101621712695741929934570716111897230427383299656746852951042844697748835121 +/- 4.58e-110]
+Row 0 initial assignments 127 of 1024 stabilizer 1 kept 127 representatives 127 minimum billionths -4188792 by number high [(1, 3), (2, 12), (3, 28), (4, 43), (5, 32), (6, 9)]
+Row 1 initial assignments 54 of 1024 stabilizer 2 kept 47 representatives 25 minimum billionths -3154801 by number high [(1, 1), (2, 4), (3, 8), (4, 9), (5, 3)]
+Row 2 initial assignments 38 of 512 stabilizer 3 kept 35 representatives 13 minimum billionths -3394076 by number high [(0, 1), (1, 1), (2, 6), (3, 5)]
+PASS  All retained assignments covered. Representatives 165
+Verified finish/boxes.py 0.18 seconds
+Checking collar/verify.py --orbit
+PASS  Unique root in parameter box, T symmetry, 78 hull edges and 52 triangles.
+PASS  E = [310.4915423582018490412778350807168821101621712695741929934570716111897230427383299656746852951042844697748835121 +/- 4.58e-110]
+PASS  Chord bounds, basis and polynomial correction. Testing matrix.
+PASS  D <= 0.4657 or G <= 2.00000.
+Verified collar/verify.py 28.77 seconds
+PASS finish seconds 562.3

@@ -2,6 +2,8 @@
 
 The [proof manuscript](PROOF.md) and [outline](README.md) reduce global optimality and uniqueness to exclusion of three lists of intervals. The [terminal comparison](closure/README.md) closes all of them. This file describes how to check the numerical and finite parts. The geometric arguments accompanying the programs are part of the proof.
 
+The [Worldstream record](logs/worldstream/README.md) gives the measured stage runs, parallel scheduling, updated parent check and the additional compact checks.
+
 ## Running the checks
 
 Use Linux with GCC and G++ supporting C++20, OpenMP and signed 128-bit arithmetic, and Python 3.12 with the [pinned packages](requirements.txt). The proof does not call an external service. From the repository root or the extracted current archive run

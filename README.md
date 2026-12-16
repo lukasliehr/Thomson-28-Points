@@ -52,6 +52,8 @@ The [spline proof](closure/README.md) and [all 165 scores](closure/scores.txt) g
 
 ## Reproduction
 
+The [Worldstream transcripts](logs/worldstream/README.md) record the completed stage-by-stage replay. The [compact archive](https://github.com/lukasliehr/Thomson-28-Points/raw/refs/heads/main/output/Thomson28-proof-2026-12-17.tar.xz) contains the shorter route and its SHA-256 manifest. In that archive use `python -B verify.py compact --jobs 12`.
+
 The proof consists of the mathematical reductions linked above and their native and Python checkers. It uses exact integers, rational Bernstein bounds and Arb enclosures. The parent construction checks the output of [plantri 5.8](sieve/vendor/plantri.c) against an independent disk recurrence. The two rooted counts are 97,968,165 and 373,267,186. The trust assumptions include the mathematical arguments, the checkers, the compiler, integer arithmetic, Python, NumPy and FLINT/Arb. The numerical fitters propose coefficients. Each exclusion requires a separate rigorous sign or coverage check. The result is a conventional computer-assisted proof and has not undergone external peer review.
 
 Use Linux, Python 3.12, [the pinned dependencies](requirements.txt), GCC and G++ with C++20, OpenMP and signed 128-bit arithmetic. Keep assertions enabled. From the repository root or the extracted current archive run

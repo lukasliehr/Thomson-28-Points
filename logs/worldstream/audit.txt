@@ -1,0 +1,17 @@
+Nested degree and face profiles 927 818 751 239
+Cyclic records 22759 with an eight 94 hulls 4702
+Single-mark graph and mask inclusions 4290 to 1550
+Single marks 17 representatives 14 before narrow 1
+Pentagon positions 1030 orbits 838
+Symmetric loop-free compatibility rows 986
+Two-mark placements 126583 18879 13174 4467
+After relabelling 4204 orbits 2509 checked classes 2513
+High-count graph and count pairs after root tests 115 to 35
+Ordered cases 2380 missing and proved impossible by clique search 231
+Last-orbit marked sets covered once 3938
+Fixed-count regions 68 terminal marked sets 59
+Continuous partitions 2793 boxes, unit volume per set
+Row 0 stabilizer 1 open assignments 127 representatives 127
+Row 1 stabilizer 2 open assignments 54 representatives 25
+Row 2 stabilizer 3 open assignments 38 representatives 13
+PASS  Finite graph, partition and relabelling audit.
