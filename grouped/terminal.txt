@@ -1,0 +1,22 @@
+Representative (3, 27) size 12
+Representative (26, 27) size 6
+Representative (4, 27) size 12
+Representative (4, 20) size 12
+Representative (4, 23) size 12
+Representative (4, 11) size 12
+Representative (3, 4) size 12
+Compiled.
+Representative (3, 27) size 12
+Representative (26, 27) size 6
+Representative (4, 27) size 12
+Representative (4, 20) size 12
+Representative (4, 23) size 12
+Representative (4, 11) size 12
+Representative (3, 4) size 12
+Prepared 168.5 seconds
+Parent regions 68 seconds 57.2
+Trials 661 new children 129 open terminal positions 0 seconds 136.9
+Trials 129 new children 10 open terminal positions 22 seconds 171.5
+Trials 10 new children 0 open terminal positions 23 seconds 178.1
+PASS  All selected regions covered. Open positions [((370, 3), 15), ((370, 4), 4), ((870, 3), 4)]
+Elapsed seconds 346.6
