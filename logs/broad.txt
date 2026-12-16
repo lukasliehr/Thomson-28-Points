@@ -1,0 +1,20 @@
+/tmp/tmp5bd0hcze/p -m5a 27
+329824 triangulations written to stdout; cpu=1.01 sec
+parent order 27 count 329824
+/tmp/tmp5bd0hcze/p -m5a 28
+1204737 triangulations written to stdout; cpu=4.21 sec
+parent order 28 count 1204737
+table1.json 165 face types 458094 accepted boxes
+table3.json 165 face types 436888 accepted boxes
+widehigh 0/7104/820609
+0/349/21283 1/2111/97934 2/3640/205186 3/1003/241025 4/1/170174 5/0/68753 6/0/14930 7/0/1252 8/0/72
+0/7077/246615 1/27/358410 2/0/183495 3/0/30370 4/0/1717 5/0/2
+survive, direct, improved, degree filter(6) 7104 555676 256690 8243 0 0 377024 0
+
+widegrow parents 329824 generated/triangles/direct/improved1/improved3/spare/cuts/unresolved 15356501 79397 11182427 4028107 47185 0 0 19385
+
+wideflip parents 1204737 generated/triangles/direct/improved1/improved3/spare/cuts/unresolved 8553661 113188 7235910 1203202 1325 0 0 36
+
+full hull unresolved, no four / one four 7104 19421
+Compared all 22759 distinct adjacency words.
+PASS  Sieve 311.87 s

@@ -29,7 +29,7 @@ For a triangulated hull $T_Y$ write $M$ for its largest edge chord and $n_d$ for
 
 | Domain | Verified restriction |
 |---|---|
-| Arbitrary global minimizer | [Every chord is above .562](caps/README.md). Every direction has support above .838. Hull degrees are 4 through 8 and [at most five fours](profiles87/README.md). |
+| Arbitrary global minimizer | [Every chord is above .562](caps/README.md). Every direction has support above .838. [Hull degrees are 4 through 7](valence/README.md), with [at most five fours](profiles87/README.md). |
 | Arbitrary global minimizer | [69 to 78 edges](incidence/README.md) in the .90 graph. Its faces are triangles and quadrilaterals apart from at most one pentagon. |
 | Exactly 77 contacts | [One quadrilateral](diagonal/README.md). At most three fours, [4,290 possible triangulations](diagonal/remaining.xz), 70,016 marked diagonals. [Graph 221 is excluded](mixed/one/README.md). |
 | Any labelling of a different global minimizer | [Aligned displacement](local/README.md) exceeds .38 and squared Gram error exceeds 1.33. |
