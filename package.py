@@ -48,6 +48,41 @@ def full():
     return files
 
 
+def compact():
+    """Omit the large binary witnesses superseded by the joint low-count proof."""
+    files = full()
+    keep = set(
+        """
+        closure/spline.npz collar/marked.npz collar/trial.npz
+        finish/leaves.npz many/mixed.npz many/regular.npz
+        matching/special.npz matching/turns.npz
+        mixed/forty.npz mixed/one/long.npz mixed/one/rest.npz mixed/regular.npz
+        narrow/last.npz narrow/seed.npy near/one.npz shallow/bounds.npz
+    """.split()
+    )
+    if not keep <= files.keys():
+        raise ValueError(sorted(keep - files.keys()))
+    files = {
+        p: v for p, v in files.items() if not p.endswith((".npz", ".npy")) or p in keep
+    }
+    note = (
+        "This is the compact global proof package. Run "
+        "`python -B verify.py compact --jobs 12`. "
+        "The [joint low-count proof](shallow/README.md) replaces two searches. "
+        "Data for historical modes and optional calculations are omitted.\n"
+    )
+    files["COMPACT.md"] = note.encode()
+    if not (ROOT / "COMPACT.md").exists():
+        files["README.md"] = (
+            note
+            + "\n"
+            + files["README.md"]
+            .decode()
+            .replace("verify.py current", "verify.py compact")
+        ).encode()
+    return files
+
+
 def archive(label, files):
     name = "Thomson28-" + label
     files["SHA256SUMS"] = "".join(
@@ -74,5 +109,7 @@ def archive(label, files):
 if __name__ == "__main__":
     if "--core" in sys.argv:
         archive("core", core())
+    elif "--compact" in sys.argv or (ROOT / "COMPACT.md").exists():
+        archive("compact", compact())
     else:
         archive("current", full())

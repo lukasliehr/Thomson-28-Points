@@ -46,11 +46,7 @@ def oriented(word, u, v):
     return min(key(a, b, c) for a, b in [(u, v), (v, u)] for c in adj[u] & adj[v])
 
 
-def inputs():
-    words = [s.split()[0] for s in rows("residual/hulls.xz")]
-    lookup = {w: i for i, w in enumerate(words)}
-    assert len(lookup) == 4702
-    active = {lookup[s.split()[0]] for s in rows("high/reduced.xz")}
+def single_positions(words, lookup, active):
     allpairs = list(combinations(range(28), 2))
     # No pentagon, just one missing contact.
     one = [line.split()[0] for line in rows("residual/single.xz")]
@@ -82,6 +78,15 @@ def inputs():
     assert done.isdisjoint({(370, 5)})
     assert done | {(370, 5)} == {tuple(g[0][:2]) for g in groups}
     print("All single-diagonal cases covered.")
+
+
+def inputs(joint=False):
+    words = [s.split()[0] for s in rows("residual/hulls.xz")]
+    lookup = {w: i for i, w in enumerate(words)}
+    assert len(lookup) == 4702
+    active = {lookup[s.split()[0]] for s in rows("high/reduced.xz")}
+    if not joint:
+        single_positions(words, lookup, active)
     for line in rows("matching/allowed.xz"):
         i, l, *mask = line.split()
         assert int(i) in active and 2 <= int(l) <= 9 and len(mask) == 78
@@ -181,8 +186,8 @@ def verify_shape(words, levels):
     )
 
 
-def report(write=False):
-    words, levels = inputs()
+def report(write=False, joint=False):
+    words, levels = inputs(joint)
     verify_shape(words, levels)
     before = len(levels)
     seen = set()
@@ -226,4 +231,4 @@ def report(write=False):
 
 
 if __name__ == "__main__":
-    report("--write" in sys.argv)
+    report("--write" in sys.argv, "--joint" in sys.argv)

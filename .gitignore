@@ -13,3 +13,4 @@ output/*.zip
 !caps/replay.log
 !long/replay.log
 output/Thomson28-current.tar.xz
+output/Thomson28-compact.tar.xz

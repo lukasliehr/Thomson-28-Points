@@ -25,10 +25,20 @@ def verify(stage, jobs, output=None):
         print("Verified", file, round(time.monotonic() - t, 3), "seconds", flush=True)
 
     t0 = time.monotonic()
-    if stage in ("current", "closure") and not 1 <= jobs <= 32:
+    if stage in ("current", "compact", "closure") and not 1 <= jobs <= 32:
         raise SystemExit("Use 1 through 32 workers.")
-    if stage == "current":
-        check("triangle.py", jobs)
+    if stage in ("current", "compact"):
+        compact = stage == "compact"
+        if compact:
+            from triangle import GEOMETRY
+
+            for file in GEOMETRY:
+                check(file + ".py")
+            check("mixed/check40.py", min(jobs, 3))
+            check("mixed/check221.py", min(jobs, 3))
+            check("collar/verify.py")
+        else:
+            check("triangle.py", jobs)
         for file in (
             "long/prove",
             "long/triangle",
@@ -42,16 +52,28 @@ def verify(stage, jobs, output=None):
         check("mixed/one/longproof.py")
         check("mixed/one/finish.py", min(3, jobs))
         check("collar/verify.py", "--marked")
-        check("diagonal/run.py", jobs)
-        check("residual/reprice.py", jobs)
-        check("residual/roles.py")
+        if compact:
+            check("residual/reprice.py", jobs, "--hulls-only")
+        else:
+            check("diagonal/run.py", jobs)
+            check("residual/reprice.py", jobs)
+            check("residual/roles.py")
         check("high/run.py", jobs)
         check("high/tighten.py")
         check("fan/run.py", jobs)
-        check("single/run.py", jobs)
+        if not compact:
+            check("single/run.py", jobs)
         with tempfile.TemporaryDirectory() as d:
             folder = output.resolve() if output is not None else Path(d)
-            check("matching/run.py", jobs, "--out", folder)
+            check(
+                "matching/run.py",
+                jobs,
+                "--out",
+                folder,
+                *(["--low"] if compact else []),
+            )
+            if compact:
+                check("shallow/check_low.py", jobs)
             check("matching/twocuts.py", folder, jobs)
             check("matching/twocheck.py", folder, jobs)
             check("matching/paired.py", folder, jobs)
@@ -72,10 +94,10 @@ def verify(stage, jobs, output=None):
             check("grouped/counts.py", folder, jobs)
             check("grouped/terminal.py", folder, jobs)
         check("finish/check_leaves.py", jobs)
-        check("remaining.py")
+        check("remaining.py", *(["--joint"] if compact else []))
         check("transport.py")
         check("finish/boxes.py")
-    if stage in ("current", "closure"):
+    if stage in ("current", "compact", "closure"):
         check("closure/check.py", jobs)
     if stage in ("all", "core", "geometry"):
         for file in ("check", "check_cap", "exposure", "pack"):
@@ -120,7 +142,7 @@ def verify(stage, jobs, output=None):
         round(time.monotonic() - t0, 2),
         "seconds.",
         "Global minimum and uniqueness up to congruence checked."
-        if stage == "current"
+        if stage in ("current", "compact")
         else "Only the selected component was run.",
         flush=True,
     )
@@ -131,9 +153,14 @@ if __name__ == "__main__":
     ap.add_argument(
         "stage",
         nargs="?",
-        default="current" if (ROOT / "closure/check.py").exists() else "core",
+        default="compact"
+        if (ROOT / "COMPACT.md").exists()
+        else "current"
+        if (ROOT / "closure/check.py").exists()
+        else "core",
         choices=[
             "current",
+            "compact",
             "closure",
             "core",
             "geometry",

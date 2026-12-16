@@ -19,6 +19,16 @@ python -B verify.py closure --jobs 9
 
 The second command assumes [the 165 assignments](finish/boxes.txt) and all preceding geometric reductions. It reads fixed integer witnesses with no optimizer. The [last-stage log](closure/replay.txt) and [individual surplus bounds](closure/scores.txt) supply exact comparison targets. The other modes of [verify.py](verify.py) include historical partial proofs. In particular `core` is the earlier $.85$ result and `all` is the historical collection of component checks.
 
+## Shorter global verification
+
+The [joint calculation](shallow/README.md) proves the same result with one common graph catalogue for zero, one and several deletions. It also avoids the large single-mark searches. To use it run
+
+~~~sh
+python -B verify.py compact --jobs 12
+~~~
+
+Both global commands include the last spline check. For the compact distribution use `python -B package.py --compact`. It omits binary witnesses for superseded or optional branches. The [independent combinatorial checks](audit/README.md) on the historical intermediate lists are intended for the full repository. They can be run with `python -B audit/check.py`.
+
 ## Where the coverage is checked
 
 | Scope | Program and record |

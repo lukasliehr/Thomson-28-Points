@@ -65,6 +65,8 @@ For just the final fixed certificate, assuming the preceding reductions, run
 python -B verify.py closure --jobs 9
 ~~~
 
+A [shorter route](shallow/README.md) uses the matching inequalities also at 78 and 77 contacts. Run `python -B verify.py compact --jobs 12` to skip both separate enumerations. It uses only 176 additional coefficient sets. The [optional consistency audit](audit/README.md) independently checks the finite lists, relabellings and partitions.
+
 The [terminal replay](closure/replay.txt) needs no numerical search. The full run regenerates numerical proposals in some earlier stages. A different architecture can change those proposals and yield an inconclusive replay. Use a fresh directory with several GB of temporary space. To retain the matching proposals use `--out tmp/match` on a new directory. The full calculation is much longer than the terminal test.
 
 [The verification guide](REPLAY.md) explains the stages and logs. [The strategy notes](ROUTE.md) compare the earlier 15- and 16-point methods with the approach here. [Sources](SOURCES.md) identify the original repositories and dependencies. Intermediate catalogues, files named “remaining” and the historical short-edge archives record earlier stages of the argument. They are superseded by the terminal checks above.

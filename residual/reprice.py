@@ -146,6 +146,9 @@ def finalize(wide, upper, deeper, write=False):
     )
     same("hulls.xz", [w + " " + str(v) for w, v in book.items()], write)
     assert min(book.values()) >= -786214730
+    if deeper is None:
+        print("PASS  Full-width list checked.")
+        return
     counts = Counter()
     remaining = []
     for row in deeper:
@@ -186,6 +189,9 @@ def main(jobs):
         high = [s for s in high if profile(s.split()[0])[0] < 3] + relabel(
             path, focus, 8192
         )
+        if "--hulls-only" in sys.argv:
+            finalize(parents, high, None)
+            return
         records = lzma.open(ROOT / "diagonal/remaining.xz", "rt").read().splitlines()
         first = relabel(path, records, 96, True)
         final = relabel(path, first, 512, True)

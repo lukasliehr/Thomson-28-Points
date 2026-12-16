@@ -1,0 +1,2 @@
+Required 8514 of 8611 positions. Trials 176
+PASS  All required zero- and one-deletion positions. Least surplus in billionths 173479 seconds 100.9

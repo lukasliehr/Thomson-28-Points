@@ -26,14 +26,20 @@ def roots():
 
 
 def profiles():
+    # The full-domain link test and the exclusion of degree eight
+    # already give these six profiles. Do not assume a count restriction
+    # inherited from the earlier zero- or one-diagonal calculations.
     rows = [
         tuple(map(int, s.split()))
-        for s in (ROOT / "residual/counts.txt").read_text().splitlines()[1:]
+        for s in (ROOT / "profiles87/link-profiles.txt").read_text().splitlines()[1:]
     ]
+    assert len(rows) == 751
     active = set()
     for f, b, c, n, p in rows:
-        assert c == 0
-        if b >= 4:
+        if c:
+            continue
+        assert f <= 5
+        if f >= 2 and b >= 4:
             assert p == 0 and 2 <= n <= 9
             active.add((f, b))
     assert active == {(2, 4), (2, 5), (3, 4), (3, 5), (4, 4), (5, 4)}

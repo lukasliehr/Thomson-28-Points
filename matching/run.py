@@ -87,7 +87,7 @@ def summary(scores, write=False):
     )
 
 
-def verify(work, jobs):
+def verify(work, jobs, low=False):
     start = time.monotonic()
     work.mkdir(parents=True, exist_ok=True)
     cuts = {
@@ -114,6 +114,13 @@ def verify(work, jobs):
             scores,
             second.run(work / "third", ids, jobs, work / "last", final=True, cuts=cuts),
         )
+    if low:
+        # At this point all three passes have priced counts 0 through 9.
+        # Subsequent restricted cells need only cover the higher counts.
+        sys.path.insert(0, str(ROOT / "shallow"))
+        from check_low import check_first_passes
+
+        check_first_passes(scores[:, :2])
     with tempfile.TemporaryDirectory() as d:
         strengthen(scores, special.run(Path(d), jobs))
     summary(scores)
@@ -132,10 +139,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--out", type=Path, help="Preserve numerical proposals for later checks"
     )
+    parser.add_argument(
+        "--low", action="store_true", help="Include the zero- and one-deletion cover"
+    )
     opt = parser.parse_args()
     assert 1 <= opt.jobs <= 32
     if opt.out is not None:
-        verify(opt.out.resolve(), opt.jobs)
+        verify(opt.out.resolve(), opt.jobs, opt.low)
     else:
         with tempfile.TemporaryDirectory() as d:
-            verify(Path(d), opt.jobs)
+            verify(Path(d), opt.jobs, opt.low)

@@ -6,6 +6,22 @@ import time, os, subprocess, sys
 ROOT = Path(__file__).resolve().parent
 
 
+GEOMETRY = (
+    "caps/check",
+    "caps/check_cap",
+    "caps/exposure",
+    "caps/height",
+    "caps/pack",
+    "caps/crossing",
+    "incidence/three",
+    "incidence/triangle",
+    "incidence/sector",
+    "incidence/star",
+    "incidence/count",
+    "separators/check",
+)
+
+
 def run(jobs):
     if not __debug__ or not 1 <= jobs <= 32:
         raise SystemExit("Keep assertions enabled and use 1 to 32 workers.")
@@ -26,20 +42,7 @@ def run(jobs):
         print("Verified", file, round(time.monotonic() - t, 3), "seconds", flush=True)
 
     start = time.monotonic()
-    for f in (
-        "caps/check",
-        "caps/check_cap",
-        "caps/exposure",
-        "caps/height",
-        "caps/pack",
-        "caps/crossing",
-        "incidence/three",
-        "incidence/triangle",
-        "incidence/sector",
-        "incidence/star",
-        "incidence/count",
-        "separators/check",
-    ):
+    for f in GEOMETRY:
         check(f + ".py")
     check("frontier/census.py", jobs)
     check("frontier/resolve.py", jobs)

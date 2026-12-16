@@ -6,7 +6,7 @@ This closes the gap in the previous hull enumeration. The catalogue overestimate
 
 ## Two degree pairs by one inequality each
 
-Use [the previous profile restrictions](../residual/README.md) for a noncongruent competitor. The candidate itself has no fours or sevens. The six remaining profiles with at least four sevens exclude pentagons, so each face has at most one long side. Use the same [link sectors](../profiles87/LINK.md) and pairwise transfers $T_{ab}$, adding an independent transfer on each long edge. For labels $a<b$ of the two opposite vertices, let $\psi_{ab}$ be the quadratic with the three supplied Bernstein coefficients on $[.90,1.092]$. Reverse its sign on exchanging labels and set $\psi_{aa}=0$. A long edge uses $T_{ab}(r)+\psi_{ab}(r)$ in the face inequality. Both contributions cancel on summation. The freedom to use different functions above and below .90 follows from using the very same chord on the two sides. There is no need for continuity across the threshold.
+Use [the full-width link restrictions](../profiles87/LINK.md) with the [degree-eight exclusion](../valence/README.md). At most one four is handled by the [wide catalogue](../pending/README.md) for all numbers of sevens. For at least two fours, the code reads the restrictions directly from the 751-row link table. The six remaining profiles with at least four sevens exclude pentagons, so each face has at most one long side. Use the same [link sectors](../profiles87/LINK.md) and pairwise transfers $T_{ab}$, adding an independent transfer on each long edge. For labels $a<b$ of the two opposite vertices, let $\psi_{ab}$ be the quadratic with the three supplied Bernstein coefficients on $[.90,1.092]$. Reverse its sign on exchanging labels and set $\psi_{aa}=0$. A long edge uses $T_{ab}(r)+\psi_{ab}(r)$ in the face inequality. Both contributions cancel on summation. The freedom to use different functions above and below .90 follows from using the very same chord on the two sides. There is no need for continuity across the threshold.
 
 The [shared verifier](../profiles87/one.py) checks this option for [the first](d35.json) and [second](d54.json) tables. Include the maximum absolute second derivative of the added transfers when interpolating on a long side. Discard boxes whose long side starts at 1.078 or higher using [the cofacial bound](../long/README.md). As in the previous proof, the data use scale $10^{13}$ and the angular and signed turn estimates use [dyadic interpolation](../incidence/BOXES.md). There are 49 groups per table.
 
@@ -36,7 +36,7 @@ Thus the 4,702 rows from the other profiles cover every possible $T$. [tighten.p
 
 ## Replay
 
-After `residual/roles.py` and its prerequisites, run these two commands.
+After verifying the full-width catalogue, link restrictions and degree-eight exclusion, run these two commands. The [compact route](../shallow/README.md) makes these dependencies explicit.
 
 ~~~sh
 python -B high/run.py 3
