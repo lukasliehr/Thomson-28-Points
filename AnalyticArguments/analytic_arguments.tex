@@ -1,0 +1,1435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=10pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{183348}
+\definecolor{accent}{HTML}{006957}
+\definecolor{muted}{HTML}{4B6575}
+\hypersetup{colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={The Thomson problem for 28 points},pdfsubject={Analytic arguments and finite certificates}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}The Thomson problem for 28 points}
+\fancyhead[R]{\small\sffamily\color{muted}Analytic arguments}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{certificate}[lemma]{Finite check}
+\newcommand{\repo}{https://github.com/lukasliehr/Thomson-28-Points}
+\newcommand{\source}[2]{\href{\repo/blob/main/Certificates/Reference/#1}{#2}}
+\newcommand{\file}[1]{\source{#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\companion}[2]{\href{\repo/blob/main/Certificates/Independent/#1}{#2}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sp}{S^2}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\app}{\mathcal T}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Tt}{\mathcal G}
+\newcommand{\cx}{\mathcal C}
+\newcommand{\ps}{\psi}
+\newcommand{\half}{\tfrac12}
+\newcommand{\markset}{\mathcal M}
+\newcommand{\nextsection}[1]{\clearpage\section{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{accent}\bfseries ANALYTIC ARGUMENTS\hfill 17 DECEMBER 2026}\par
+\vspace{7pt}
+{\sffamily\bfseries\color{ink}\fontsize{23}{28}\selectfont The Thomson problem for 28 points\par}
+\vspace{5pt}
+{\color{muted}\large A computer-assisted proof of optimality and uniqueness\par}
+\vspace{7pt}
+\textbf{Abstract.} We minimize the sum of reciprocal distances of 28 unit
+vectors. The minimizing set has tetrahedral rotation symmetry and three
+orbits of sizes $4,12,12$. To prove the result without imposing symmetry on
+a competitor, we compare the contact graph with a triangulation of the
+actual convex hull. At most nine edges distinguish the two graphs.
+A common catalogue of triangulations and inequalities for whole sets of edge
+deletions reduce the search to a local comparison and a short list of
+marked maps. Signed transfers between triangles and nonnegative
+piecewise affine weights on opposite angles exclude the last cases.
+
+\section{Statement and strategy}\label{statement}
+For $Y=(y_0,\ldots,y_{27})\in(\Sp)^{28}$ put
+\[
+ E(Y)=\sum_{0\le i<j\le27}\frac{1}{\abs{y_i-y_j}},
+\]
+with infinite energy at a collision. Let $\Tt$ be the group generated
+by cyclic coordinate permutations and diagonal sign changes of product
+one. Define $X$ by the orbits of the normalizations of
+\[
+ (1,1,1),\qquad(a,b,1),\qquad(c,1,d)
+\]
+with the parameters of Section~\ref{candidate}.
+
+\begin{theorem}\label{thm}
+For every $Y$, $E(Y)\ge E(X)$. Equality holds precisely when
+$y_i=O x_{\sigma(i)}$ for some $O\in O(3)$ and permutation $\sigma$.
+The full symmetry group of the minimizing set is $\Tt$ up to conjugacy.
+Its convex hull has 78 edges and 52 triangular faces.
+The minimum starts with $310.49154235820184904127783508071688\ldots$.
+\end{theorem}
+
+A finite minimum exists by compactness, since approaching any collision
+sends the energy to infinity. A minimizer is therefore stationary on the
+product of spheres. Throughout the proof a \emph{competitor} is a stationary
+$Y$ with $E(Y)\le E(X)$, and
+\[
+                         U=310.491543>E(X).
+\]
+We prove the stronger assertion that every competitor is congruent to
+$X$. Sections~\ref{marked}--\ref{hulls} give a finite catalogue.
+Sections~\ref{matching}--\ref{low} reduce it to two local comparisons
+and 59 marked cases. Sections~\ref{local}--\ref{end} finish the proof.
+
+\smallskip
+{\small\color{muted}This is a proposed computer-assisted proof. The linked mathematical
+lemmas, data and sign checks form part of the argument. Section~\ref{verification}
+explains reproduction and the scope of the additional checks.}
+
+\nextsection{The equilibrium and its polyhedron}\label{candidate}
+Coordinates are numbered from zero. Write $u=(a,b,c,d)$. Within the
+first orbit take the signs $+++,+--,-+-,--+$ in this order. For each of
+the other two orbits, shift the normalized row cyclically to the right by
+zero, one and two places and apply the same four signs within each shift.
+This defines $x_i(u)$ and fixes the labelling.
+
+Let $m$ be the exact decimal vector \texttt{PARAM} in
+\file{local/candidate.py}. The following approximations identify the four
+entries, while the full decimals specify the box.
+\[
+\begin{aligned}
+ a&\approx-0.726566192461831, & b&\approx0.262542639769314,\\
+ c&\approx\phantom{-}0.334946969428621, & d&\approx0.116717632978859.
+\end{aligned}
+\]
+For $k=0,1,2,3$ use the triples $(i,p,q)$ in the list
+$(4,0,2),(4,1,2),(16,0,1),(16,2,1)$, respectively, and set
+\[
+ F_k(u)=\sum_{j\ne i}\frac{x_{j,p}(u)-u_k x_{j,q}(u)}
+                             {\abs{x_i(u)-x_j(u)}^3}.
+\]
+At each of the two representatives, the two vectors $e_p-u_ke_q$
+form a tangent basis. Hence $F=0$ gives stationarity on the moving
+orbits by equivariance. The order-three stabilizer of each tetrahedron
+vertex fixes no nonzero tangent vector, so its tangential force vanishes.
+
+\begin{certificate}\label{rootcheck}
+On $\norm{u-m}_\infty\le\epsilon=10^{-132}$, with $B=F'(m)^{-1}$,
+the interval calculation proves
+\[
+ \norm{BF(m)}_\infty<\epsilon/4,\qquad
+ \max_{k,l}\abs{(I-BF'(u))_{kl}}<1/16 .
+\]
+The 84 entries of the \source{local/candidate.txt}{coordinate table} have
+errors below $10^{-125}$. The energy lies in $(E_0,E_0+10^{-100})$ with
+$E_0$ given in Appendix~\ref{data}.
+\end{certificate}
+
+Indeed the second bound gives row sums less than $1/4$. Thus $u-BF(u)$
+is a contraction of the box into itself. Its unique fixed point specifies
+the exact $X$. An \companion{EQUILIBRIUM.md}{independent calculation}
+differentiates the full energy in the four variables instead.
+
+\begin{certificate}\label{poly}
+Exactly 78 chords lie in $(.648226,.813762)$ and every other chord
+exceeds $1.062153$. The 52 triples with three short chords are strictly
+supporting triangles. Only pairs from the first orbit have squared distance
+$8/3$. Interchanging coordinates zero and two takes $x_4$ outside the set.
+\end{certificate}
+
+The 52 faces exhaust Euler's upper bound. Any symmetry permutes the
+original tetrahedron and is determined by this permutation. The signed
+cycles already induce $A_4$. The last test excludes a transposition, so
+the group is exactly $\Tt$. In particular the set is chiral.
+Sign cancellation and cyclic symmetry give $X\trans X=(28/3)I$.
+
+\nextsection{Stationarity and marked points}\label{marked}
+Write $r_{ij}=\abs{y_i-y_j}$, $t_{ij}=1-r_{ij}^2/2$.
+For the Legendre polynomial $P_l$ normalized by $P_l(1)=1$ use real
+spherical harmonics scaled so their feature vectors satisfy
+$Z_l(x)\cdot Z_l(y)=P_l(x\cdot y)$. This is the spherical harmonic addition
+formula. Mark some points and call the other $m$ points free. The argument
+below uses stationarity before any graph has been specified.
+
+\begin{lemma}[Marked-point inequality]\label{marklemma}
+Let $H=\sum_{l=0}^d p_lP_l$, with $p_l\ge0$ for $l>0$, and suppose
+$H(1-r^2/2)\le1/r$ for $0<r\le2$. At each mark choose a tangent
+vector $V_i$ and put $V_i=0$ elsewhere. Define
+\[
+ B_m=\tfrac m2(mp_0-H(1)),\qquad
+ W_{ij}=r_{ij}^{-1}+(V_i\cdot y_j+V_j\cdot y_i)r_{ij}^{-3}.
+\]
+At positive degrees with $p_l>0$ choose shift vectors $Q_{il}$ at the
+marks and put $Q_l=\sum_iQ_{il}$. Let $A$ and $B$ be the marked and free
+index sets. Then
+\begin{align*}
+ E(Y)\ \ge\ &B_m+\sum_{i<j,\ i,j\in A}W_{ij}
+ -\sum_{l>0,\ p_l>0}\frac{\norm{Q_l}^2}{2p_l}\\
+ &+\sum_{i\in A,\ j\in B}\bigg(W_{ij}
+     +\sum_{l>0,\ p_l>0}Q_{il}\cdot Z_l(y_j)\bigg).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The first variation in these tangent directions vanishes, giving
+$E=\sum W_{ij}$ over unordered pairs. On free pairs bound the energy
+by $H$ and expand the squares to get
+$B_m+\frac12\sum_{l>0}p_l\norm{\sum_{j\in B}Z_l(y_j)}^2$.
+For $p_l>0$ the expression $p_l\norm{z}^2/2$ is at least
+$Q_l\cdot z-\norm{Q_l}^2/(2p_l)$. Summing gives the claim.
+\end{proof}
+
+The \source{caps/README.md}{first tests} use degree 15.
+A rational Bernstein check on $1-rH(1-r^2/2)$ proves the minorization.
+With no marks, $B_{28}=3879269845742123/12500000000000$.
+A single residual $1/r-H(1-r^2/2)>U-B_{28}$ through $r=.459$
+gives an initial separation. For a closest pair $x,y$ with $t=x\cdot y$,
+velocities $c(y-tx),c(x-ty)$ give the modified pair cost
+$(1+c(1+t))/\abs{x-y}$. One tests the two incidences of each free
+point together, allocating it $1/26$ of the constant and marked-pair
+terms. The successive upper endpoints for the forbidden distance are
+$.520,.550,.560,.562$.
+
+The shift vectors can include derivatives of harmonics. For a tangent
+vector $v$ at $x$, put $z=v+\mathrm i(x\times v)$. The identities
+$x\cdot z=z\cdot z=0$ hold bilinearly. Thus $x+sz$ stays on the complex
+quadric. Differentiating the polynomial addition identity on this line
+gives the shift evaluations and Gram products used in the certificates.
+
+\nextsection{The hull and the contact graph}\label{geometry}
+The following are the geometric outputs needed from the marked-point
+and local incidence tests. Chords are Euclidean distances throughout.
+All thresholds in inequalities are exact rationals.
+
+\begin{certificate}\label{geocheck}
+The following properties hold for every competitor.
+\begin{enumerate}
+\item All pair distances exceed $.562$. For every unit $n$ one has
+$\max_i n\cdot y_i>.838$.
+Every pair at distance at most $.903$ is a strictly exposed edge.
+\item Cofacial chords are shorter than $1.078$. Any three distinct points
+in a common supporting plane include a chord shorter than $.85$.
+\item A pair at distance in $[.876,1.160]$ has a common neighbour at
+both distances below $.90$.
+\item If two minor arcs with four distinct endpoints cross in their
+interiors, and their chords are at most $.97$ and $.90$ respectively,
+all four cross-pairs have chords below $.90$.
+\item The hull has no trivalent vertex. At each point, the projected
+directions of its neighbours through $.90$ meet every open tangent
+semicircle.
+\end{enumerate}
+\end{certificate}
+The component proofs cover
+\source{caps/README.md}{separation and support},
+\source{caps/EXPOSURE.md}{exposure},
+\source{long/README.md}{cofacial chords and the lens},
+\source{caps/CROSSING.md}{crossings},
+\source{incidence/VALENCE.md}{trivalence} and
+\source{incidence/GEOMETRY.md}{the semicircle test}.
+They specify the shifts, domain reductions and scalar sign tests.
+The trivalence test concerns vertices of the original polyhedron,
+including vertices on nonsimplicial facets.
+
+Every point is a vertex by strict convexity. The support bound puts the
+origin strictly inside. Triangulate each facet arbitrarily without adding
+vertices and project radially. The resulting sphere triangulation $\app$
+has 78 edges and 52 triangles. Its minimum degree is at least four.
+Write $\Hh$ for the graph of chords at most $.90$. Its edges, called
+contacts, belong to $\app$ by exposure.
+
+\begin{lemma}\label{facial}
+Every three-cycle of $\app$ is facial.
+\end{lemma}
+\begin{proof}
+Each face has planar circumradius below $.564$. With $R$ this radius,
+every planar angle is at least $\eta=\arcsin(.562/(2R))$. Concavity of
+log sine gives the smallest possible sine product at a permutation
+of $(\eta,\eta,\pi-2\eta)$. By the sine law the planar area is at least
+$.562^2\sin(2\eta)/2$. The radial area Jacobian at $z$ in a plane of
+height $h$ is $h/\abs{z}^3\ge .826$. Thus every spherical face has area
+above $.112$, by evaluating the two endpoints of
+$[\arcsin(.562/1.128),\pi/3]$.
+
+\newpage
+For any three-cycle the pair products are at least $t=.363$.
+The largest eigenvalue of the Gram matrix is at least $1+2t$, by testing
+the all-ones vector. Its determinant is at most $(1-t)^2(1+2t)$ by
+the arithmetic-geometric mean inequality for the other eigenvalues
+and trace three. The solid-angle formula bounds the smaller area by
+\[
+ 2\arctan\left(\frac{(1-t)\sqrt{1+2t}}{1+3t}\right)<.77 .
+\]
+For example, the argument is below $.401$ and $\arctan x\le
+x-x^3/3+x^5/5$ here. The rational checks are in
+\file{incidence/three.py}. The small disk with $j$ interior vertices
+has $2j+1$ triangles, whence $j\le2$. One interior vertex would have
+degree at most three. With two, the six nonboundary edges contribute
+at most seven to their total degree. Both are impossible.
+\end{proof}
+
+\subsection{Erasing long diagonals}
+A long edge has chord greater than $.90$. By Finite check~\ref{geocheck}
+it has a two-contact detour, which together with that edge bounds a
+triangle by Lemma~\ref{facial}. In the dual subgraph of long edges every
+edge therefore has a degree-one end. A triangle cannot have three long
+sides. The nontrivial components are single edges and two-edge paths.
+A repeated outside vertex of the ears of a three-triangle fan would
+give a four-clique all of whose triangles were facial, exhausting the
+sphere on four vertices.
+
+Consequently $\Hh$ is connected and its faces are triangles,
+quadrilaterals and pentagons. If $q,p$ count its quadrilaterals and
+pentagons, the number of long edges is
+\[
+ L=78-\abs{E(\Hh)}=q+2p.
+\]
+Each face lies in an open hemisphere. Indeed any two boundary vertices
+are within two steps, so their product is at least $2(.595)^2-1$.
+Using $.595$ for both immediate neighbours, each vertex has positive
+product with the sum of the boundary vectors. The same holds throughout
+the lifted triangles. Central projection to a plane in this hemisphere
+and the semicircle condition give a strictly convex polygon.
+
+\begin{lemma}\label{nonedge}
+For a pair outside $\app$ the chord exceeds $.903$, and exceeds $1.16$
+if it has no common contact. With just one common contact it exceeds
+$.97$ unless the pair belongs to a common pentagon.
+\end{lemma}
+\begin{proof}
+The first two statements follow from exposure and the lens test.
+A chord through $.97$ cannot have another vertex on the open minor arc,
+since $4\arcsin(.562/2)>2\arcsin(.97/2)$. Crossing a contact gives
+two common contacts. Without such a crossing, the pair lies on a common
+face. Opposite corners of a quadrilateral have two common contacts.
+\end{proof}
+
+\nextsection{Lower bounds on a triangulated sphere}\label{face}
+For each of finitely many $l\ge1$ choose a real matrix $F_l$ with 28
+columns, and set $A_l=F_l\trans F_l$. Define
+\[
+ \psi_{ij}(r)=\frac1r-2\sum_l(A_l)_{ij}P_l(1-r^2/2).
+\]
+The matrix $[P_l(t_{ij})]$ is positive semidefinite by the addition
+formula. Its scalar product with $A_l$ is nonnegative. Subtracting these
+quantities gives
+\begin{equation}\label{residual}
+ E(Y)\ge-\sum_l\tr A_l+\sum_{i<j}\psi_{ij}(r_{ij}).
+\end{equation}
+Column labels can be shared by whole classes of vertices. Every assignment
+is valid. One may search heuristically for a useful assignment provided
+its final sum is checked.
+
+\subsection{Pairs outside the triangulation}
+For a pair $i,j$ with $k>0$ common contacts, put $a=1-.90^2/2$ and
+$b=1-.562^2/2$. Let $v$ be the sum of those $k$ unit vectors. Then
+$(y_i+y_j)\cdot v\ge2ka$ and $\abs v^2\le k(1+(k-1)b)$. Hence
+\begin{equation}\label{cs}
+ t_{ij}\ge\frac{2ka^2}{1+(k-1)b}-1 .
+\end{equation}
+Any subset of the common contacts can be used, in particular three
+if there are more. Equations~\eqref{cs} and Lemma~\ref{nonedge} give
+individual intervals for the residuals outside $\app$. Denote the sum of
+lower bounds on these 300 residuals by $N_0$.
+
+\subsection{A sign supplied by the actual convex hull}
+For a face with sides $r,x,y$ use the Euclidean opposite cosine
+$C=(x^2+y^2-r^2)/(2xy)$. This differs from the cosine of the spherical
+angle of its radial projection.
+
+\begin{lemma}[Signed turn]\label{turn}
+The two values of $C$ across an edge of $\app$ have nonnegative sum,
+also when the edge is a diagonal of a flat facet.
+\end{lemma}
+\begin{proof}
+Let the edge endpoints be $u,v$ and let $n$ be a unit normal to their
+span. A supporting normal at the edge can be positively rescaled to
+$u+v+\lambda n$ because the support height is positive. For either
+opposite vertex $z$, with other chords $x,y$, support gives
+$(x^2+y^2-r^2)/2\ge\lambda n\cdot z$. Divide by $\abs{n\cdot z}$ and add.
+The signs of $n\cdot z$ are opposite by the radial embedding.
+
+\newpage
+Write $h$ for the individual face height and $\theta$ for its Euclidean
+opposite angle. The volume and circumradius identities give
+\[
+ \abs{n\cdot z}\sqrt{1-(u\cdot v)^2}=hxy\sin\theta,\qquad
+ \frac{\cot\theta}{h}=\frac{\cos\theta}
+ {\sqrt{1-r^2/4-\cos^2\theta}} .
+\]
+Thus the two values on the right sum to a nonnegative number.
+As a function of $\cos\theta$ the right side is odd and strictly increasing,
+with the same denominator function on both sides. The conclusion follows.
+\end{proof}
+
+\subsection{Changing the contribution of a triangle}
+Let $\alpha_{fi}$ be the spherical angle at $i$ in the projection of
+face $f$. Assign arbitrary weights $h_i$ to vertices. For each edge $e$
+let $B_e$ be any function of its chord, and set $s_{fe}=1$ on one side,
+$-1$ on the other. Choose a common nonnegative weight $w_e$ depending
+on this same chord. Write $C_{fe}$ for the cosine in Lemma~\ref{turn}.
+On a face take any lower bound $c_f$ on
+\begin{equation}\label{price}
+ \sum_{e\subset f}\big(\half\psi_e(r_e)+s_{fe}B_e(r_e)-w_e(r_e)C_{fe}\big)
+     -\sum_{i\in f} h_i\alpha_{fi}.
+\end{equation}
+
+\begin{lemma}[Face inequality]\label{faceineq}
+If each face domain contains its three actual chords, then
+\[
+ E(Y)-U\ge -U-\sum_l\tr A_l+N_0+2\pi\sum_i h_i+\sum_f c_f .
+\]
+\end{lemma}
+\begin{proof}
+The two halves on each edge restore its residual. The signed functions
+cancel because the chord agrees on the two sides. The cosine terms
+subtract a nonnegative total by Lemma~\ref{turn}. The angles around
+each vertex sum to $2\pi$. Apply~\eqref{residual}.
+\end{proof}
+
+The map inequalities use either vertex-specific factors or a small
+number of colours. In the latter case the two sides of an edge can be
+distinguished by the colours opposite it. Use a transfer antisymmetric
+in the ordered opposite colours, so interchanging them reverses the sign.
+Each face then needs the colours of its three vertices and the three
+vertices across its sides. After tabulation, a particular colouring can
+be checked by a constant, 28 vertex terms and 52 integer face terms.
+For the \source{sieve/README.md}{three-colour tables}, put
+$H(r)=\sum_{l>0}p_lP_l(1-r^2/2)$ with $p_l\ge0$ and use a
+common nonedge lower bound $1/r-H(r)\ge c$ on $[.9,2]$.
+This is the rank-one choice $(A_l)_{ij}=p_l/2$ in~\eqref{residual}.
+The constant is $300c-14\sum_l p_l$ before the angle and energy shifts.
+
+A useful identity reduces cancellation in these tables. With $C_i$
+the Euclidean cosine opposite $r_i$, put
+$s_i=\arcsin(2C_i/\sqrt{4-r_i^2})$. Then
+$\alpha_i=s_j+s_k$. Indeed, stereographically project from vertex $i$
+onto its equatorial plane. The two other images have distances
+$\sqrt{4-r_k^2}/r_k$ and $\sqrt{4-r_j^2}/r_j$ from the origin and mutual
+distance $2r_i/(r_jr_k)$. In the triangle they form with the origin,
+the cosine rule gives the two angles away from the origin as
+$\pi/2-s_j$ and $\pi/2-s_k$. The angle at the origin is $\alpha_i$.
+Thus the coefficient on $s_i$ in the angular sum is the sum of the
+weights at the two ends of side $i$.
+
+\nextsection{Short cycles and degree restrictions}\label{degrees}
+Write $n_i$ for the degree counts of $\app$, $f=n_4$, $b=n_7$ and $c=n_8$.
+This use of $f,b,c$ is local to the graph argument.
+
+\begin{certificate}\label{degreecheck}
+Every degree in $\app$ is from four to eight. There are at most nine long
+edges and at most one pentagonal contact face. In particular
+\[
+ c\le2,\qquad f+b+3c\le9,\qquad f+2b+5c\le14 .
+\]
+A separating four-cycle has a singleton side. A five-cycle has at most
+three vertices on one side, excluding its own vertices.
+\end{certificate}
+
+For the degree and contact bounds, the \source{incidence/README.md}{incidence
+calculation} counts sectors in the link of each vertex. At a vertex of
+degree $d$ with $k$ long spokes and $j$ cyclically adjacent pairs of
+long spokes, the counts of sectors with zero, one and two long spokes
+are $d-2k+j,2(k-j),j$. A marked-star bound tests a sum over all these
+sectors. The angular costs sum to a multiple of $2\pi$, and the signed
+turn at each long spoke has the sign in Lemma~\ref{turn}. The remaining
+counts are coupled by counting incidences with long edges, quadrilaterals
+and pentagons. The resulting list has 927 rows $(f,b,c,L,p)$.
+
+The \source{separators/README.md}{separator tests} give the following
+lower endpoints on contrary cases. For the smaller-area disk let $j$
+denote its number of interior vertices and let $x$ be the mean boundary
+arc length. The tests in the table concern chordless cycles.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Length & Condition & Lower bound for $E$\\
+\midrule
+4 & $j\ge3$ & 310.81065\\
+4 & $j=2$ & 310.52339\\
+5 & $j\ge4$, $x\le1.02$ & 310.50749\\
+5 & $j\ge4$, $x\ge1.02$ & 310.52424\\
+\bottomrule
+\end{tabular}
+\end{center}
+A chord of a four-cycle cuts off two triangles on one side. A chord
+of a five-cycle cuts a disk into a triangle and quadrilateral.
+Faciality and the four-cycle result give the assertion for these
+cases as well. A disk with $k$ boundary vertices and $j$ interior ones
+has $2j+k-2$ triangles. For a chordless cycle of length four or five,
+exactly $k$ triangles of each disk have a side on the cycle.
+
+The area restriction in the five-cycle test is valid for nonconvex
+boundaries. The perimeter is less than $2\pi$ since every chord is
+below $1.078$. The smaller area for $k$ sides and perimeter $P<2\pi$
+is at most
+\begin{equation}\label{perim}
+ 2k\arcsin\!\left(\frac{\cos(\pi/k)}{\cos(P/(2k))}\right)-(k-2)\pi .
+\end{equation}
+
+\newpage
+\subsection{The perimeter bound}
+Here are the main steps of the \source{separators/PERIMETER.md}{direct proof}
+of~\eqref{perim}. Choose two boundary points dividing the perimeter
+in half. The sum of the distances of a boundary point to them is less
+than $\pi$. Its dot product with their vector sum is positive. Hence
+the curve is in an open hemisphere, where central projection takes
+arcs to line segments. Taking the spherical convex hull increases
+area weakly and does not increase perimeter, by the triangle inequality
+between consecutive extreme points.
+
+A convex maximizer with at most $k$ vertices exists by compactness. In fact,
+each side is at most half the perimeter, the limit still lies in an
+open hemisphere, and one can discard redundant vertices there.
+A maximizer has $k$ vertices. Otherwise, moving an inserted edge
+midpoint outwards by $t$ increases area to first order and costs
+$O(t^2)$ in perimeter, which can be recovered by an inward motion
+of another vertex of order $t^2$.
+
+At a vertex $x$, let $u,v$ be tangent unit vectors towards its preceding
+and following neighbours and $a_1,a_2$ the lengths of those sides.
+Write $Jw=x\times w$. The perimeter and area gradients are
+$-(u+v)$ and $\tan(a_1/2)Ju-\tan(a_2/2)Jv$. The latter follows
+by differentiating the signed solid-angle formula. At a strict convex
+maximum the perimeter constraint is active. The gradients are proportional
+with a common Lagrange multiplier at every vertex. Taking scalar products
+with $u-v$ gives $a_1=a_2$. The ratio of norms is then
+$\tan(a_1/2)\tan(\alpha/2)$ at interior angle $\alpha$. Thus angles
+also agree. The rotation taking an ordered edge to the next preserves
+the entire polygon. Its axis is along the nonzero sum of the vertices.
+Convex order fixes the azimuthal step at $2\pi/k$. A bisected central
+sector gives $\sin(\alpha/2)=\cos(\pi/k)/\cos(P/(2k))$ and spherical
+excess gives~\eqref{perim}.
+
+\subsection{The neighbours of a degree-four vertex}
+Select all triangles touching a vertex set $S$, write $e$ for the number
+of edges within $S$, and let $a_i$ count triangles containing $i$ members
+of $S$. Counting incidences gives
+\[
+ a_2=2e-3a_3,\qquad a_1=\sum_{v\in S}d_v-4e+3a_3 .
+\]
+The boundary of this union is even and has at most $a_1$ edges.
+For a nonempty proper selection with $a_1\le5$ it is a single simple
+cycle, since two cycles require at least six edges. The selected faces
+fill one disk by dual connectivity, with $S$ in its interior.
+
+Two adjacent fours give $(a_1,a_2,a_3)=(4,2,0)$ and disks of six and
+46 triangles. Three degree-five neighbours of a four together with
+that four give $(5,4,2)$ and disks of 11 and 41 triangles. Both
+contradict Finite check~\ref{degreecheck} or faciality. Thus fours are
+independent and each has at least two neighbours of degree at least six.
+
+\nextsection{A common catalogue of hulls}\label{hulls}
+\begin{certificate}\label{hullcheck}
+For all contact counts, any possible $\app$ is isomorphic to a record
+of the \source{high/reduced.xz}{3,695-row catalogue}. The numbering for
+subsequent calculations is that of its
+\source{residual/hulls.xz}{4,702-row parent list}.
+\end{certificate}
+
+Here and below catalogue reductions are inclusions. The only required
+property of a discarded record is a valid exclusion, or a full
+isomorphism to a retained record with the necessary markings. The
+calculation uses no converse assertion of geometric realizability.
+
+\subsection{Degree profiles}
+By Euler's formula the counts in order from degree four through eight
+are
+\[
+            (f,12-2f+b+2c,16+f-2b-3c,b,c).
+\]
+The seven-independent-four test in the
+\source{separators/README.md}{separator calculation} has lower bound
+$310.49401$. Thus $f\le6$. The
+\source{profiles87/README.md}{marked-star calculation} reduces this to
+five and leaves 818 rows. The
+\source{profiles87/LINK.md}{link calculation} leaves 751 rows.
+Both use the full intervals, before assuming any value of $L$.
+
+\subsection{Zero or one four}
+At $f=0$ we need all sphere triangulations with 28 vertices and minimum
+degree five. At $f=1$, the neighbours of the four form an induced
+four-cycle by faciality. If two opposite neighbours have degree at
+least six, remove the four and insert the diagonal joining the other
+two neighbours. The latter keep their degrees. This gives a simple
+27-vertex triangulation of minimum degree five. If both pairs qualify,
+retain the larger degree sum on the diagonal, allowing ties.
+
+Otherwise the two high neighbours are consecutive. Flip their common
+edge to the edge joining the four to the opposite vertex on its far
+side. The new edge cannot already exist, since it would give a
+four-clique with all triangles facial. This is a 28-vertex parent of
+minimum degree five. Only the far endpoint could reach degree nine.
+The \source{core/README.md}{inverse operations} in
+\file{sieve/family.cpp} test both constructions in cyclic order.
+Together with the original 28-vertex family the two shared tables
+leave 22,759 distinct words. These stages permit degrees up to eight
+in the proposed hull.
+
+\subsection{Independent enumeration of the parents}
+The bundled program \texttt{plantri} supplies the lists. Their completeness
+follows by counting ordered facial roots, as follows. A sphere map
+rooted at an ordered facial triple becomes a disk with numbered
+triangular boundary on deleting that face interior.
+
+\newpage
+For a disk with $k$ numbered boundary vertices, let $D(d,n)$ count
+triangulations with $n$ unlabelled interior vertices of degree at least
+five and boundary degrees at least $2+d_i$. Demands range from zero to
+three. For a digon use only a single edge, of excess degree $-1$ at
+both ends. For $k\ge3$ replace negative demands by zero. The degree
+sum implies $\sum d_i\le n+2k-6$.
+
+Remove the triangle on the boundary edge $xy$, with indices $0,k-1$.
+Decrease both endpoint demands by one.
+\begin{itemize}
+\item If the third vertex was interior, expose it with demand three.
+Count on the new boundary with $n-1$ interior vertices. Subtract
+the cases with a pre-existing chord $xy$, namely
+\[
+ \sum_{u=1}^{n-1}D((0,0,3),u)\,D((0,d_1,\ldots,d_{k-2},0),n-1-u).
+\]
+The chord separates a triangular disk with the exposed vertex on its
+boundary, so this disk must have an interior vertex. Each of its three
+corners has degree at least three. Gluing along the chord gives degrees
+at least $3+2-1=4$ at $x,y$, enough for the reduced demands.
+\item If the third vertex $v$ is on the old boundary, split at $v$.
+Sum over all such positions and partitions of the interior count.
+The two excess degrees $a_1,a_2$ at $v$ must have sum at least
+$t=d_v-2\le1$. A digon fixes one excess to $-1$. Otherwise for $t=1$
+the number at a fixed partition is
+$(L_0-L_1)R_1+L_1R_0$, with $L_j,R_j$ the two counts using demand
+$j$ at $v$. For $t\le0$ use $L_0R_0$.
+\end{itemize}
+Each decomposition and inverse gluing is unique with the boundary
+fixed. Calls decrease $n$ or, at equal $n$, decrease $k$. The rooted
+sphere count on $N$ vertices is $D((3,3,3),N-3)$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$N$& Distinct maps & Rooted from lists & Rooted by recurrence\\
+\midrule
+27 & 329,824 & 97,968,165 & 97,968,165\\
+28 & 1,204,737 & 373,267,186 & 373,267,186\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \source{parents/README.md}{parent checker} verifies simple cyclic
+lists, triangular faces, connectivity and Euler characteristic two.
+It traverses from an ordered face in queue order, always beginning a
+new vertex's list at its discovering neighbour and using a consistent
+direction throughout. The resulting list of degrees and neighbour
+numbers determines the rooted map. Among roots with lexicographically
+greatest ordered degrees take the least such code. No two maps may
+have equal canonical codes. The multiplicity $s$ of that code is the
+automorphism order since an automorphism fixing the ordered face
+fixes the whole connected map. Each row contributes $12(N-2)/s$ rooted
+maps. Equality of the two totals proves completeness in both orders.
+
+\newpage
+\subsection{The disk outside two rings}
+At a root of degree four the link is an induced cycle. An exterior
+vertex adjacent to two nonconsecutive rim vertices would give a chordless
+four-cycle through the root. The singleton side would contain a four
+adjacent to the root, contradicting independence. Each rim edge has
+exactly one outer opposite vertex by faciality. At a rim vertex of
+degree $d_i$ the outer link path connects the two consecutive opposite
+vertices and has $d_i-4$ edges. The paths concatenate to a simple
+cycle, since repetitions would violate one of these two facts or
+simplicity of an individual link. The root and its four neighbours
+now have all incident faces. The remaining disk has boundary length
+$\sum_i(d_i-4)$.
+
+For a fixed degree profile enumerate the cyclic words of neighbour
+degrees, up to rotation and reversal. Among several possible roots
+one may take the greatest of their least words. At another closed
+four, replacing each current neighbour degree by its maximum with
+five gives a lower bound on that neighbour's final degree. Taking
+the least word preserves this order. A value above the chosen root
+word rules out the branch in this labelling.
+
+The \source{disk/README.md}{disk recursion} maintains the boundary cycles
+of all holes. At an active boundary edge its next triangle uses a new
+vertex or another vertex of that boundary. The first operation inserts
+one vertex, the second cuts the hole into smaller disks. Triangular
+holes are empty by faciality. No new edge may duplicate an old one,
+and no edge can acquire more than two common neighbours. Vertices
+absent from all boundaries are closed. Counts at degree at least $j$
+can only increase, whereas a closed vertex has its final degree.
+These facts justify the count tests on partial maps. The order in which
+boundary edges are processed has no bearing on completeness.
+
+\subsection{Eliminating degree eight}
+The \source{valence/README.md}{degree-eight calculation} uses a table of
+sector weights. At each triangle, the sum of its three weights is bounded
+by its certified price. The sector at one vertex can be determined
+from that vertex's link, by discarding the label opposite the vertex
+and taking a lower bound over the discarded possibilities. Minimize
+the sum of the sector weights over all allowable cyclic words for each
+degree. Summing and adding the vertex terms yields
+\[
+ 10^{10}(E-U)>-509192735+66013060f+128910523b+514667491(c-1).
+\]
+This excludes two eights. For one eight and $f\ge2$ only ten profiles
+need disk searches. At $f=0,1$ a new table excludes all 94 words with
+an eight among the 22,759 records.
+
+\newpage
+For the ten profiles take the eight as root. The outer link paths have
+the same lengths $d_i-4$, now possibly zero. To justify this new ring,
+an exterior vertex's neighbours on the first ring must form a single
+block. Otherwise choose two neighbours in separate blocks with a gap
+in both intervening arcs. The four-cycle through the root would have
+a singleton side. Its only intervening rim vertex would have to be
+adjacent to the exterior vertex, contradicting the gap. A consecutive
+pair gives the outer opposite of that rim edge. Three consecutive
+neighbours force the middle vertex to be a four, since the two ends of
+its exterior link path agree. Four consecutive neighbours would give
+adjacent fours. These are exactly the identifications already allowed
+by zero-length paths. Thus the same disk recursion applies. On all ten
+profiles it leaves no possible map.
+
+\subsection{The final degree pairs}
+After eliminating eights, take $2\le f\le5$. For $0\le b\le3$, use
+the two rings at a four. Together with the lower-$f$ families the
+\source{residual/README.md}{full-interval search} gives 4,702 records.
+The link test leaves just six further $(f,b)$ at $b\ge4$. Each requires
+$L\ge2$ and $p=0$. This last fact permits a second transfer on a long
+side of a sector. It may be different from the one on the short interval,
+since its two occurrences see the same chord. The
+\source{high/README.md}{high-degree calculation} handles these six
+possibilities as follows.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+$(f,b)$ & Method & Terminal visits & Left after all tests\\
+\midrule
+$(3,5)$ & Sector inequality & --- & 0\\
+$(5,4)$ & Sector inequality & --- & 0\\
+$(2,4)$ & Disk enumeration & 44,828,564 & 0\\
+$(2,5)$ & Disk enumeration & 52,972,729 & 0\\
+$(3,4)$ & Disk enumeration & 181,985,391 & 0\\
+$(4,4)$ & Disk enumeration & 333,738,659 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two sector lower margins over $U$ exceed $.0000803$ and $.00213$.
+The disk counts include repetitions and visits rejected in the
+final degree tests. Two records in the $(3,4)$ case need a further
+table, whose entries are checked anew on the full side intervals.
+It also eliminates 1,007 rows of the 4,702-row list, leaving 3,695.
+All records are compared by complete adjacency after the specified
+relabellings. This completes the justification of Finite
+check~\ref{hullcheck}.
+
+For the remaining argument the largest edge is still allowed to
+approach $1.078$. The calculation does not assume that the faces of the
+contact graph are already triangular, or that the minimizing polyhedron
+has the graph of $X$.
+
+\nextsection{Pricing many contact graphs at once}\label{matching}
+\subsection{The pentagon}
+A pentagon has a lift consisting of a central triangle with two long
+sides and the two ears. There is at most one by Finite
+check~\ref{degreecheck}. The \source{fan/README.md}{fan inequalities}
+give $L\le7$, $n_4\le1$, $n_7\le2$ and leave 1,030 positions on
+165 hulls. Comparing full adjacency with the root and central triangle
+fixed reduces this to 838 representatives.
+
+Fix the two long sides and the five perimeter contacts. Remove the
+two long sides from $\app$ to obtain $A$. Any further deletions are
+quadrilateral diagonals. A nonedge of $\app$ between two pentagon
+vertices has a fixed two-contact path along the perimeter. Use this
+path in~\eqref{cs} and the chord floor $.903$.
+
+For another nonedge select up to three common neighbours in $A$, say
+$k$ in total. Let $m$ count deletions on the resulting $2k$ legs.
+Set $a=1-.90^2/2$, $a'=1-1.078^2/2$ and $b=1-.562^2/2$.
+For $k>0$, Cauchy--Schwarz with all $k$ neighbours gives
+\begin{equation}\label{broken}
+ t_{ij}\ge
+ \frac{((2k-m)a+ma')^2}{2k(1+(k-1)b)}-1.
+\end{equation}
+At least $\max(0,k-m)$ paths remain intact, allowing~\eqref{cs}
+as well. At least $\lceil m/2\rceil$ paths are lost. When all common
+neighbours were selected this gives an upper bound on the number of
+common contacts for Lemma~\ref{nonedge}. If the count is truncated,
+use the safe lower chord bound $.903$.
+
+Let $P_{ij}(m)$ be the resulting residual lower price. For any signed
+rate $r_{ij}$ put
+\[
+ B_{ij}=\min_m\{P_{ij}(m)+mr_{ij}\}.
+\]
+Charge $B_{ij}$ once and subtract $r_{ij}$ from the price of each
+eligible leg if selected. This subtracts exactly $mr_{ij}$, giving a
+valid lower bound. No assumption of independence of the deletion
+choices is necessary.
+
+\begin{certificate}\label{fan}
+The \source{fan2/README.md}{fixed-fan inequalities} give $E>U$ for
+each of the 838 representatives at each of the six possible numbers
+of additional quadrilaterals, zero through five.
+\end{certificate}
+
+Thus $p=0$ for the rest of the proof. The remaining long sides form
+a matching in the dual of $\app$. The price changes for optional
+quadrilateral diagonals used above and below have the same justification.
+
+\newpage
+\subsection{The matching inequality}
+Let $c_f$ be the all-contact lower price in~\eqref{price} and
+$c_{f,e}$ its replacement if side $e$ is long. For a dual matching
+$\markset$, the face sum is bounded below by
+\begin{equation}\label{replace}
+ \sum_f c_f +\sum_{e=fg\in\markset}
+   (c_{f,e}-c_f+c_{g,e}-c_g).
+\end{equation}
+Here $e=fg$ means that the primal edge separates the two faces.
+A subtraction cancels exactly the identical lower price already
+included. No face is replaced twice. In particular we never
+subtract a lower bound in place of an upper bound on an unknown
+minimum.
+
+For nonedges one can initially allow all common-neighbour legs to reach
+$1.078$. A second estimate uses~\eqref{broken} and replaces $P(m)$ by
+$P(0)+ms$, where
+\[
+              s=\min\big(0,\min_{m>0}(P(m)-P(0))/m\big).
+\]
+If there are no eligible legs the contribution is just $P(0)$.
+Both choices give affine lower bounds
+$E-U\ge C+\sum_{e\in\markset}d_e$.
+
+\begin{lemma}\label{matchingbound}
+Let $s_L$ denote the sum of the $L$ smallest entries, with $s_0=0$.
+For any nonpositive face weights $u_f$ the bound
+\[
+ E-U\ge C+\sum_f u_f+s_L\big((d_e-u_f-u_g)_{e=fg}\big)
+\]
+holds on every matching of size $L$.
+\end{lemma}
+\begin{proof}
+Restore the weights of the matched endpoints. These endpoints
+are distinct, so the sum of their nonpositive weights is at least
+the sum over all faces. Dropping compatibility among the adjusted
+prices can only decrease the minimum.
+\end{proof}
+
+A forced deletion is handled by adding its contribution and removing
+its two incident faces and the conflicting choices. The estimate
+therefore needs just 52 ordinary and 156 marked triangle prices per
+coefficient set on a hull. The \source{matching/README.md}{simultaneous
+calculation} uses three unrestricted passes. Section~\ref{low} uses
+their results also at $L=0,1$, before imposing any restrictions
+specific to $L\ge2$.
+
+\begin{certificate}\label{matchingcounts}
+For $L\ge2$, the simultaneous tests and the additional restricted
+cases leave 1,001 pairs $(\app,L)$ on 191 hulls. They imply
+$n_4\le1$ and $n_7\le2$ in this branch.
+\end{certificate}
+
+\newpage
+\subsection{Compatibility and the first deletion}
+For a vertex $v$ let $k_v$ count incident long sides and $a_v$ count
+triangles at $v$ with the opposite side long. The incidence argument
+also supplies inequalities of the form
+$E-U\ge B_j+\sum_v P_{j,d_v}(k_v,a_v)$, in common units.
+For nonnegative combination weights $y_j$ and arbitrary $p_v,q_v$ use
+\[
+ m_v=\min_{k,a}\left(\sum_j y_j P_{j,d_v}(k,a)-p_vk-q_va\right).
+\]
+For a deletion with ends $u,v$ and opposite vertices $x,z$ add
+$p_u+p_v+q_x+q_z$. Summing restores the two incidence counts.
+Together with the $m_v$ and the weighted constants this gives
+an affine lower bound for the weighted sum. Combining this with
+the face bounds using nonnegative weights of positive total and
+dividing by that total gives further necessary affine inequalities.
+
+Start with pairs of deletions sharing no face. Two deletions at a four
+are forbidden by minimum contact degree three. For every remaining
+pair, any completion to size $L$ needs $L-2$ deletions compatible
+with both. Discard the pair if too few remain or if any affine estimate
+with this pair compulsory and the cheapest $L-2$ partners already
+exceeds the threshold. Inductively, every actual matching survives.
+The \source{matching/POSITIONS.md}{compatibility calculation} leaves
+986 hull/count pairs. At $L=2$ these give 126,583 placements on 105
+hulls. At $L\ge3$ there are 881 hull/count pairs.
+
+For a nonempty selection, order the eligible edges, force the first
+selected edge and forbid its predecessors. The remaining set is again
+a selection problem with one fewer required deletion. Force all
+remaining choices if their number equals the number needed.
+On the reference hull one may first order the seven edge orbits
+and transport a selected member of the first occupied orbit to its
+representative. In the last orbit, containing twelve edges, every
+set of at least three includes a triple. There are 21 triple classes.
+Each bound valid on a superset constraint can be used after the
+corresponding relabelling. The 3,938 subsets of sizes three through
+nine fall into 350 classes.
+
+\begin{certificate}\label{exactmarks}
+The \source{near/README.md}{two-deletion computations} leave 21
+representatives. The \source{many/README.md}{simultaneous tests}
+at $L\ge3$ leave 35 hull/count pairs on five hulls. After the
+\source{grouped/README.md}{ordered and fixed-count tests}, 30 positions
+with three deletions and eight with four remain. No position with five
+or more deletions survives.
+\end{certificate}
+The union consists of 59 specified markings. Each specifies the hull
+and every contact. We return to these in Section~\ref{end}.
+
+\nextsection{The two highest contact counts}\label{low}
+The \source{shallow/README.md}{joint calculation} uses the same
+catalogue and the first three matching passes. The empty matching and
+all one-element matchings satisfy Lemma~\ref{matchingbound}.
+
+\begin{certificate}\label{lowcounts}
+Both counts are excluded on 3,586 of the 3,695 hulls. For the other
+109 hulls, 176 integer coefficient sets exclude 8,514 of the
+$109\cdot79=8,611$ positions.
+\end{certificate}
+
+This check takes the maximum of the verified lower bounds for each
+count separately. To evaluate one witness on 79 positions, tabulate
+the residual prices of each nonedge for zero, one, two or at least
+three common contacts. Square each actual contact adjacency matrix
+to select the applicable entries. The empty marking uses all ordinary
+face prices, and a single mark replaces exactly two by~\eqref{replace}.
+The fixed witnesses consist of 108 shared choices and 68 individual
+ones. The following three groups account for the 97 exceptions.
+\begin{enumerate}
+\item Seventeen single marks outside the candidate hull reduce to
+fourteen rooted classes by full adjacency comparison. The
+\file{near/one.py} inequalities exclude thirteen. The
+\source{narrow/README.md}{last binary cover} excludes the fourteenth.
+\item All 78 single marks of the candidate hull reduce to seven
+orbits under verified graph automorphisms. The
+\source{mixed/one/README.md}{one-mark calculation} excludes six orbits
+and forces the last chord below one. Transport that mark to $(0,9)$.
+\item The two empty cases are hulls 370 and 1235, respectively
+rows 40 and 221 of the \source{maps/h6.txt}{degree-five-and-six list}.
+The \source{mixed/README.md}{row 40 calculation} excludes the former.
+The latter has exactly the reference adjacency in suitable labels.
+\end{enumerate}
+
+For a labelling in reference coordinates define
+\[
+ G=\sum_{i<j}(y_i\cdot y_j-x_i\cdot x_j)^2.
+\]
+The same angular inequalities can price $E-\mu G$ for $\mu>0$.
+Expanding a square uses $P_1(t)=t$ and
+$t^2=(1+2P_2(t))/3$. If the lower bound on $E-U-\mu G_{\rm tab}$
+is $M$ and $\abs{G-G_{\rm tab}}<10^{-7}$, any competitor satisfies
+$G\le-M/\mu+10^{-7}$. Here $G_{\rm tab}$ uses tabulated products.
+Each relabelling must be used consistently throughout that comparison.
+
+\begin{certificate}\label{gram}
+On row 221 the \file{mixed/check221.py} cover of 4,096 assignments
+gives a labelling with $G<2.468$. With the single transported mark
+the \file{mixed/one/finish.py} cover of 2,048 assignments gives $G<2.300$.
+The bounds include the errors in the reference products.
+\end{certificate}
+
+\nextsection{Comparison using both stationary endpoints}\label{local}
+\subsection{Alignment}
+Regard the points as rows of matrices. Multiply $Y$ on the right by a best
+orthogonal transformation. The singular value decomposition permits
+$X\trans Y\succeq0$ and maximizes $\tr(X\trans Y)$. Put
+\[
+ d=Y-X,\quad D=\norm d_F,\quad S=X\trans d,\quad
+ B=d\trans d,\quad \lambda=28/3.
+\]
+Here $S$ is symmetric, so $\sum x_i\times d_i=0$. Since
+$X\trans X=\lambda I$, direct expansion gives
+\begin{align*}
+ G&=\half\norm{YY\trans-XX\trans}_F^2
+   =\lambda D^2+\norm{S+B}_F^2-\half\norm{B}_F^2\\
+  &=\tr((\lambda I+S)B)+\norm{S+B/2}_F^2+\tfrac14\norm B_F^2.
+\end{align*}
+The trace product is nonnegative. Now
+$D^4/3\le\norm B_F^2\le D^4$, so
+\begin{equation}\label{alignment}
+ G\ge D^4/12,\qquad G\ge (28/3-D^2/2)D^2 .
+\end{equation}
+For $G\le2.480$ the first bound gives $D^2<6$, within the increasing
+branch of the second bound. The two comparisons use the following
+parameters.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Domain & Upper limit on $G$ & Radius $R$ for $D$ & $\eta$\\
+\midrule
+All reference edges short & 2.480 & .5193 & .194\\
+One reference edge marked & 2.300 & .5000 & .200\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution of $R$ into the second bound of~\eqref{alignment} strictly
+exceeds the corresponding upper limit in each row.
+
+\subsection{Pair identity}
+For $i<j$ use
+\[
+\begin{gathered}
+ v=x_i-x_j,\quad e=d_i-d_j,\quad r=\abs v,\quad
+ q=v\cdot e,\quad u=\abs e^2,\quad V=q^2/r^2,\\
+ W_i=\abs{d_i}^2,\quad p=W_i+W_j,\quad
+ z=q/r^2,\quad t=\abs e/r,\quad s=\abs{v+e}/r.
+\end{gathered}
+\]
+Then $s^2=1+2z+t^2$ and $\abs{s-1}\le t$. The ambient Coulomb
+gradient at a unit vector has radial component minus half the sum
+of its incident reciprocal distances. Pairing the two spherical
+gradients with $d$ and using $x_i\cdot d_i=-W_i/2$ and
+$y_i\cdot d_i=W_i/2$ therefore gives
+\[
+ \sum_{i<j}\frac{-z-p/4}{r}=0,\qquad
+ \sum_{i<j}\frac{-(z+t^2)/s^3+p/(4s)}{r}=0 .
+\]
+
+\newpage
+Subtract the two zeros with weights $1-\eta,\eta$ to get the identity
+\[
+ E(Y)-E(X)=\sum_{i<j}\frac1r\left[
+ F+\frac p4\left(1-\eta-\frac\eta s\right)\right],\qquad
+ F=\frac1s-1+(1-\eta)z+\frac{\eta(z+t^2)}{s^3}.
+\]
+In particular the high-order estimates that follow use stationarity
+at the competitor as well as at the reference equilibrium.
+
+\subsection{A polynomial lower bound}
+\begin{certificate}\label{scalar}
+For the two rows of the table, with rational pair-dependent coefficients
+in \file{collar/trial.npz} and \file{collar/marked.npz}, respectively,
+\begin{align*}
+ F&\ge(1-2\eta)\left(\frac{3z^2-t^2}{2}+a t^4-bz^2t^2+cz^4\right)
+       +(1-3\eta)\frac{z(3t^2-5z^2)}{2},\\
+ 1/s&\le1-z+At^2+B' z^2 .
+\end{align*}
+Here $t\le\sqrt2 R/r$, $\abs{s-1}\le t$, and $sr$ belongs to the
+following certified intervals.
+\end{certificate}
+
+All lower endpoints are at least $.562$. Reference edges have upper
+endpoint $.90$, except in the marked comparison where the four pairs
+$(0,9),(1,8),(2,11),(3,10)$ may reach $1.092$. The transported mark
+is among them. For the other pairs use upper endpoint two and lower
+endpoints $1.14,.97,.903$ for zero, one and at least two common
+neighbours in the full reference graph. These bounds follow from
+Lemma~\ref{nonedge} because deleting a contact cannot increase the
+number of common contacts.
+
+For the proof in \file{collar/bound.py}, put $\xi=s-1$ and
+$z=\xi+(\xi^2-t^2)/2$. For either sign of $\xi$ the domain has
+$\abs\xi\le\min(t,C)$ for a rational outward bound $C$.
+On $0\le t\le C$ substitute $\xi=\pm ut$, $0\le u\le1$.
+For larger $t$ substitute $\xi=\pm uC$. Clear the positive denominators
+$s^3$ and $s$. On the first piece the two residuals divide exactly by
+$t^4$ and $t^2$, respectively. Rational Bernstein subdivision after
+rescaling to the unit square proves both signs. The lower bound on $s$
+stays positive even when the allowed $t$ reaches one.
+
+\subsection{Matrix form}
+Define the real symmetric matrix $H$ on 84 components by
+\[
+ d\trans H d=\sum_{i<j}\left(\frac{3V-u}{r^3}+\frac p{2r}\right)
+ +24\sum_i (x_i\cdot d_i)^2+\left|\sum_i x_i\times d_i\right|^2 .
+\]
+Here $d$ in a quadratic form denotes the vector obtained by stacking
+the rows. Set $\tau=(1-3\eta)/(1-2\eta)$ and
+$\gamma=\eta/(4(1-2\eta))$.
+
+\newpage
+Finite check~\ref{scalar} gives
+\begin{align*}
+ \frac{E(Y)-E(X)}{1-2\eta}
+  &\ge\half d\trans H d + T_3+T_4,\\
+ T_3&=\sum_{i<j}\left(\tau\frac{q(3u-5V)}{2r^5}
+        +\gamma\frac{pq}{r^3}\right)+10\sum_i(x_i\cdot d_i)W_i,\\
+ T_4&=\sum_{i<j}\left(\frac{au^2-buV+cV^2}{r^5}
+      -\gamma\frac{p(Au+B'V)}{r^3}\right)+2\sum_iW_i^2 .
+\end{align*}
+Indeed $12(x_i\cdot d_i)^2+10(x_i\cdot d_i)W_i+2W_i^2=0$ on the
+sphere, and the rotation term vanishes by alignment.
+
+\begin{certificate}\label{sos}
+For both sets of parameters the \source{collar/README.md}{matrix calculation}
+proves strict positivity of this lower bound when $0<D\le R$ on the stated
+chord intervals.
+\end{certificate}
+
+Here are the changes of polynomial used by the calculation. Set $d=Fw$
+with $F\trans F\succ\rho I$, $\rho=.999999$ and
+$F\trans H F\succ\diag(\ell)$, $\ell_i>0$. These are strict diagonal
+dominance checks on the two differences. Replace the quadratic form
+by its diagonal lower bound. Subtract
+\[
+ \left(\sum_j\theta_j\ell_j w_j^2\right)
+ \left(1-\rho\norm w^2/R^2\right),\qquad 0<\theta_j<1/2,
+\]
+which is nonnegative in the ball. For a chord endpoint $b_0$ add
+\[
+ \sigma\left((r^2-b_0^2)/2+q+u/2\right)w\trans Cw,
+ \qquad C=P\trans P,
+\]
+with $\sigma=1$ at an upper endpoint and $-1$ at a lower endpoint.
+This is nonpositive by the interval restriction. Vertex corrections
+$(x_i\cdot d_i+W_i/2)w\trans C_i w$ vanish exactly.
+
+The polynomial now has a symmetric matrix representation in the 84
+linear and 3,570 quadratic monomials. The verifier groups by exponent
+tuple to check that an additional integer matrix represents the zero
+polynomial. For the resulting matrix $M$ it checks a trial factor $L$
+by proving strict diagonal dominance with positive diagonal of
+$M-LL\trans$, allowing for every rounding error. The
+\source{local/README.md}{rounding argument} and \file{collar/positive.cpp}
+give the integer scalings and residual test. Factors need no numerical
+accuracy assumption. The monomial vector is nonzero for $d\ne0$.
+
+Thus Finite check~\ref{gram} implies $D=0$, since otherwise
+$E(Y)>E(X)$. Equality means congruence with the current labels.
+This is impossible with one missing contact. For the empty matching
+it gives exactly the desired conclusion.
+
+\nextsection{The final marked cases}\label{end}
+\subsection{A finite cover of continuous intervals}
+Start with the 59 full markings in Finite check~\ref{exactmarks}.
+A binary cut on a chord replaces a closed interval by two closed
+intervals meeting at the specified value. For 56 markings the
+\file{shallow/endgame.py} verifier checks the entire binary tree.
+At every internal node the two children must split the same variable
+at the same threshold with complementary signs. A variable can be
+split further inside its new interval.
+
+The other three markings have the hull of $X$. Their long edges in
+reference labels are given in the table below. Use the twelve edges
+of the last orbit, in the order
+\[
+\begin{gathered}
+ (0,7),(0,9),(0,14),(1,6),(1,8),(1,15),\\
+ (2,5),(2,11),(2,12),(3,4),(3,10),(3,13).
+\end{gathered}
+\]
+The long edges are already fixed. On each other member of the orbit
+use $[.56,.815]$ or $[.815,.90]$. These choices give a binary word
+of length ten or nine. An ordinary certificate can leave some bits
+free and covers every extension of its assignment. A relabelling is
+allowed only after checking the bijection on vertices, the whole
+adjacency, this orbit and the marked set. One unions all the resulting
+word sets. The program requires the full mask in each row, counting
+the \source{finish/boxes.txt}{spline list} as obligations still to be proved.
+Both intervals include their common endpoint.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Long edges & Words & Spline tests & Least $10^9(E-U)$ bound\\
+\midrule
+$(0,7),(1,15)$ & 1,024 & 127 & 8,566\\
+$(0,7),(3,4)$ & 1,024 & 25 & 7,413\\
+$(0,7),(1,15),(2,11)$ & 512 & 13 & 29,529\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{certificate}\label{last}
+All 2,254 ordinary lower bounds in the compact cover are strictly
+positive for $E-U$, the least by 18 billionths. All 165 spline
+lower bounds are strictly positive as recorded in the table.
+\end{certificate}
+
+The computation uses only the actual supporting triangulation.
+A graph automorphism transports an entire system of inequalities.
+It imposes no symmetry requirement on the lengths of its edges.
+In particular the final three bounds are exclusions of specified
+regions. They do not assert a global energy gap to arbitrarily small
+perturbations of $X$.
+
+\newpage
+\subsection{Piecewise affine functions on the edges}
+The final certificates use degrees 1 through 24 in~\eqref{residual}.
+On each edge supplement the transfer in~\eqref{price} by an
+independent piecewise affine term $A_e$. With $v=r-.725$ write
+\[
+ B_e(r)=b_{0e}v+6b_{1e}v^2+A_e(r).
+\]
+On a marked edge take a second piecewise affine function $w_e$ with
+nonnegative ordinates. It is zero on unmarked edges. Each function
+has nine equally spaced knots over the full interval $[.56,.90]$
+or $[.90,1.078]$. Shortening a side interval never changes its knots.
+Opposite signs of $A_e$ give exact cancellation. The two occurrences
+of $w_e$ have the same sign and use Lemma~\ref{turn}.
+
+The \source{closure/README.md}{integer calculation} bounds the continuous
+minimum as follows. In one variable, if $g''\le K$, then
+$g(x)-Kx^2/2$ is concave. The error below the linear interpolant of
+$g$ on an interval of length $b$ is at most $Kb^2/8$. Successively
+applying this inequality in three variables gives a lower bound equal
+to the least corner lower bound minus
+\[
+                         \sum_{i=1}^3 K_i b_i^2/8.
+\]
+There is no mixed-derivative term. The reference grid uses 2,048
+steps. A dyadic box of at most 256 steps per side lies in a single
+segment on every axis. The piecewise affine transfer then contributes
+no pure curvature.
+
+With $L$ a marked chord and $x,y$ the other two, its turn term is
+$-w(L)(x^2+y^2-L^2)/(2xy)$. On a segment its second derivative in
+$L$ is $(w(L)+2Lw'(L))/(xy)$. In $x$ its absolute second derivative
+is $\abs{w(L)(L^2-y^2)}/(x^3 y)$, with the analogous bound in $y$.
+The ordinates satisfy $0\le w\le1/4$. Thus in either short variable
+the bound $1.078^2/(4\cdot .56^4)<3$ suffices. Slopes in the long
+variable are computed directly from the ordinates.
+
+For supporting triangles of height $h$, the absolute determinant $D$
+of the three unit vectors satisfies
+$D=hrxy/(2\sqrt{1-h^2})$, by the Euclidean area formula. With
+$t_i=1-r_i^2/2$ and $h_0=.838$, it follows that
+\[
+ D^2=1+2t_0t_1t_2-\sum_i t_i^2,\qquad
+ (1-h_0^2)D^2\ge 2h_0^2\prod_i(1-t_i).
+\]
+A marked triangle has $D>.21$. The box tests use outward bounds
+before discarding any box. An interpolated marked box must first
+establish $D\ge.18$ throughout.
+
+\newpage
+\subsection{Angles and radial terms}
+In a spherical triangle the angle opposite side $i$ has cosine
+$(t_i-t_jt_k)/\sqrt{(1-t_j^2)(1-t_k^2)}$. For a weighted angular sum
+$A=\sum_i\beta_i\alpha_i$, direct differentiation in $r_i$ gives
+\begin{align*}
+ f&=\beta_i-\frac{(\beta_j+\beta_k)(t_j+t_k)}{2(1+t_i)}
+       -\frac{(\beta_j-\beta_k)(t_k-t_j)}{2(1-t_i)},\\
+ A'&=r_i f/D,\qquad
+ A''=\big(f+r_i f'-r_i^2(t_i-t_jt_k)f/D^2\big)/D .
+\end{align*}
+This supplies the \source{maps/README.md}{angular derivative bounds}
+using the ranges of the products, the largest absolute weight and the
+spread of the three weights. An ordinary box has $D\ge.25$ by separate
+concavity of $D^2$ in the three products and the eight corners. Better
+lower bounds on individual boxes allow smaller interpolation losses.
+
+For a polynomial $g(u)=\sum_j a_j u^j$ on $[0,1]$ its degree-$n$
+Bernstein coefficients, for $n\ge\deg g$, are
+\[
+ b_i=\sum_{j=0}^i a_j\binom ij/\binom nj .
+\]
+The Bernstein basis is nonnegative and sums to one. In particular
+$g/h$ is bounded below by the least ratio of corresponding coefficients
+if the denominator coefficients are positive. Apply this to $r\psi(r)$
+and $r$ on nonedge subintervals. For a radial pure second derivative
+use $r^3 g''(r)$ and $r^3$ to obtain an upper bound. These numerators
+are polynomials since $t=1-r^2/2$.
+All signs are checked after directed rounding, including the errors
+of coefficients with negative multipliers. The
+\source{closure/scores.txt}{final ledger} rounds lower endpoints down
+in billionths.
+
+\subsection{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Take any competitor. Finite check~\ref{hullcheck} places its triangulation
+in the catalogue and Finite check~\ref{fan} excludes a pentagonal
+contact face. If $L\le1$, Sections~\ref{low} and~\ref{local} give
+congruence to $X$. For $L\ge2$, Finite check~\ref{exactmarks} leaves
+59 markings. The complete covers in Finite check~\ref{last} imply
+$E(Y)>U$ on each, a contradiction. A minimizer exists and is a
+competitor. Orthogonal maps and permutations preserve energy, so these
+are precisely the equality cases. The root and polyhedron checks in
+Section~\ref{candidate} give the other assertions.
+\end{proof}
+
+\nextsection{Verification and scope}\label{verification}
+The \href{\repo}{repository} contains the analytic argument, integer
+certificates and source code. The finite checks in this paper are
+statements proved by the indicated algorithms with their accompanying
+derivations. The directory
+\href{\repo/tree/main/Certificates/Reference}{\texttt{Certificates/Reference}}
+is the working directory for the commands below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{87mm}@{}}
+\toprule
+Part & Derivations and data\\
+\midrule
+Equilibrium and geometry & \source{local/README.md}{Local proof},
+\source{caps/README.md}{marked points},
+\source{long/README.md}{stronger chord bounds},
+\source{incidence/README.md}{incidences}\\
+Short cycles and profiles & \source{separators/README.md}{Separators},
+\source{profiles87/README.md}{stars},
+\source{profiles87/LINK.md}{link inequalities},
+\source{valence/README.md}{degree eight}\\
+Hull enumeration & \source{parents/README.md}{Parent count},
+\source{sieve/README.md}{table tests},
+\source{disk/README.md}{disk recursion},
+\source{residual/README.md}{full intervals},
+\source{high/README.md}{last six degree pairs}\\
+Deletions & \source{fan/README.md}{Fan locations},
+\source{fan2/README.md}{pentagons},
+\source{matching/README.md}{common prices},
+\source{matching/POSITIONS.md}{pair compatibility}\\
+Remaining counts & \source{many/README.md}{Three or more},
+\source{grouped/README.md}{fixed counts},
+\source{near/README.md}{one and two},
+\source{narrow/README.md}{last single}\\
+Local comparison & \source{mixed/README.md}{Regular rows},
+\source{mixed/one/README.md}{reference orbit},
+\source{collar/README.md}{stationary matrices}\\
+Last inequalities & \source{shallow/README.md}{Joint cover},
+\source{finish/README.md}{full trees},
+\source{closure/README.md}{splines and rounding}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Replaying the proof}
+On Linux with Python 3.12, the \source{requirements.txt}{listed dependencies},
+GCC and G++ with C++20 and OpenMP, leave all assertions enabled and run
+\begin{verbatim}
+sha256sum --quiet -c SHA256SUMS
+python -B verify.py compact --jobs 12
+\end{verbatim}
+The compact route suffices for the theorem. The full repository also
+includes the original separate 78- and 77-contact calculations. The
+\source{REPLAY.md}{verification guide} gives the other commands. In
+particular, the spline command alone starts from 165 assignments and
+presupposes all earlier geometric and combinatorial arguments.
+
+Several early calculations regenerate proposals by numerical optimization.
+A proposal can eliminate a case only through a checked inequality.
+The last inequalities are fixed integer data. Changes in hardware or
+libraries can lead to different proposals and an inconclusive replay.
+The finite checks depend on the source code, compilers, runtimes,
+integer arithmetic and interval libraries. The generator of the parent
+lists is checked by a separate counting argument. File digests identify
+the data used in a run. Their verification is distinct from checking
+a covering or an inequality.
+
+\newpage
+\subsection{Checks outside the main proof}
+A second \companion{candidate.py}{equilibrium program} uses the gradient
+and Hessian of the full energy restricted to the four parameters.
+The derivative along a moving orbit is twelve times the variation
+at its representative by equivariance. Thus the vanishing gradient
+is equivalent to the two tangent equations at each moving representative.
+The program verifies the contraction with integer interval endpoints
+in units of $10^{-200}$. At a positive endpoint $a/10^{200}$ the
+reciprocal square root, scaled by $10^{200}$ and rounded down, is
+\[
+ \operatorname{isqrt}\big(\lfloor 10^{600}/a\rfloor\big).
+\]
+This permits independent checks on the root, energy, coordinates and
+each of the 3,276 possible supporting triples.
+
+The \source{audit/README.md}{combinatorial audit} computes automorphisms
+by propagating the image of an ordered triangle across neighbouring
+faces. It checks the degree and contact lists, the forced-deletion
+tests and the original interval partitions. For these partitions
+one can also check disjoint interiors and total volume one after
+normalizing all the side intervals. A finite union of closed boxes
+with these properties covers the full box. Any missed point would
+leave a relatively open set of positive volume.
+
+For the compact endgame, the \companion{README.md}{second price calculation}
+uses the same witnesses and separate implementations of the bounds.
+For nonedges use the inner product $t$ as variable.
+On a subinterval with midpoint $m$ put $s=(t-m)/(1-m)$ and take
+$0<c\le(2-2m)^{-1/2}$ by integer square root. Then
+\[
+ \frac1{\sqrt{2-2t}}\ge
+ c\left(1+\tfrac12s+\tfrac38s^2+\tfrac5{16}s^3\right).
+\]
+The fourth derivative of $(1-s)^{-1/2}$ is positive, and the cubic
+is positive on the short intervals used. Thus the degree-24 residual
+can be bounded directly using Bernstein coefficients in $t$. For
+faces use 8,192 steps on each side, a separate estimate of angular
+curvature, and signed integer arithmetic. The \companion{replay.txt}{second replay} gives strictly positive
+lower bounds on $10^9(E-U)$, at least 47,580 on the 2,254 ordinary
+regions and 102,194 on the 165 spline regions.
+A \companion{cover.py}{separate coverage check} uses the actual
+coordinate rotations to enumerate all the binary assignments.
+The two sets of bounds differ because of the interpolation estimates.
+These checks audit specific parts of the proof. External review is
+still needed.
+
+\subsection{Relation to the earlier point counts}
+The marked-point construction uses the force identity and harmonic
+squares as in the conventional proofs for
+\href{https://github.com/lukasliehr/Thomson-15-Points}{15 points} and
+\href{https://github.com/lukasliehr/Thomson-16-Points}{16 points}.
+For 28 points, using both the supporting triangulation and the shorter
+contact graph permits signed-turn inequalities and a dual matching
+calculation on the same underlying map. The
+\source{SOURCES.md}{source notes} give the earlier revisions and
+dependencies. No theorem about a smaller number of charges is a premise.
+
+\clearpage
+\appendix
+\section{Numerical specification and faces}\label{data}
+The exact decimals below give the centre of the isolating box in
+Section~\ref{candidate} and the lower endpoint of the energy bracket
+in Finite check~\ref{rootcheck}. Join the lines of each decimal without
+spaces. For each of $a,b,c,d$ the box extends by $10^{-132}$ in
+both directions from the indicated centre.
+\begin{small}
+\begin{verbatim}
+a  = -0.72656619246183110199877872610426196182533457761909771358534647219621321
+     887266106316387899658554342476885155942541749753253775635691031080946
+
+b  = 0.262542639769314377814121133289892978060903346346336926560856143809579348
+     73850335478462784323987734346208033677720997724505110781185255217469
+
+c  = 0.334946969428620559374682169236624224804921065137277762543900679094971971
+     7165754482735238172525121482641020343693659120941816700390772494669
+
+d  = 0.116717632978858551238920613574075329626901694483792943602411120467803346
+     82137163576358375149436832253411702284195070292805265174291942343993
+
+E0 = 310.4915423582018490412778350807168821101621712695741929934570716111897230
+     427383299656746852951042844697
+\end{verbatim}
+\end{small}
+
+The energy is strictly above $E_0$ and strictly below $E_0+10^{-100}$.
+In the numbering of Section~\ref{candidate}, the
+\companion{faces.txt}{52 triangular faces} are the following triples.
+The edges are all their sides, each occurring twice.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$(0,7,20)$ & $(2,5,26)$ & $(4,14,20)$ & $(7,20,23)$\\
+$(0,7,24)$ & $(2,11,18)$ & $(4,20,23)$ & $(8,13,17)$\\
+$(0,9,16)$ & $(2,11,26)$ & $(5,10,15)$ & $(8,24,25)$\\
+$(0,9,24)$ & $(2,12,18)$ & $(5,10,26)$ & $(9,12,16)$\\
+$(0,14,16)$ & $(2,12,22)$ & $(5,15,21)$ & $(9,24,25)$\\
+$(0,14,20)$ & $(3,4,23)$ & $(5,21,22)$ & $(10,15,19)$\\
+$(1,6,21)$ & $(3,4,27)$ & $(6,9,12)$ & $(10,26,27)$\\
+$(1,6,25)$ & $(3,10,19)$ & $(6,9,25)$ & $(11,14,18)$\\
+$(1,8,17)$ & $(3,10,27)$ & $(6,12,22)$ & $(11,26,27)$\\
+$(1,8,25)$ & $(3,13,19)$ & $(6,21,22)$ & $(12,16,18)$\\
+$(1,15,17)$ & $(3,13,23)$ & $(7,8,13)$ & $(13,17,19)$\\
+$(1,15,21)$ & $(4,11,14)$ & $(7,8,24)$ & $(14,16,18)$\\
+$(2,5,22)$ & $(4,11,27)$ & $(7,13,23)$ & $(15,17,19)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The degree-six vertices are $0$ through $15$, and the degree-five
+vertices are $16$ through $27$. These degrees sum to $156$.
+The \source{local/candidate.txt}{full coordinate table} gives the
+same labelling in Cartesian coordinates.
+\end{document}

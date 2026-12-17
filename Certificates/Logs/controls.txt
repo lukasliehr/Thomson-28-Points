@@ -1,0 +1,6 @@
+PASS  Rejected disabled assertions
+PASS  Rejected an incorrect first coordinate
+PASS  Rejected an omitted two-deletion record
+PASS  Rejected a duplicate word replacing a required word at unchanged row count
+PASS  Rejected zero coefficients on the first spline assignment
+Computed score in billionths -57084892450

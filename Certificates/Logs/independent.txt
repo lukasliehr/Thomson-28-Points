@@ -1,0 +1,66 @@
+PASS  Restricted energy gradient, four parameters within 10^-132.
+PASS  Coordinate errors below 10^-125. Energy bracket of width 10^-100.
+PASS  Tetrahedral rotation group, 78 edges, 52 strict triangular facets.
+Chord and angle tables 2.3
+Nonedge tables 8.1
+spline 0 282323 1654795 11.0
+spline 49 197855 2372055 23.7
+spline 99 190468 1117012 38.1
+spline 149 156474 2787672 51.9
+spline 165 least billionths and index (102194, 73) positive 165
+Verified spline.txt
+ordinary 0 211422 2117192 58.7
+ordinary 49 395068 2989520 76.6
+ordinary 99 771418 2894953 90.9
+ordinary 149 282619 4027448 114.1
+ordinary 199 322993 1885617 133.4
+ordinary 249 584741 6087381 159.6
+ordinary 299 340907 3962675 180.9
+ordinary 349 375676 2167314 192.1
+ordinary 399 192419 1480389 202.3
+ordinary 449 190158 2780020 213.2
+ordinary 499 925903 877778 222.0
+ordinary 549 889228 2055741 233.6
+ordinary 599 365258 3223139 249.0
+ordinary 649 317950 988758 254.2
+ordinary 699 95208 1331287 260.1
+ordinary 749 358073 800872 266.4
+ordinary 799 423808 1720007 273.5
+ordinary 849 101196 953924 280.0
+ordinary 899 515719 1589506 286.0
+ordinary 949 451756 1130696 290.7
+ordinary 999 697286 1291283 297.2
+ordinary 1049 453108 1290876 303.8
+ordinary 1099 360794 1540106 310.4
+ordinary 1149 285488 1434332 318.3
+ordinary 1199 270235 2105400 328.8
+ordinary 1249 164484 2012843 343.5
+ordinary 1299 204661 1789202 357.3
+ordinary 1349 234524 3707590 369.3
+ordinary 1399 1536351 2146174 380.4
+ordinary 1449 210490 2735179 393.0
+ordinary 1499 291206 2384673 405.3
+ordinary 1549 993374 1358337 418.8
+ordinary 1599 408142 1293315 427.9
+ordinary 1649 134258 1885175 437.8
+ordinary 1699 190685 1690608 446.0
+ordinary 1749 1096885 915146 455.0
+ordinary 1799 2329873 609002 464.4
+ordinary 1849 1203537 662822 474.2
+ordinary 1899 226194 3043187 484.0
+ordinary 1949 511177 2724372 492.7
+ordinary 1999 334829 1349149 502.5
+ordinary 2049 463599 1313742 513.7
+ordinary 2099 184145 2669810 522.1
+ordinary 2149 184539 2765868 532.1
+ordinary 2199 1882018 2290014 543.8
+ordinary 2249 287385 2913233 554.9
+ordinary 2254 least billionths and index (47580, 1110) positive 2254
+Verified ordinary.txt
+PASS All requested inequalities 555.1 seconds
+PASS  Curvature, determinant, angle and turn constants.
+PASS  Volume one and disjoint interiors on 56 ordinary partitions.
+Row 0 stabilizer 1 words 1024 spline witnesses 127
+Row 1 stabilizer 2 words 1024 spline witnesses 25
+Row 2 stabilizer 3 words 512 spline witnesses 13
+PASS  All 59 markings covered by 2,419 independently priced witnesses.
