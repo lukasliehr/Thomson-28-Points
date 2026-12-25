@@ -1,17 +1,21 @@
-.venv/
-.ruff_cache/
-__pycache__/
-*.so
-*.pyc
+# Lean build output and downloaded dependencies
+.lake/
+
+# LaTeX build output
 *.aux
-*.out
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
 *.log
-tmp/
-.tools/
-!Certificates/Reference/caps/replay.log
-!Certificates/Reference/long/replay.log
-Certificates/Reference/output/
-Certificates/Archives/Thomson28-current.tar.xz
-Certificates/Archives/Thomson28-compact.tar.xz
-AnalyticArguments/*.toc
-AnalyticArguments/*.synctex.gz
+*.out
+*.synctex.gz
+*.toc
+
+# Local files
+__pycache__/
+*.pyc
+.DS_Store
+
+# The data modules of the certificates are unpacked from Certificates/*/*.tar.xz into
+# LeanCode/T28 by Certificates/unpack.py. The file LeanCode/T28/.gitignore lists them.

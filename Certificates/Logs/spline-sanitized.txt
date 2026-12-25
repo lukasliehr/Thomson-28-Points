@@ -1,9 +1,0 @@
-Chord and angle tables 2.4
-Nonedge tables 8.9
-spline 0 282323 1654795 13.3
-spline 49 197855 2372055 51.5
-spline 99 190468 1117012 91.7
-spline 149 156474 2787672 134.2
-spline 165 least billionths and index (102194, 73) positive 165
-Verified spline.txt
-PASS All requested inequalities 143.5 seconds

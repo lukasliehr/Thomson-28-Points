@@ -1,3 +1,0 @@
-Second added 1863
-Third added 441
-PASS  Both low counts excluded on 3586 hulls. Minimum millionths 539

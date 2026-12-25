@@ -1,6 +1,0 @@
-PASS  Unique root in parameter box, T symmetry, 78 hull edges and 52 triangles.
-PASS  E = [310.4915423582018490412778350807168821101621712695741929934570716111897230427383299656746852951042844697748835121 +/- 4.58e-110]
-Row 0 initial assignments 127 of 1024 stabilizer 1 kept 127 representatives 127 minimum billionths -4188792 by number high [(1, 3), (2, 12), (3, 28), (4, 43), (5, 32), (6, 9)]
-Row 1 initial assignments 54 of 1024 stabilizer 2 kept 47 representatives 25 minimum billionths -3154801 by number high [(1, 1), (2, 4), (3, 8), (4, 9), (5, 3)]
-Row 2 initial assignments 38 of 512 stabilizer 3 kept 35 representatives 13 minimum billionths -3394076 by number high [(0, 1), (1, 1), (2, 6), (3, 5)]
-PASS  All retained assignments covered. Representatives 165

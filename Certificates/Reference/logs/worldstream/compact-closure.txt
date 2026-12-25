@@ -1,8 +1,0 @@
-Checking closure/check.py 6
-Built grids and checked the first assignment. 30.3
-Row 0 assignments 127 minimum billionths 8566
-Row 1 assignments 25 minimum billionths 7413
-Row 2 assignments 13 minimum billionths 29529
-PASS  All 165 assignments strictly above U. Least surplus in billionths 7413 seconds 38.6
-Verified closure/check.py 38.868 seconds
-PASS closure 38.87 seconds. Only the selected component was run.

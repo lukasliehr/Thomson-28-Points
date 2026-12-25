@@ -1,9 +1,0 @@
-200 tested, eliminated 3 sec 0.7
-400 tested, eliminated 4 sec 1.5
-600 tested, eliminated 5 sec 2.2
-800 tested, eliminated 9 sec 2.8
-1000 tested, eliminated 14 sec 3.5
-Eliminated counts [(3, 1), (7, 2), (8, 2), (9, 10)]
-Remaining hulls 181 cases 986 [(2, 105), (3, 109), (4, 113), (5, 114), (6, 118), (7, 120), (8, 126), (9, 181)] edges [(2, 5630), (3, 5989), (4, 6254), (5, 6427), (6, 6592), (7, 6809), (8, 7090), (9, 8728)]
-Pair counts [(2, 126583), (3, 143591), (4, 153077), (5, 159624), (6, 164968), (7, 171414), (8, 178816), (9, 203276)]
-PASS  All possible pairs covered.

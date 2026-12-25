@@ -1,1 +1,0 @@
-PASS  Checked 2793 leaves for 59 positions. Positive 56 minimum positive billionths 18

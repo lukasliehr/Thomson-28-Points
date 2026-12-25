@@ -1,4 +1,0 @@
-PASS  Unique root in parameter box, T symmetry, 78 hull edges and 52 triangles.
-PASS  E = [310.4915423582018490412778350807168821101621712695741929934570716111897230427383299656746852951042844697748835121 +/- 4.58e-110]
-PASS  Chord bounds, basis and polynomial correction. Testing matrix.
-PASS  D <= 0.5193 or G <= 2.48000.

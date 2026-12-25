@@ -1,8 +1,0 @@
-19 margin 0.020711802107757 leaves 2123873
-22 margin 0.017243927365444393 leaves 2212605
-205 margin 0.018288130274970497 leaves 2124419
-PASS  Excluded mixed rows 19, 22 and 205 through 0.90
-
-real	0m24.277s
-user	0m24.052s
-sys	0m0.187s
